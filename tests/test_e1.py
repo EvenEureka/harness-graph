@@ -291,7 +291,10 @@ def test_the_pilot_check_counts_missing_repeated_runs_and_unmeasured_baselines(t
     rows[-1]["node_logs"] = [{"node": "check", "summary": "pass_untested", "baseline": "unavailable"}]
     c = check(rows)
     assert c["counts"]["check visits without a measured baseline"] == 1 and c["defects"] == 2
-    rows[-1]["node_logs"], rows[0]["events"] = [], [{"role": "observation", "content": "cat tests/test_b.py: No such file"}]
+    rows[-1]["node_logs"], rows[0]["events"] = [], [{"role": "observation", "content": "cat: tests/test_b.py: No such file or directory"}]
+    c = check(rows)
+    assert c["n_such_runs"] == 0 and c["counts"]["runs in which the agent asked for a withheld file and was told it does not exist"] == 1
+    rows[0]["events"] = [{"role": "observation", "content": "tests/test_a.py\ntests/test_b.py\n"}]      # a listing that shows the file
     assert check(rows)["n_such_runs"] == 1
 
 

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Graph Harness Optimization for LLM Agents: Where Do the Gains Come From?</title>
+<meta name="description" content="An out-of-sample study of harness-graph optimization for LLM agents: static graph search, pre-run routing and mid-run switching against simple fixed baselines, and where the measured gains come from.">
+<style>
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --fg:#16191c; --muted:#565b61; --line:#cfd3d6; --accent:#1f5fae; --accent-soft:#e6eef8;
+  --plain:#eb6834; --check:#2a78d6; --grid:#e3e5e7;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#141414; --card:#1c1c1b; --fg:#ecebe8; --muted:#b3b1a9; --line:#45474a; --accent:#7fb2f0; --accent-soft:#1d2a3b;
+  --plain:#d95926; --check:#3987e5; --grid:#303234; color-scheme:dark } }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16.5px;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:44px 20px 64px;display:flex;flex-direction:column;gap:46px}
+a{color:var(--accent)}
+h1{font-size:34px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:23px;line-height:1.3;margin:0;text-wrap:balance}
+h3{font-size:17px;margin:6px 0 0}
+p{margin:0;max-width:74ch}
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.kicker{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kicker b{color:var(--accent)}
+.by{color:var(--muted);font-size:15.5px}
+.lead{font-size:19px;line-height:1.55;max-width:66ch;margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--fg);color:var(--fg);border-radius:6px;padding:7px 14px}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary:hover{background:var(--accent);color:var(--bg)}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.scroll{overflow-x:auto}
+figure svg{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sans)}
+figcaption{color:var(--muted);font-size:14.5px;margin-top:12px;max-width:86ch}
+figcaption b{color:var(--fg)}
+.box{fill:var(--card);stroke:var(--fg);stroke-width:1.3}
+.prog{stroke-dasharray:5 4}
+.hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.t{font-size:14px;font-weight:600;fill:var(--fg)}
+.s{font-size:12px;fill:var(--muted)}
+.e{font-size:12px;fill:var(--fg)}
+.cap{font-size:13px;font-weight:700;fill:var(--accent)}
+.code{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.ar{stroke:var(--fg);stroke-width:1.3;fill:none}
+.ah{fill:var(--fg)}
+.ax{font-size:12px;fill:var(--muted)}
+.lab{font-size:13.5px;fill:var(--fg)}
+.lab.b{font-weight:600}
+.val{font-size:13px;fill:var(--fg);font-variant-numeric:tabular-nums}
+.gridl{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1}
+.conn{stroke:var(--muted);stroke-width:2}
+.d-plain{fill:var(--plain);stroke:var(--card);stroke-width:2}
+.d-check{fill:var(--check);stroke:var(--card);stroke-width:2}
+.w-check{stroke:var(--check);stroke-width:2}
+.d-other{fill:var(--muted);stroke:var(--card);stroke-width:2}
+.w-other{stroke:var(--muted);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sw{display:inline-block;width:22px;height:12px;border:1.5px solid var(--fg);border-radius:2px;vertical-align:-1px;margin-right:6px}
+.sw.p{border-style:dashed}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:600px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ours td{background:var(--accent-soft);font-weight:600}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:3px}
+ul,ol{margin:0;padding-left:1.3em;max-width:74ch}
+li{margin:5px 0}
+.finding{border-left:3px solid var(--accent);padding-left:14px}
+.finding b{display:block}
+.sum{font-family:var(--mono);font-size:14px;background:var(--accent-soft);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px 14px}
+.board label{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--muted);min-width:0}
+.board select{font:inherit;font-size:15px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.board select:disabled{opacity:.45}
+.board select:focus-visible,.presets button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:inherit;font-size:14.5px;color:var(--fg);background:var(--card);border:1px solid var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer}
+.presets button:hover{background:var(--accent-soft)}
+.readout{font-size:15px}
+.readout b{color:var(--fg)}
+details{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details .scroll{margin-top:10px}
+.st{font-weight:600;white-space:nowrap}
+.st.done{color:var(--accent)}
+.st.run{color:var(--plain)}
+.st.todo{color:var(--muted)}
+.mini{font:inherit;font-size:13.5px;color:var(--accent);background:none;border:1px solid var(--line);border-radius:5px;padding:2px 9px;cursor:pointer}
+.mini:hover{background:var(--accent-soft)}
+.mini:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+td[rowspan]{font-weight:600}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:600px){ h1{font-size:27px} .lead{font-size:17.5px} body{font-size:16px} }
+.ex{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;max-width:80ch}
+.ex p{font-size:15.5px}
+.tnote{color:var(--muted);font-size:14.5px}
+.tnote b{color:var(--fg)}
+details ul{margin-top:10px}
+details li{margin:8px 0}
+details h3{margin-top:14px}
+figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+.two{display:grid;grid-template-columns:1fr;gap:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Technical report · <b>November 2026</b></div>
+  <h1>Adaptive Graph Harness Optimization for LLM Agents: Where Do the Gains Come From?</h1>
+  <div class="by">Yiwen Lu · University of Notre Dame</div>
+  <p class="lead">We evaluate three increasingly adaptive forms of harness-graph optimization under one out-of-sample rule: every graph choice is scored on tasks, repositories or runs that did not inform it. Within a single model, graph adaptation shows no detectable gain in repair or task success over simple fixed baselines. Large measured gains come from executed-test feedback, call budget, model choice and stopping rules.</p>
+  <div class="links">
+    <a class="btn primary" href="harness_graph_report.pdf">Report (PDF)</a>
+    <a class="btn" href="https://github.com/EvenEureka/harness-graph">Code and results</a>
+    <a class="btn" href="https://github.com/EvenEureka/harness-graph/blob/main/AGENTS.md">Protocol of the prospective test</a>
+  </div>
+  <figure style="margin-top:22px">
+    <img src="fig/fig1_where_gains_come_from.png" alt="Two bar panels with 95% intervals. Left, changing the graph: six comparisons between minus 5.0 and plus 0.5 points. Right, feedback, budget and model choice: seven comparisons between plus 2.7 and plus 14.8 points.">
+    <figcaption><b>Where harness gains come from.</b> Each bar is one paired comparison with its 95% bootstrap interval: (a) graph adaptation against a fixed baseline, (b) feedback, budget and model selection. The bars come from different experiments and task pools; the starred bar is a replay of stored runs.</figcaption>
+  </figure>
+</header>
+
+<section id="question">
+  <h2>The question</h2>
+  <p>An LLM agent is a model plus a <em>harness</em>: the control program that decides how the model is prompted, when its work is checked, and what happens after a failure. Recent work writes the harness as a graph and optimizes it automatically, by searching for one graph per benchmark, by routing each task to a graph, or by intervening in the middle of a run. Each step reports gains. When a graph optimizer reports a gain, how much of it comes from the graph?</p>
+  <p>The question is hard because pools of graphs look better in hindsight than they are. Choosing the best of three graphs for each task after the fact looks {{gap_lo}} to {{gap_hi}} points better than a fixed graph. Yet two runs of the <em>same</em> graph already disagree on {{dis_same}} of tasks, against {{dis_diff}} for two different graphs. When the per-task choice is scored on a fresh run of the same tasks, the advantage shrinks to within one point.</p>
+  <figure>
+    <img src="fig/fig2_hindsight_vs_new_run.png" alt="Three panels of three bars each. On SWE-smith: fixed graph {{hs_fixed}}, per-task choice in hindsight {{hs_hind}}, per-task choice on a new run {{hs_new}}. The AppWorld panels show the same pattern for two models.">
+    <figcaption><b>Per-task advantages seen in hindsight shrink to within one point on a fresh run.</b> Three graphs per panel. Middle bar: the best graph per task, chosen and scored on the same runs. Right bar: chosen on earlier runs and scored on a new run of the same task. Dashed line: one fixed graph.</figcaption>
+  </figure>
+</section>
+
+<section id="setup">
+  <h2>Harness graphs and three regimes of adaptation</h2>
+  <p>A <b>node</b> is one unit of execution: an agent conversation in which the model issues shell commands until it submits, or a program such as a test run. A node reads and writes a shared state (the conversation, the working copy of the repository, the latest feedback) and returns an outcome label. An <b>edge</b> is a control rule: node X returned outcome r, so node Y runs next.</p>
+  <ul>
+    <li><b>Plain loop.</b> One node, <code>solve</code>, with one edge: <code>done</code> → submit.</li>
+    <li><b>Check-and-retry.</b> Adds the program node <code>check</code>, which runs the task's tests on the current patch. Edges: <code>solve</code> returns <code>done</code> → <code>check</code>; <code>check</code> returns <code>pass</code> → submit, or <code>fail</code> → back to <code>solve</code> with the failure output written into the conversation, at most twice. The conversation is kept across retries.</li>
+  </ul>
+  <p>We push graph adaptivity through three regimes and score each one out of sample:</p>
+  <ol>
+    <li><b>Static graph search</b> explores a space of {{distinct}} graphs to select one harness for all tasks. The selected graph is scored on tasks the search never saw.</li>
+    <li><b>Pre-run routing</b> freezes a feature-based router that picks one of three graphs per task before the run. It is scored on held-out tasks.</li>
+    <li><b>Mid-run trajectory switching</b> checkpoints open runs at call 20, reads eight features of the trajectory without a model call, and routes the remaining budget to one of four subgraphs: continue the conversation, reset it with a programmatic digest, fork into two branches, or stop early. The controller is fitted on 15 repositories, frozen, and tested on {{rb_repos}} repositories on which no agent had run.</li>
+  </ol>
+  <figure>
+    <img src="fig/fig4_method_overview.png" alt="Diagram of mid-run switching in two panels. Top: training runs follow the work-and-test loop to a checkpoint, each subgraph is replayed from the snapshot, and a controller is fitted and frozen. Bottom: at test time a router sends an open run to Continue, Reset, Fork-Join or Stop.">
+    <figcaption><b>Mid-run trajectory switching.</b> <em>Work</em> is the agent conversation, <em>Test</em> the program that runs the visible tests, <em>Digest</em> a program that summarizes the repository state; edges are labelled with the outcome that triggers them. On the prospective test this controller does not outperform always choosing Continue (table below).</figcaption>
+  </figure>
+  <p>The tasks are SWE-smith bug repairs in real Python repositories, run with Qwen3.8-27B under a cap of 50 model calls, and AppWorld app-API tasks, run with two hosted models. The study comprises 24,845 scored SWE-smith trajectories and 7,506 AppWorld runs.</p>
+</section>
+
+<section id="graph">
+  <h2>1 · Single-model graph adaptation against fixed baselines</h2>
+  <div class="finding"><p><b>Static search.</b>On {{f_tasks}} fresh tasks the graph selected by search repairs {{f_top}} against {{f_h04}} for check-and-retry, a difference of {{f_d}} points [{{f_lo}}, {{f_hi}}], while using {{f_tok}} fewer tokens. The check itself matters far more: check-and-retry repairs {{f_k_h04}} of those tasks in a single run against {{f_k_h01}} for the plain loop, {{f_k}} points [{{f_k_lo}}, {{f_k_hi}}]. All ten live searches end on a graph with the enforced check.</p></div>
+  <div class="finding"><p><b>Pre-run routing.</b>On {{c_tasks}} held-out tasks the frozen router repairs {{rt_router}} and the fixed graph selected on the training data {{rt_fixed}}: {{rt_d}} points {{rt_ci}}. Picking the best graph per task in hindsight would give {{rt_oracle}}.</p></div>
+  <div class="finding"><p><b>Hindsight versus fresh runs.</b>On SWE-smith the per-task best in hindsight reaches {{hs_hind}} against {{hs_fixed}} for the best fixed graph; picked on one run and scored on the other it reaches {{hs_new}}. On AppWorld, choosing among three graphs from two runs and scoring on a third changes success by {{aw_lu_d}} points {{aw_lu_ci}} for gpt-6-luna and {{aw_te_d}} points {{aw_te_ci}} for gpt-6.1-terra, where the hindsight gaps are {{aw_lu_gap}} and {{aw_te_gap}} points.</p></div>
+</section>
+
+<section id="midrun">
+  <h2>2 · Mid-run switching: a prospective test</h2>
+  <p>The most adaptive regime decides after 20 calls of the run are known. On the {{tr_tasks}} usable training tasks, always continuing repairs {{tr_cont}}, always resetting {{tr_reset}} and always forking {{tr_fork}}. Continue fails on {{or_train_fail}} open runs and another subgraph repairs {{or_train_saved}} of them, so on these recorded runs any rule that chooses among the three subgraphs is bounded at {{or_train_gain}} points above always continuing.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Policy at call 20, {{rb_tasks}} test tasks</th><th class="num">Repair</th><th class="num">Calls</th><th class="num">Tokens</th><th class="num">Repair vs. always continue</th></tr>
+    <tr class="ours"><td>Always continue</td><td class="num">{{rb_cont}}</td><td class="num">{{rb_cont_calls}}</td><td class="num">{{rb_cont_tok}}</td><td class="num">n/a</td></tr>
+    <tr><td>Frozen controller, accuracy setting</td><td class="num">{{rb_ctl}}</td><td class="num">{{rb_ctl_calls}}</td><td class="num">{{rb_ctl_tok}}</td><td class="num">{{rb_ctl_d}} {{rb_ctl_ci}}</td></tr>
+    <tr><td>Frozen controller, cost-saving setting</td><td class="num">{{rb_cons}}</td><td class="num">{{rb_cons_calls}}</td><td class="num">{{rb_cons_tok}}</td><td class="num">{{rb_cons_d}} {{rb_cons_ci}}</td></tr>
+    <tr><td>Random routing, same shares</td><td class="num">{{rb_rand}}</td><td class="num">{{rb_rand_calls}}</td><td class="num">n/a</td><td class="num">{{rb_rand_d}}</td></tr>
+    <tr><td>Always reset with digest</td><td class="num">{{rb_reset}}</td><td class="num">{{rb_reset_calls}}</td><td class="num">{{rb_reset_tok}}</td><td class="num">{{rb_reset_d}}</td></tr>
+    <tr><td>Always fork-join</td><td class="num">{{rb_fork}}</td><td class="num">{{rb_fork_calls}}</td><td class="num">{{rb_fork_tok}}</td><td class="num">{{rb_fork_d}}</td></tr>
+    <tr><td>Submit the call-20 patch</td><td class="num">{{rb_stop}}</td><td class="num">{{rb_stop_calls}}</td><td class="num">{{rb_stop_tok}}</td><td class="num">{{rb_stop_d}}</td></tr>
+  </table>
+  </div>
+  <p class="tnote"><b>Prospective mid-run test on {{rb_tasks}} tasks from {{rb_repos}} unseen repositories.</b> Calls and tokens are means per task over the whole run; differences are in points, with 95% repository-bootstrap intervals for the two controller rows. {{rb_open}} runs are open at call 20.</p>
+  <div class="finding"><p><b>Test-set results.</b>Always continuing has the highest repair rate, {{rb_cont}}, and the frozen controller trails it by {{rb_ctl_gap}} points {{rb_ctl_ci}}. The controller routes {{rb_share_cont}} of open runs to continue, {{rb_share_reset}} to reset and {{rb_share_fork}} to fork-join. Both registered endpoints are missed. Of the {{or_test_fail}} open runs on which continue fails, another subgraph repairs {{or_test_saved}}, so hindsight selection among the three recorded branches gains at most {{or_test_gain}} points over always continuing.</p></div>
+  <div class="finding"><p><b>Late checkpoint.</b>Moving the decision to call 40 under an 80-call cap gives the same order: over {{lt_tasks}} tasks, continuing repairs {{lt_cont}} and resetting {{lt_reset}}, a difference of {{lt_d}} points {{lt_ci}}.</p></div>
+  <figure>
+    <img src="fig/fig5_midrun_routing.png" alt="Left: repair rate when every open run takes the same action, at call 20 on training and test sets and at call 40. Always continue is highest in every group. Right: repair against mean calls on the test set for uniform caps and for the learned controller over cost penalties.">
+    <figcaption><b>Mid-run switching.</b> (a) Repair rate when every open run takes the same action; the numbers inside the bars are mean calls. (b) Test set: always continuing truncated at every uniform cap, and a diagnostic sweep of the learned controller over its cost penalty.</figcaption>
+  </figure>
+  <div class="finding"><p><b>Inside the restarted runs.</b>The {{cs_n}} call-40 runs that only continuing repairs use {{cs_reset_calls}} calls after the restart, against {{cs_cont_calls}} for the continued conversation, and {{cs_cap}} of them end on the call cap. Grouping shell commands by prefix labels {{cs_read}} of post-restart commands as read-oriented. One restarted agent writes, “the current diff shows some changes were made, but they look like they might have been intentionally broken or are incorrect”, and goes back to the original files. Even on the {{cs_both}} runs that both actions repair, the restart uses {{cs_both_reset}} calls and the continuation {{cs_both_cont}}.</p></div>
+</section>
+
+<section id="feedback">
+  <h2>3 · What check-and-retry contributes</h2>
+  <figure>
+    <img src="fig/fig3_e2_steps_e1_control.png" alt="Three panels. Left: plain loop {{e2_plain}}, sent back without a check {{e2_forced}}, pass/fail check {{e2_binary}}, check with diagnostics {{e2_full}}. Middle: on unseen tests, plain loop {{e1_plain}} and check-and-retry {{e1_check}}. Right: {{a1_before}} after 50 calls and {{a1_after}} after 100 calls.">
+    <figcaption><b>What check-and-retry contributes.</b> (a) Four ablation variants on {{e2_tasks}} tasks with two runs each; the text inside each bar is the mean number of model calls. (b) Patches that pass the withheld failing tests and every previously passing test, on {{e1_tasks}} tasks. (c) The patch after call 50 against the final patch under a 100-call cap. Whiskers are 95% bootstrap intervals.</figcaption>
+  </figure>
+  <div class="finding"><p><b>Executed feedback.</b>Full check-and-retry repairs {{e2_full}} of {{e2_tasks}} tasks against {{e2_plain}} for the plain loop. Sending the agent back twice without running a check adds {{e2_forced_d}} points {{e2_forced_ci}}. A check that tells the agent only that it failed adds a further {{e2_binary_d}} points {{e2_binary_ci}}, and the failure output another {{e2_full_d}} points {{e2_full_ci}}.</p></div>
+  <div class="finding"><p><b>Transfer to withheld tests.</b>With about half of the failing-test files removed from the workspace, and scored on those withheld tests, check-and-retry reaches {{e1_check}} against {{e1_plain}} for the plain loop, a difference of {{e1_d}} points {{e1_ci}}.</p></div>
+  <div class="finding"><p><b>Call budget.</b>In {{a1_runs}} runs with a 100-call cap, the patch after call 50 is a repair in {{a1_before}} of cases and the final patch in {{a1_after}}, a gain of {{a1_d}} points {{a1_ci}}.</p></div>
+</section>
+
+<section id="cost">
+  <h2>4 · Model escalation and early stopping</h2>
+  <div class="finding"><p><b>Cross-model selection.</b>On {{aw_tasks}} AppWorld tasks, per-task selection among six model and graph configurations reaches {{aw_all_new}} on a new run against {{aw_all_fixed}} for the best fixed configuration, a gain of {{aw_all_d}} points {{aw_all_ci}}.</p></div>
+  <div class="finding"><p><b>Judge-gated cascade.</b>A cascade runs the cheap model first; a judge reads the transcript without the grade, and a verdict of “not completed” starts the strong model. Replayed on {{cas_runs}} stored runs, it succeeds on {{cas}} of tasks at {{cas_usd}} per task against {{te}} at {{te_usd}} for the strong model alone: {{cas_d}} points lower {{cas_ci}} at {{cas_cost}} of the cost, and {{cas_rand}} points above escalating the same share of runs at random {{cas_rand_ci}}.</p></div>
+  <div class="finding"><p><b>Scheduled early stopping.</b>A harness that runs the visible tests itself and ends the run on a pass saves calls the agent would spend before submitting. Replayed on the stored test runs, a check after every call from call 20 saves {{fc1_calls}} of calls {{fc1_calls_ci}} and {{fc1_tok}} of tokens {{fc1_tok_ci}}, with the repair rate unchanged at {{fc_repair}}; a check every five calls saves {{fc5_calls}} and {{fc5_tok}}.</p></div>
+  <figure>
+    <img src="fig/fig6_efficiency_levers.png" alt="Left: savings in calls and tokens grow as the scheduled check runs more often, up to {{fc1_calls}} of calls and {{fc1_tok}} of tokens. Right: cost against success on AppWorld for the cheap model, the strong model, the judge cascade and an oracle cascade.">
+    <figcaption><b>Cost savings from a scheduled check and from model escalation.</b> (a) Savings in calls and tokens when the harness checks the visible tests on a schedule from call 20 and ends the run on a pass. (b) AppWorld: the judge-gated cascade at the rule fixed in advance (large star) and at twelve probability thresholds (small stars), against choosing a model at random (dotted line).</figcaption>
+  </figure>
+</section>
+
+<section id="takeaway">
+  <h2>What this means for harness engineering</h2>
+  <p>For agents with executable checks, these results point harness engineering toward four design choices: how an executed check controls continuation, how long the agent continues in context, which model executes the task, and when a solved run is terminated. They also give a simple evaluation baseline for future graph optimizers: score every adaptive choice on fresh runs against context-preserving check-and-retry under the same call cap.</p>
+  <details>
+    <summary>Details and limits</summary>
+    <ul>
+      <li><b>Seven test repositories.</b> The repository split leaves seven clusters for the bootstrap of the prospective test, so its intervals are coarse. The ordering of the fixed actions and the scheduled-check savings agree between the training and test sets.</li>
+      <li><b>Supplied tests.</b> The positive feedback findings use supplied tests. With the grading tests hidden, check-and-retry and the plain loop repair similar shares of the held-out tasks.</li>
+      <li><b>Causes.</b> The experiments compare outcomes of whole subgraphs and do not isolate the loss of the conversation as the cause of the restart and fork deficits. The four ablation variants do not give a unique causal split.</li>
+      <li><b>Replays.</b> The cascade and the scheduled check are replays of stored runs, and test time is not counted in their savings.</li>
+      <li><b>Audit record.</b> Four protocol gates of the prospective test were audited independently with Codex. Gate 4 is recorded as failed on one item: no uniform call cap matches the controller's mean calls, so the cap baseline is always continuing itself. The gate verdicts and the deviations from the protocol are in Appendix A of the report and in <code>artifacts/audit_gates.json</code>.</li>
+      <li><b>Scope.</b> The SWE-smith results use one 27B open model with thinking disabled; the AppWorld results use three graphs and two models.</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  Every numerical result on this page is filled in from the result files by <a href="https://github.com/EvenEureka/harness-graph/blob/main/scripts/build_page.py"><code>scripts/build_page.py</code></a>. Code and results: <a href="https://github.com/EvenEureka/harness-graph">github.com/EvenEureka/harness-graph</a>.
+</footer>
+</div>
+</body>
+</html>

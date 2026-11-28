@@ -1,0 +1,18 @@
+{
+ "candidates_with_two_or_more_failing_test_files": 644,
+ "outcome": {
+  "primary": 415,
+  "incomplete": 128,
+  "not decomposable: hunk_changes_only_blank_lines": 18,
+  "not decomposable: state_full_did_not_apply_or_run_every_test": 1,
+  "not decomposable: change_outside_any_function": 9,
+  "not decomposable: a_test_fails_only_under_the_combination": 15,
+  "not decomposable: state_component_did_not_apply_or_run_every_test": 2,
+  "not decomposable: a_component_alone_fails_no_test": 12,
+  "one import unit, no split": 3,
+  "not decomposable: test_file_not_readable_or_not_parsed": 36,
+  "not decomposable: a_failing_test_passes_with_the_whole_bug": 5
+ },
+ "components_sha256": "a6dc00097fcdb1a9",
+ "sha256": "06f89cf725b4bb04"
+}

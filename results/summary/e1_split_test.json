@@ -1,0 +1,593 @@
+{
+ "note": "validity control of the check-and-retry finding; tasks from the follow-up set, used as development data",
+ "graphs": {
+  "plain_loop": "g-p0-fn-t0-vn-k0-c0-snon",
+  "check_and_retry": "g-p0-fn-t0-vn-kcon2-c0-snon"
+ },
+ "model": "qwen3.8-27b",
+ "seeds": [
+  0,
+  1
+ ],
+ "cap": 50,
+ "margin": 0.05,
+ "stored_record_problems": [],
+ "n_problems": 0,
+ "engine_error_records_rerun": 0,
+ "primary_block": {
+  "tasks": 240,
+  "runs": 960,
+  "every_withheld_failing_test_and_every_passing_test": {
+   "plain_loop": {
+    "mean": 0.6125,
+    "lo": 0.55625,
+    "hi": 0.6645833333333333,
+    "n_tasks": 240
+   },
+   "check_and_retry": {
+    "mean": 0.7083333333333334,
+    "lo": 0.65625,
+    "hi": 0.7541666666666667,
+    "n_tasks": 240
+   },
+   "check_minus_plain": {
+    "mean": 0.09583333333333334,
+    "lo": 0.052083333333333336,
+    "hi": 0.13958333333333334,
+    "n_tasks": 240
+   },
+   "tasks_better_worse": [
+    43,
+    15
+   ]
+  },
+  "full_grader": {
+   "plain_loop": {
+    "mean": 0.40208333333333335,
+    "lo": 0.3458333333333333,
+    "hi": 0.45625,
+    "n_tasks": 240
+   },
+   "check_and_retry": {
+    "mean": 0.6520833333333333,
+    "lo": 0.6041666666666666,
+    "hi": 0.6979166666666666,
+    "n_tasks": 240
+   },
+   "check_minus_plain": {
+    "mean": 0.25,
+    "lo": 0.19583333333333333,
+    "hi": 0.30625,
+    "n_tasks": 240
+   },
+   "tasks_better_worse": [
+    90,
+    16
+   ]
+  },
+  "every_shown_failing_test": {
+   "plain_loop": {
+    "mean": 0.5208333333333334,
+    "lo": 0.4666666666666667,
+    "hi": 0.575,
+    "n_tasks": 240
+   },
+   "check_and_retry": {
+    "mean": 0.8395833333333333,
+    "lo": 0.80625,
+    "hi": 0.8729166666666667,
+    "n_tasks": 240
+   },
+   "check_minus_plain": {
+    "mean": 0.31875,
+    "lo": 0.2625,
+    "hi": 0.375,
+    "n_tasks": 240
+   },
+   "tasks_better_worse": [
+    108,
+    16
+   ]
+  },
+  "share_of_withheld_failing_tests_passed": {
+   "plain_loop": {
+    "mean": 0.7423013976195875,
+    "lo": 0.6946598015775165,
+    "hi": 0.7856169524654738,
+    "n_tasks": 240
+   },
+   "check_and_retry": {
+    "mean": 0.8374693983659917,
+    "lo": 0.8000131068607551,
+    "hi": 0.8702170298118894,
+    "n_tasks": 240
+   },
+   "check_minus_plain": {
+    "mean": 0.09516800074640433,
+    "lo": 0.06125540999364048,
+    "hi": 0.13054030887482615,
+    "n_tasks": 240
+   },
+   "tasks_better_worse": [
+    54,
+    19
+   ]
+  },
+  "share_of_shown_failing_tests_passed": {
+   "plain_loop": {
+    "mean": 0.7710777986845834,
+    "lo": 0.7347327698571913,
+    "hi": 0.80705130116966,
+    "n_tasks": 240
+   },
+   "check_and_retry": {
+    "mean": 0.9285873760980714,
+    "lo": 0.9079567613688871,
+    "hi": 0.9484338828608658,
+    "n_tasks": 240
+   },
+   "check_minus_plain": {
+    "mean": 0.15750957741348806,
+    "lo": 0.11949824501425721,
+    "hi": 0.19507060829107786,
+    "n_tasks": 240
+   },
+   "tasks_better_worse": [
+    110,
+    23
+   ]
+  },
+  "withheld_test_rejection_among_partial_evaluator_acceptances": {
+   "plain_loop": {
+    "rejected": 57,
+    "accepted": 250,
+    "rate": 0.228,
+    "lo": 0.16342218673942363,
+    "hi": 0.29910714285714285,
+    "undefined_draws": 0,
+    "with_passing_tests_of_withheld_files": {
+     "rejected": 57,
+     "accepted": 250,
+     "rate": 0.228,
+     "lo": 0.16342218673942363,
+     "hi": 0.29910714285714285,
+     "undefined_draws": 0
+    }
+   },
+   "check_and_retry": {
+    "rejected": 90,
+    "accepted": 403,
+    "rate": 0.22332506203473945,
+    "lo": 0.1740231507622812,
+    "hi": 0.2773608792692762,
+    "undefined_draws": 0,
+    "with_passing_tests_of_withheld_files": {
+     "rejected": 90,
+     "accepted": 403,
+     "rate": 0.22332506203473945,
+     "lo": 0.1740231507622812,
+     "hi": 0.2773608792692762,
+     "undefined_draws": 0
+    }
+   }
+  },
+  "cost_per_run": {
+   "plain_loop": {
+    "model_calls": 25.789583333333333,
+    "tokens": 288651.75625,
+    "ended_by": {
+     "end": 424,
+     "model_call_budget": 55,
+     "context_exceeded": 1
+    },
+    "not_graded_empty_diff": 4,
+    "grader_timeouts": 0,
+    "graded_runs_with_a_test_the_grader_did_not_run": 0,
+    "check_visits": 0,
+    "check_visits_without_a_measured_baseline": 0
+   },
+   "check_and_retry": {
+    "model_calls": 32.045833333333334,
+    "tokens": 382112.1145833333,
+    "ended_by": {
+     "end": 379,
+     "model_call_budget": 95,
+     "visit_cap": 5,
+     "context_exceeded": 1
+    },
+    "not_graded_empty_diff": 4,
+    "grader_timeouts": 1,
+    "graded_runs_with_a_test_the_grader_did_not_run": 1,
+    "check_visits": 586,
+    "check_visits_without_a_measured_baseline": 0
+   }
+  }
+ },
+ "primary": {
+  "mean": 0.09583333333333334,
+  "lo": 0.052083333333333336,
+  "hi": 0.13958333333333334,
+  "n_tasks": 240,
+  "reading": "positive transfer advantage supported"
+ },
+ "primary_leaving_one_repository_out": {
+  "min": 0.08064516129032258,
+  "max": 0.10829493087557604
+ },
+ "secondary_withheld_tests_detect_every_component": {
+  "tasks": 64,
+  "runs": 256,
+  "every_withheld_failing_test_and_every_passing_test": {
+   "plain_loop": {
+    "mean": 0.4921875,
+    "lo": 0.3984375,
+    "hi": 0.5859375,
+    "n_tasks": 64
+   },
+   "check_and_retry": {
+    "mean": 0.6015625,
+    "lo": 0.5078125,
+    "hi": 0.6953125,
+    "n_tasks": 64
+   },
+   "check_minus_plain": {
+    "mean": 0.109375,
+    "lo": 0.0078125,
+    "hi": 0.2109375,
+    "n_tasks": 64
+   },
+   "tasks_better_worse": [
+    14,
+    7
+   ]
+  },
+  "full_grader": {
+   "plain_loop": {
+    "mean": 0.4453125,
+    "lo": 0.3515625,
+    "hi": 0.53125,
+    "n_tasks": 64
+   },
+   "check_and_retry": {
+    "mean": 0.5703125,
+    "lo": 0.484375,
+    "hi": 0.65625,
+    "n_tasks": 64
+   },
+   "check_minus_plain": {
+    "mean": 0.125,
+    "lo": 0.0234375,
+    "hi": 0.2265625,
+    "n_tasks": 64
+   },
+   "tasks_better_worse": [
+    16,
+    7
+   ]
+  },
+  "every_shown_failing_test": {
+   "plain_loop": {
+    "mean": 0.6328125,
+    "lo": 0.5390625,
+    "hi": 0.7265625,
+    "n_tasks": 64
+   },
+   "check_and_retry": {
+    "mean": 0.8359375,
+    "lo": 0.765625,
+    "hi": 0.8984375,
+    "n_tasks": 64
+   },
+   "check_minus_plain": {
+    "mean": 0.203125,
+    "lo": 0.09375,
+    "hi": 0.3125,
+    "n_tasks": 64
+   },
+   "tasks_better_worse": [
+    20,
+    5
+   ]
+  },
+  "share_of_withheld_failing_tests_passed": {
+   "plain_loop": {
+    "mean": 0.7292209468940676,
+    "lo": 0.6586064728628269,
+    "hi": 0.7973639051587504,
+    "n_tasks": 64
+   },
+   "check_and_retry": {
+    "mean": 0.8002422533794136,
+    "lo": 0.7371771501016137,
+    "hi": 0.8614913845269834,
+    "n_tasks": 64
+   },
+   "check_minus_plain": {
+    "mean": 0.07102130648534585,
+    "lo": 0.01216299415372423,
+    "hi": 0.13610637545576754,
+    "n_tasks": 64
+   },
+   "tasks_better_worse": [
+    20,
+    9
+   ]
+  },
+  "share_of_shown_failing_tests_passed": {
+   "plain_loop": {
+    "mean": 0.8300089969789171,
+    "lo": 0.7662486072651113,
+    "hi": 0.8890444346613104,
+    "n_tasks": 64
+   },
+   "check_and_retry": {
+    "mean": 0.9282154754505197,
+    "lo": 0.8854315361848583,
+    "hi": 0.9670182068234457,
+    "n_tasks": 64
+   },
+   "check_minus_plain": {
+    "mean": 0.09820647847160266,
+    "lo": 0.03480940151540314,
+    "hi": 0.16875619764161973,
+    "n_tasks": 64
+   },
+   "tasks_better_worse": [
+    21,
+    7
+   ]
+  },
+  "withheld_test_rejection_among_partial_evaluator_acceptances": {
+   "plain_loop": {
+    "rejected": 24,
+    "accepted": 81,
+    "rate": 0.2962962962962963,
+    "lo": 0.19230769230769232,
+    "hi": 0.4062585851648352,
+    "undefined_draws": 0,
+    "with_passing_tests_of_withheld_files": {
+     "rejected": 24,
+     "accepted": 81,
+     "rate": 0.2962962962962963,
+     "lo": 0.19230769230769232,
+     "hi": 0.4062585851648352,
+     "undefined_draws": 0
+    }
+   },
+   "check_and_retry": {
+    "rejected": 34,
+    "accepted": 107,
+    "rate": 0.3177570093457944,
+    "lo": 0.22321428571428573,
+    "hi": 0.415843774642951,
+    "undefined_draws": 0,
+    "with_passing_tests_of_withheld_files": {
+     "rejected": 34,
+     "accepted": 107,
+     "rate": 0.3177570093457944,
+     "lo": 0.22321428571428573,
+     "hi": 0.415843774642951,
+     "undefined_draws": 0
+    }
+   }
+  },
+  "cost_per_run": {
+   "plain_loop": {
+    "model_calls": 23.296875,
+    "tokens": 226931.359375,
+    "ended_by": {
+     "end": 116,
+     "model_call_budget": 12
+    },
+    "not_graded_empty_diff": 1,
+    "grader_timeouts": 0,
+    "graded_runs_with_a_test_the_grader_did_not_run": 0,
+    "check_visits": 0,
+    "check_visits_without_a_measured_baseline": 0
+   },
+   "check_and_retry": {
+    "model_calls": 28.7578125,
+    "tokens": 310752.7109375,
+    "ended_by": {
+     "end": 102,
+     "model_call_budget": 24,
+     "visit_cap": 2
+    },
+    "not_graded_empty_diff": 0,
+    "grader_timeouts": 1,
+    "graded_runs_with_a_test_the_grader_did_not_run": 1,
+    "check_visits": 148,
+    "check_visits_without_a_measured_baseline": 0
+   }
+  }
+ },
+ "incomplete_shown_component_detection_block": {
+  "tasks": 92,
+  "runs": 368,
+  "every_withheld_failing_test_and_every_passing_test": {
+   "plain_loop": {
+    "mean": 0.483695652173913,
+    "lo": 0.3858695652173913,
+    "hi": 0.5760869565217391,
+    "n_tasks": 92
+   },
+   "check_and_retry": {
+    "mean": 0.5,
+    "lo": 0.40217391304347827,
+    "hi": 0.5870923913043484,
+    "n_tasks": 92
+   },
+   "check_minus_plain": {
+    "mean": 0.016304347826086956,
+    "lo": -0.03260869565217391,
+    "hi": 0.06521739130434782,
+    "n_tasks": 92
+   },
+   "tasks_better_worse": [
+    7,
+    4
+   ]
+  },
+  "full_grader": {
+   "plain_loop": {
+    "mean": 0.3641304347826087,
+    "lo": 0.27717391304347827,
+    "hi": 0.45108695652173914,
+    "n_tasks": 92
+   },
+   "check_and_retry": {
+    "mean": 0.4782608695652174,
+    "lo": 0.3858695652173913,
+    "hi": 0.5652173913043478,
+    "n_tasks": 92
+   },
+   "check_minus_plain": {
+    "mean": 0.11413043478260869,
+    "lo": 0.043478260869565216,
+    "hi": 0.18478260869565216,
+    "n_tasks": 92
+   },
+   "tasks_better_worse": [
+    18,
+    3
+   ]
+  },
+  "every_shown_failing_test": {
+   "plain_loop": {
+    "mean": 0.782608695652174,
+    "lo": 0.7065217391304348,
+    "hi": 0.8586956521739131,
+    "n_tasks": 92
+   },
+   "check_and_retry": {
+    "mean": 0.967391304347826,
+    "lo": 0.9347826086956522,
+    "hi": 0.9945652173913043,
+    "n_tasks": 92
+   },
+   "check_minus_plain": {
+    "mean": 0.18478260869565216,
+    "lo": 0.11413043478260869,
+    "hi": 0.2608695652173913,
+    "n_tasks": 92
+   },
+   "tasks_better_worse": [
+    19,
+    1
+   ]
+  },
+  "share_of_withheld_failing_tests_passed": {
+   "plain_loop": {
+    "mean": 0.5296620387285349,
+    "lo": 0.43896729235172327,
+    "hi": 0.6164218426501036,
+    "n_tasks": 92
+   },
+   "check_and_retry": {
+    "mean": 0.5561704088750125,
+    "lo": 0.4689475108225108,
+    "hi": 0.6382303707055945,
+    "n_tasks": 92
+   },
+   "check_minus_plain": {
+    "mean": 0.026508370146477566,
+    "lo": -0.01022436642641246,
+    "hi": 0.06730273482910953,
+    "n_tasks": 92
+   },
+   "tasks_better_worse": [
+    7,
+    6
+   ]
+  },
+  "share_of_shown_failing_tests_passed": {
+   "plain_loop": {
+    "mean": 0.8100748995250272,
+    "lo": 0.734986603336987,
+    "hi": 0.8795739708927048,
+    "n_tasks": 92
+   },
+   "check_and_retry": {
+    "mean": 0.9721014492753622,
+    "lo": 0.9423913043478261,
+    "hi": 0.9945652173913043,
+    "n_tasks": 92
+   },
+   "check_minus_plain": {
+    "mean": 0.16202654975033493,
+    "lo": 0.09543912130069421,
+    "hi": 0.23457069784435516,
+    "n_tasks": 92
+   },
+   "tasks_better_worse": [
+    19,
+    1
+   ]
+  },
+  "withheld_test_rejection_among_partial_evaluator_acceptances": {
+   "plain_loop": {
+    "rejected": 77,
+    "accepted": 144,
+    "rate": 0.5347222222222222,
+    "lo": 0.43834616538346166,
+    "hi": 0.6344827586206897,
+    "undefined_draws": 0,
+    "with_passing_tests_of_withheld_files": {
+     "rejected": 77,
+     "accepted": 144,
+     "rate": 0.5347222222222222,
+     "lo": 0.43834616538346166,
+     "hi": 0.6344827586206897,
+     "undefined_draws": 0
+    }
+   },
+   "check_and_retry": {
+    "rejected": 90,
+    "accepted": 178,
+    "rate": 0.5056179775280899,
+    "lo": 0.4161736052477756,
+    "hi": 0.6022727272727273,
+    "undefined_draws": 0,
+    "with_passing_tests_of_withheld_files": {
+     "rejected": 90,
+     "accepted": 178,
+     "rate": 0.5056179775280899,
+     "lo": 0.4161736052477756,
+     "hi": 0.6022727272727273,
+     "undefined_draws": 0
+    }
+   }
+  },
+  "cost_per_run": {
+   "plain_loop": {
+    "model_calls": 19.657608695652176,
+    "tokens": 169269.69565217392,
+    "ended_by": {
+     "end": 177,
+     "model_call_budget": 6,
+     "context_exceeded": 1
+    },
+    "not_graded_empty_diff": 2,
+    "grader_timeouts": 0,
+    "graded_runs_with_a_test_the_grader_did_not_run": 0,
+    "check_visits": 0,
+    "check_visits_without_a_measured_baseline": 0
+   },
+   "check_and_retry": {
+    "model_calls": 23.57608695652174,
+    "tokens": 216077.41847826086,
+    "ended_by": {
+     "end": 172,
+     "model_call_budget": 10,
+     "visit_cap": 2
+    },
+    "not_graded_empty_diff": 1,
+    "grader_timeouts": 0,
+    "graded_runs_with_a_test_the_grader_did_not_run": 0,
+    "check_visits": 228,
+    "check_visits_without_a_measured_baseline": 0
+   }
+  }
+ },
+ "verdict": "complete"
+}

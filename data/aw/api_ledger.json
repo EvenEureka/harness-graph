@@ -1,0 +1,86 @@
+{
+ "ceiling": 400.0,
+ "items": [
+  {
+   "name": "smokes and checks before the ledger (two smoke files were replaced; their cost is booked by hand)",
+   "allowance": 2.0,
+   "state": "closed",
+   "booked": 0.05,
+   "files": [
+    "results/raw/e2_smoke_luna/gpt-6-luna.jsonl",
+    "results/raw/aw_smoke/gpt-6-luna.jsonl",
+    "results/raw/aw_smoke/gpt-6-luna_g1g2.jsonl",
+    "results/raw/aw_smoke/final_code.jsonl"
+   ]
+  },
+  {
+   "name": "luna A1 extension (allocation line)",
+   "allowance": 28.0,
+   "state": "closed",
+   "files": [
+    "results/raw/a1_luna/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "L1 gpt-6-luna, train/dev premise",
+   "allowance": 60.0,
+   "state": "closed",
+   "files": [
+    "results/raw/aw/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "T1 gpt-6.1-terra, train/dev premise (with its smoke)",
+   "allowance": 55.0,
+   "state": "closed",
+   "files": [
+    "results/raw/aw/gpt-6.1-terra.jsonl",
+    "results/raw/aw_smoke/gpt-6.1-terra.jsonl"
+   ]
+  },
+  {
+   "name": "L2 gpt-6-luna, Test-Challenge premise",
+   "allowance": 25.0,
+   "state": "closed",
+   "files": [
+    "results/raw/aw_challenge/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "T2 gpt-6.1-terra, Test-Challenge premise",
+   "allowance": 140.0,
+   "state": "closed",
+   "files": [
+    "results/raw/aw_challenge/gpt-6.1-terra.jsonl"
+   ]
+  },
+  {
+   "name": "selector on Test-Normal (only if L1 or T1 reads GO)",
+   "allowance": 85.0,
+   "state": "closed",
+   "files": [],
+   "note": "withdrawn by the PI on 2026-11-27 before any Test-Normal run; nothing was spent"
+  },
+  {
+   "name": "online-control experiment: engine smokes on a hosted model (gpt-6-luna)",
+   "allowance": 3.0,
+   "state": "closed",
+   "files": [
+    "results/raw/o1_smoke/gpt-6-luna.jsonl",
+    "results/raw/o1_smoke2/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "AppWorld cascade judge (gpt-6-luna reads its own stored Challenge runs; PI instruction 2026-11-28 after external review)",
+   "allowance": 5.0,
+   "state": "closed",
+   "files": [
+    "results/raw/aw_judge/judge_gpt-6-luna.jsonl",
+    "results/raw/aw_judge/smoke_v0.jsonl"
+   ]
+  }
+ ],
+ "notes": [
+  "2026-11-27: the PI withdrew Panel S (gpt-6.2-sol) and the Test-Normal selector; neither was run."
+ ]
+}

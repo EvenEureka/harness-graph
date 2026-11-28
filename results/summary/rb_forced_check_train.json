@@ -1,0 +1,99 @@
+{
+ "tasks": 194,
+ "repositories": 15,
+ "base": {
+  "repair": 0.8195876288659794,
+  "calls": 33.0,
+  "tokens": 437502.94845360826
+ },
+ "schedules": {
+  "once_at_20": {
+   "runs_ended_by_the_check": 20,
+   "repair": 0.8195876288659794,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 32.5,
+   "call_saving": 0.015151515151515138,
+   "call_saving_ci": [
+    0.007805066169799499,
+    0.023849319479364604
+   ],
+   "tokens": 429479.90721649484,
+   "token_saving": 0.018338256383120477,
+   "token_saving_ci": [
+    0.007595407207719923,
+    0.029464224816149083
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  },
+  "every_10_from_20": {
+   "runs_ended_by_the_check": 64,
+   "repair": 0.8195876288659794,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 31.670103092783506,
+   "call_saving": 0.0402999062792877,
+   "call_saving_ci": [
+    0.029406646430620808,
+    0.05153587567774783
+   ],
+   "tokens": 408784.6391752577,
+   "token_saving": 0.06564140740047086,
+   "token_saving_ci": [
+    0.0441438378123616,
+    0.08683529867987948
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  },
+  "every_5_from_20": {
+   "runs_ended_by_the_check": 95,
+   "repair": 0.8195876288659794,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 31.11855670103093,
+   "call_saving": 0.057013433302093075,
+   "call_saving_ci": [
+    0.043206868500148425,
+    0.07148497806888482
+   ],
+   "tokens": 397733.94845360826,
+   "token_saving": 0.0908999588244307,
+   "token_saving_ci": [
+    0.06472082887055115,
+    0.11858440794215981
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  },
+  "every_call_from_20": {
+   "runs_ended_by_the_check": 105,
+   "repair": 0.8195876288659794,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 30.09278350515464,
+   "call_saving": 0.08809746954076847,
+   "call_saving_ci": [
+    0.06824556934545062,
+    0.10842059227774409
+   ],
+   "tokens": 378250.26804123714,
+   "token_saving": 0.1354337853534584,
+   "token_saving_ci": [
+    0.10008531095804621,
+    0.17411303026900363
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  }
+ }
+}

@@ -52,7 +52,18 @@ NODE_TYPES: dict[str, NodeType] = {t.name: t for t in [
         doc="Restore the repository and start a fresh conversation that carries only the lesson."),
     _nt("compact", ["next"], reads=["work"],
         doc="Replace the conversation with a model-written summary and the current diff."),
+    # AppWorld (second benchmark): the agent writes Python that calls app APIs; there is no repository and no test
+    _nt("aw_docs", ["next"], doc="One model call that names the APIs whose documentation it wants; the harness adds it."),
+    _nt("aw_execute", ["done"], writes=["work"],
+        doc="Model-in-the-loop segment: one piece of code per step, its output comes back, until the task is declared complete."),
+    _nt("aw_plan", ["next"], writes=["plan"], doc="One model call that writes the operations and their dependencies."),
+    _nt("aw_write", ["next"], writes=["program"], doc="One model call that writes one complete program for the whole task."),
+    _nt("aw_run", ["ok", "error"], reads=["program"], writes=["work", "feedback"],
+        doc="Run the program in the task world; 'error' when its execution raised."),
+    _nt("aw_rewrite", ["next"], reads=["feedback"], writes=["program"],
+        doc="One model call that rewrites the whole program after an execution error; the world keeps earlier effects."),
 ]}
+ACTING = ("agent", "aw_execute", "aw_run")          # node types that can change the thing being graded
 
 AGENT_ROLES = ("solve", "reproduce", "fix", "verify")
 
@@ -183,7 +194,7 @@ class Graph:
             if missing:
                 raise GraphError(f"node '{name}' ({node.type}) reads {sorted(missing)} "
                                  f"but not every path writes it first")
-        if not any(n.type == "agent" for n in self.nodes.values()):
+        if not any(n.type in ACTING for n in self.nodes.values()):
             raise GraphError("graph has no agent node, so nothing can change the repository")
 
     def _preds(self) -> dict[str, list[str]]:

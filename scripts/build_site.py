@@ -1,4 +1,5 @@
-"""Build docs/index.html from site/index.template.html, so that no number on the page is typed by hand.
+"""Compute the numbers of the static-search stages into results/summary/site_numbers.json (the page itself is built by
+scripts/build_page.py from site/page.template.html).
 
   python scripts/build_site.py
 
@@ -568,7 +569,7 @@ def main():
     N.update(hid_min=pts(min(hid)), hid_max=pts(max(hid)), raw=f'{space["raw_combinations"]:,}',
              distinct=f'{space["distinct_graph_signatures"]:,}', max_nodes=str(space["max_nodes"]))
     assert space["all_pass_static_checks"] and space["distinct_graph_signatures"] == space["after_rule_canonicalisation"]
-    assert space["distinct_graph_signatures"] == 3600, "docs/hero.svg (site/hero/fig_hg.py) says 3,600 graphs: redraw it"
+    assert space["distinct_graph_signatures"] == 3600, "the report and the page say 3,600 graphs"
     q = load("replay_search_qwen3.8-27b_visible_panel.json")
     t, hand = q["truth_all_tasks"], space["hand_written_points"]
     rest = [v for g, v in t.items() if g not in (hand[H01], hand[H04])]
@@ -590,17 +591,9 @@ def main():
     N["fig_main"] = fig_main(rows_vis + rows_hid)
     N["fig_variants"] = fig_variants(main_["conditions"])
 
-    page = (ROOT / "site" / "index.template.html").read_text()
-    used = set(re.findall(r"\{\{(\w+)\}\}", page))
-    if used - set(N):
-        raise SystemExit(f"template asks for unknown numbers: {sorted(used - set(N))}")
-    page = re.sub(r"\{\{(\w+)\}\}", lambda mm: N[mm.group(1)], page)
-    (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "index.html").write_text(page)
-    (ROOT / "docs" / ".nojekyll").write_text("")
     (S / "site_numbers.json").write_text(json.dumps(
         {"cost": cost, "numbers": {k: v for k, v in sorted(N.items()) if not k.startswith(("fig_", "search_rows"))}}, indent=1, ensure_ascii=False))
-    print(f"wrote docs/index.html ({len(page):,} characters); unused numbers: {sorted(set(N) - used)}")
+    print("wrote results/summary/site_numbers.json")
     for k, v in sorted(N.items()):
         if not k.startswith(("fig_", "search_rows")):
             print(f"  {k:12s} {v}")

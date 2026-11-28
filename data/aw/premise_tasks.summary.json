@@ -1,0 +1,25 @@
+{
+ "scenarios_in_train_and_dev": 49,
+ "debugging_scenarios_left_out": [
+  "82e2fac",
+  "692c77d",
+  "2a163ab",
+  "6104387",
+  "29caf6f",
+  "afc0fce"
+ ],
+ "eligible_scenarios": 43,
+ "chosen_scenarios": 40,
+ "tasks": 120,
+ "by_split": {
+  "train": 23,
+  "dev": 17
+ },
+ "tasks_by_difficulty": {
+  "1": 60,
+  "2": 48,
+  "3": 12
+ },
+ "tasks_file_sha256": "35fae8173a59bd6de37fc93bea2981675dd2c3ac5f4f1ef399ba56403c252126",
+ "sha256_of_concatenated_ids_without_separators": "fd605cea12e34658"
+}

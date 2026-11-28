@@ -1,0 +1,32 @@
+{
+ "split_sha256": "a7ee0bdaf4046965a66e80f6d2131759ce9ca259bc0feb6edcdacbcf14c9fe6a",
+ "gate1": {
+  "verdict": "PASS",
+  "by": "Codex",
+  "when": "2026-11-27 20:34 ET",
+  "evidence": "200/250 unique tasks, file hashes match, zero repository overlap, no prior execution on test repositories in data/**, results/raw/**, results/search/**"
+ },
+ "gate2": {
+  "verdict": "PASS",
+  "by": "Codex",
+  "when": "2026-11-27 21:10 ET",
+  "evidence": "first verdict FAIL (branch B cleanliness was checked against HEAD and the restore result ignored); fixed (restore must succeed, zero diff against the initial commit, no untracked file; regression test); re-check PASS. Features use the call-20 snapshot and bounded event prefix; RESET keeps edits; selector uses no model call and no grade. Smoke: results/raw/rb_smoke, 5 units ok, 4 routed."
+ },
+ "gate3": {
+  "verdict": "PASS",
+  "by": "Codex",
+  "when": "2026-11-27 23:55 ET",
+  "controller_sha256": "fe28d76f10d37b239feb6a2a201520fe374aac6016d074239052b68cc858520e",
+  "frozen_config_sha256": "029c1dfef886f75ea12815fc0089543af64a5457ff3959f01aa9a1222a861dfa",
+  "evidence": "200 unique train units from the frozen train split (194 ok, 6 base_error), train-file hashes match; no test-repository execution under results/raw, rb_test absent; rehearsal outputs used train directories only; grouped CV with fold-local scaling; recorded fallbacks lambda*=0.0 (no penalty reaches mean calls in [34,38]; always-continue averages 33.0) and lambda_cons=0.01 (no penalty within 1.0 point of always-continue on train CV); evaluate() refuses without this hash."
+ },
+ "gate4": {
+  "verdict": "FAIL",
+  "by": "Codex",
+  "when": "2026-11-28 01:55 ET",
+  "controller_sha256": "fe28d76f10d37b239feb6a2a201520fe374aac6016d074239052b68cc858520e",
+  "frozen_config_sha256": "029c1dfef886f75ea12815fc0089543af64a5457ff3959f01aa9a1222a861dfa",
+  "first_round": "FAIL: G1 clipped to cap 54 (30.992 vs 31.272 calls); G2 bootstrap resampled a fixed comparator instead of re-matching proportions in each draw; G2 realized calls differ (objection later withdrawn: the protocol matches action proportions). Fix: G2 proportions re-matched inside every draw, G1 flagged budget_matched=false; previous output kept as results/summary/rb_eval_v0_before_gate4_fix.json.",
+  "evidence": "FAIL solely on G1 strict matching: controller/configuration hashes still match Gate 3, and test-record hashes are unchanged. G2 matches the protocol's exact action proportions; its corrected 5,000-resample paired repository bootstrap recomputes proportions within each draw. G1 cannot be signed as strictly matched because it is not identifiable within caps 20-54: the policy averages 31.272 calls, exceeding cap 54's 30.992. The disclosed cap-54 comparison uses fewer calls and achieves higher repair; it does not establish an equal-budget contrast. Both endpoint flags remain false. This verdict does not require changing the frozen controller or collecting additional data."
+ }
+}

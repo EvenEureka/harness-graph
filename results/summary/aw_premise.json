@@ -1,0 +1,131 @@
+{
+ "note": "coverage premise; oracle coverage beyond reruns, not a selector",
+ "contrasts_in_the_family": 3,
+ "interval_level": 0.9833333333333333,
+ "descriptive_only_no_verdict": false,
+ "model": "gpt-6-luna",
+ "graphs": {
+  "incremental": "aw-g0-incremental",
+  "plan_then_execute": "aw-g1-plan-execute",
+  "program_then_rewrite": "aw-g2-program-rewrite"
+ },
+ "tasks": 120,
+ "scenarios": 40,
+ "caps": {
+  "model_calls": 50,
+  "total_tokens": 200000
+ },
+ "margin": 0.05,
+ "manifest": "4e31f64e8acee25d",
+ "attempts_by_status": {
+  "ok": 1080
+ },
+ "stored_record_problems": [],
+ "n_problems": 0,
+ "engine_error_records_rerun": 0,
+ "success_rate_per_run": {
+  "incremental": 0.8583333333333333,
+  "plan_then_execute": 0.8555555555555556,
+  "program_then_rewrite": 0.28888888888888886
+ },
+ "repeat_coverage": {
+  "incremental": 0.925,
+  "plan_then_execute": 0.925,
+  "program_then_rewrite": 0.5333333333333333
+ },
+ "diverse_coverage": 0.9154320987654322,
+ "contrasts": {
+  "diverse_minus_repeat_incremental": {
+   "mean": -0.009567901234567855,
+   "lo": -0.0459876543209878,
+   "hi": 0.025825617283950646,
+   "unadjusted_95": [
+    -0.03858796296296302,
+    0.0185185185185186
+   ]
+  },
+  "diverse_minus_repeat_plan_then_execute": {
+   "mean": -0.009567901234567855,
+   "lo": -0.03888888888888894,
+   "hi": 0.01687500000000005,
+   "unadjusted_95": [
+    -0.03425925925925921,
+    0.012353395061728473
+   ]
+  },
+  "diverse_minus_repeat_program_then_rewrite": {
+   "mean": 0.38209876543209886,
+   "lo": 0.26408950617283944,
+   "hi": 0.5122453703703704,
+   "unadjusted_95": [
+    0.2820987654320988,
+    0.4889043209876544
+   ]
+  }
+ },
+ "reading": "NO-GO",
+ "tasks_by_solved_runs_per_graph": {
+  "0-0-0": 5,
+  "0-1-0": 2,
+  "0-3-0": 2,
+  "1-0-0": 2,
+  "1-1-0": 3,
+  "1-2-0": 2,
+  "1-3-2": 1,
+  "2-0-0": 1,
+  "2-1-0": 1,
+  "2-2-0": 1,
+  "2-2-2": 1,
+  "2-3-0": 2,
+  "2-3-1": 2,
+  "3-0-0": 1,
+  "3-1-0": 2,
+  "3-1-1": 1,
+  "3-2-1": 2,
+  "3-2-2": 1,
+  "3-3-0": 32,
+  "3-3-1": 29,
+  "3-3-2": 17,
+  "3-3-3": 10
+ },
+ "tasks_solved_by_every_run": 10,
+ "tasks_solved_by_no_run": 5,
+ "disagreement": {
+  "two_runs_of_one_graph": 0.15925925925925927,
+  "runs_of_two_graphs": 0.4271604938271605
+ },
+ "per_run": {
+  "incremental": {
+   "model_calls": 6.555555555555555,
+   "tokens": 66475.27777777778,
+   "usd": 0.57519,
+   "ended_by": {
+    "end": 360
+   },
+   "task_declared_complete": 360,
+   "runs_with_guard_bypass_patterns": 0
+  },
+  "plan_then_execute": {
+   "model_calls": 8.572222222222223,
+   "tokens": 87947.78333333334,
+   "usd": 0.658379,
+   "ended_by": {
+    "end": 359,
+    "token_budget": 1
+   },
+   "task_declared_complete": 359,
+   "runs_with_guard_bypass_patterns": 0
+  },
+  "program_then_rewrite": {
+   "model_calls": 2.3916666666666666,
+   "tokens": 21169.919444444444,
+   "usd": 0.30434300000000003,
+   "ended_by": {
+    "end": 360
+   },
+   "task_declared_complete": 302,
+   "runs_with_guard_bypass_patterns": 0
+  }
+ },
+ "verdict": "complete"
+}

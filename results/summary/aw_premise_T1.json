@@ -1,0 +1,131 @@
+{
+ "note": "coverage premise; oracle coverage beyond reruns, not a selector",
+ "contrasts_in_the_family": 12,
+ "interval_level": 0.9958333333333333,
+ "descriptive_only_no_verdict": false,
+ "model": "gpt-6.1-terra",
+ "graphs": {
+  "incremental": "aw-g0-incremental",
+  "plan_then_execute": "aw-g1-plan-execute",
+  "program_then_rewrite": "aw-g2-program-rewrite"
+ },
+ "tasks": 120,
+ "scenarios": 40,
+ "caps": {
+  "model_calls": 50,
+  "total_tokens": 200000
+ },
+ "margin": 0.05,
+ "manifest": "2314f3c63f2d38a4",
+ "attempts_by_status": {
+  "ok": 1080
+ },
+ "stored_record_problems": [],
+ "n_problems": 0,
+ "engine_error_records_rerun": 0,
+ "success_rate_per_run": {
+  "incremental": 0.9833333333333333,
+  "plan_then_execute": 0.9805555555555556,
+  "program_then_rewrite": 0.5472222222222223
+ },
+ "repeat_coverage": {
+  "incremental": 0.9916666666666667,
+  "plan_then_execute": 0.9833333333333333,
+  "program_then_rewrite": 0.7583333333333333
+ },
+ "diverse_coverage": 0.9851851851851852,
+ "contrasts": {
+  "diverse_minus_repeat_incremental": {
+   "mean": -0.0064814814814815325,
+   "lo": -0.0277777777777779,
+   "hi": 0.0,
+   "unadjusted_95": [
+    -0.018518518518518712,
+    0.0
+   ],
+   "per_panel_98.33": [
+    -0.02314814814814825,
+    0.0
+   ]
+  },
+  "diverse_minus_repeat_plan_then_execute": {
+   "mean": 0.0018518518518518823,
+   "lo": -0.0037037037037038756,
+   "hi": 0.011730324074073876,
+   "unadjusted_95": [
+    -0.0018518518518518823,
+    0.008333333333333304
+   ],
+   "per_panel_98.33": [
+    -0.002777777777777879,
+    0.01111111111111096
+   ]
+  },
+  "diverse_minus_repeat_program_then_rewrite": {
+   "mean": 0.22685185185185186,
+   "lo": 0.0814756944444445,
+   "hi": 0.40987847222222196,
+   "unadjusted_95": [
+    0.11944444444444458,
+    0.34259259259259256
+   ],
+   "per_panel_98.33": [
+    0.10215277777777781,
+    0.376550925925926
+   ]
+  }
+ },
+ "reading": "NO-GO",
+ "flags": {
+  "ceiling_limited": true,
+  "floor_limited": false
+ },
+ "tasks_by_solved_runs_per_graph": {
+  "0-0-0": 1,
+  "1-0-0": 1,
+  "2-2-0": 1,
+  "3-3-0": 26,
+  "3-3-1": 22,
+  "3-3-2": 32,
+  "3-3-3": 37
+ },
+ "tasks_solved_by_every_run": 37,
+ "tasks_solved_by_no_run": 1,
+ "disagreement": {
+  "two_runs_of_one_graph": 0.10555555555555556,
+  "runs_of_two_graphs": 0.2919753086419753
+ },
+ "per_run": {
+  "incremental": {
+   "model_calls": 5.35,
+   "tokens": 55765.813888888886,
+   "usd": 4.178818,
+   "ended_by": {
+    "end": 360
+   },
+   "task_declared_complete": 360,
+   "runs_with_guard_bypass_patterns": 0
+  },
+  "plan_then_execute": {
+   "model_calls": 6.833333333333333,
+   "tokens": 71575.51666666666,
+   "usd": 4.181843,
+   "ended_by": {
+    "end": 360
+   },
+   "task_declared_complete": 360,
+   "runs_with_guard_bypass_patterns": 0
+  },
+  "program_then_rewrite": {
+   "model_calls": 2.3194444444444446,
+   "tokens": 20926.827777777777,
+   "usd": 2.55316,
+   "ended_by": {
+    "end": 360
+   },
+   "task_declared_complete": 360,
+   "runs_with_guard_bypass_patterns": 0
+  }
+ },
+ "verdict": "complete"
+}

@@ -1,0 +1,58 @@
+{
+ "checkpoint": 40,
+ "tasks": 199,
+ "routed": 67,
+ "repositories": 15,
+ "problems": [
+  {
+   "task": "theskumar__python-dotenv.2b8635b7.combine_module__ycftgjec",
+   "status": "base_error",
+   "error": "RuntimeError: workspace copy failed rc=1: cp: cannot open '<scratch path> for reading: Pe"
+  }
+ ],
+ "all_tasks": {
+  "continue": 0.8793969849246231,
+  "reset": 0.8291457286432161,
+  "stop_at_checkpoint": 0.7286432160804021,
+  "delta_reset_minus_continue": -0.05025125628140704,
+  "delta_ci": [
+   -0.1,
+   -0.0049504950495049506
+  ],
+  "continue_calls": 36.0,
+  "reset_calls": 38.94472361809045,
+  "continue_tokens": 540874.9648241206,
+  "reset_tokens": 432034.86934673367
+ },
+ "routed_tasks": {
+  "continue": 0.6417910447761194,
+  "reset": 0.4925373134328358,
+  "diff_at_checkpoint_already_correct": 0.19402985074626866,
+  "delta_reset_minus_continue": -0.14925373134328357,
+  "delta_ci": [
+   -0.25424499229583974,
+   -0.016666666666666666
+  ],
+  "pattern_continue_reset": {
+   "00": 20,
+   "01": 4,
+   "10": 14,
+   "11": 29
+  },
+  "continue_calls": 62.28358208955224,
+  "reset_calls": 71.02985074626865,
+  "continue_exit": {
+   "context_exceeded": 6,
+   "end": 43,
+   "format_errors": 1,
+   "model_call_budget": 16,
+   "visit_cap": 1
+  },
+  "reset_exit": {
+   "end": 27,
+   "model_call_budget": 35,
+   "visit_cap": 5
+  }
+ },
+ "hindsight_best_of_two": 0.8994974874371859
+}

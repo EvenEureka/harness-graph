@@ -1,0 +1,99 @@
+{
+ "tasks": 250,
+ "repositories": 7,
+ "base": {
+  "repair": 0.856,
+  "calls": 30.992,
+  "tokens": 353212.008
+ },
+ "schedules": {
+  "once_at_20": {
+   "runs_ended_by_the_check": 37,
+   "repair": 0.856,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 30.396,
+   "call_saving": 0.019230769230769273,
+   "call_saving_ci": [
+    0.011809978768577478,
+    0.025841358109043977
+   ],
+   "tokens": 343793.236,
+   "token_saving": 0.026666058306828555,
+   "token_saving_ci": [
+    0.015582105891144504,
+    0.03762799960250124
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  },
+  "every_10_from_20": {
+   "runs_ended_by_the_check": 80,
+   "repair": 0.856,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 29.624,
+   "call_saving": 0.04414042333505419,
+   "call_saving_ci": [
+    0.02375871389955897,
+    0.06435583565628411
+   ],
+   "tokens": 326062.928,
+   "token_saving": 0.07686341173315947,
+   "token_saving_ci": [
+    0.038804862271234364,
+    0.10759347951256948
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  },
+  "every_5_from_20": {
+   "runs_ended_by_the_check": 123,
+   "repair": 0.856,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 29.092,
+   "call_saving": 0.061306143520908574,
+   "call_saving_ci": [
+    0.041429167245933596,
+    0.08144467337292449
+   ],
+   "tokens": 316096.88,
+   "token_saving": 0.10507889641169843,
+   "token_saving_ci": [
+    0.06798853501787294,
+    0.13669067878197988
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  },
+  "every_call_from_20": {
+   "runs_ended_by_the_check": 140,
+   "repair": 0.856,
+   "repair_delta": 0.0,
+   "repair_delta_ci": [
+    0.0,
+    0.0
+   ],
+   "calls": 28.264,
+   "call_saving": 0.08802271553949403,
+   "call_saving_ci": [
+    0.06745410559271381,
+    0.10965021086579008
+   ],
+   "tokens": 300106.98,
+   "token_saving": 0.1503488748887608,
+   "token_saving_ci": [
+    0.11364416027390756,
+    0.18205120657877663
+   ],
+   "ended_runs_that_base_left_unrepaired": 0
+  }
+ }
+}

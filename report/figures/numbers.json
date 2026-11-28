@@ -1,0 +1,337 @@
+{
+ "route20_controller_minus_continue": {
+  "value": [
+   -1.6000000000000014,
+   -3.187250996015936,
+   -0.398406374501992
+  ],
+  "source": "rb_eval.json"
+ },
+ "late40_reset_minus_continue_all_tasks": {
+  "value": [
+   -5.025125628140704,
+   -10.0,
+   -0.49504950495049505
+  ],
+  "source": "rb_late.json"
+ },
+ "search_selected_minus_check_and_retry": {
+  "value": [
+   0.2,
+   -1.3,
+   1.7
+  ],
+  "source": "site_numbers.json (confirmation on 900 tasks)"
+ },
+ "cascade_minus_random_same_share": {
+  "value": [
+   6.78657713317755,
+   4.795715785485121,
+   8.664767626346565
+  ],
+  "source": "aw_cascade.json"
+ },
+ "prerun_router_minus_fixed": {
+  "value": [
+   0.0,
+   -1.7241379310344862,
+   1.7241379310344862
+  ],
+  "source": "routing_confirm.json"
+ },
+ "aw_split_half/gpt-6-luna": {
+  "value": [
+   -0.6394884092725817,
+   -2.2382094324540303,
+   1.2789768185451633
+  ],
+  "source": "aw_frontier_challenge.json"
+ },
+ "aw_split_half/gpt-6.1-terra": {
+  "value": [
+   0.47961630695443347,
+   -0.9592326139088669,
+   2.4780175859312474
+  ],
+  "source": "aw_frontier_challenge.json"
+ },
+ "e2_binary_minus_forced": {
+  "value": [
+   14.75,
+   10.25,
+   19.5
+  ],
+  "source": "e2_decomposition.json"
+ },
+ "e1_check_minus_plain_withheld": {
+  "value": [
+   9.583333333333334,
+   5.208333333333334,
+   13.958333333333334
+  ],
+  "source": "e1_split_test.json"
+ },
+ "a1_cap_100_minus_50": {
+  "value": [
+   8.5,
+   5.75,
+   11.5
+  ],
+  "source": "a1_cap_extension.json"
+ },
+ "e2_full_minus_binary": {
+  "value": [
+   7.249999999999999,
+   2.993750000000002,
+   11.5
+  ],
+  "source": "e2_decomposition.json"
+ },
+ "e2_forced_minus_plain": {
+  "value": [
+   4.0,
+   0.25,
+   8.0
+  ],
+  "source": "e2_decomposition.json"
+ },
+ "aw_split_half/all configurations": {
+  "value": [
+   2.7178257394084637,
+   0.5595523581135131,
+   5.275779376498802
+  ],
+  "source": "aw_frontier_challenge.json"
+ },
+ "fig2": {
+  "value": [
+   [
+    "(a) SWE-smith",
+    90.08620689655173,
+    94.39655172413794,
+    90.73275862068965
+   ],
+   [
+    "(b) AppWorld, luna",
+    61.63069544364509,
+    67.30615507593924,
+    60.99120703437251
+   ],
+   [
+    "(c) AppWorld, terra",
+    82.33413269384494,
+    84.7322142286171,
+    82.81374900079936
+   ]
+  ],
+  "source": "headroom_diagnostics.json, aw_frontier_challenge.json (split_half)",
+  "panel_32_graphs_188_tasks": {
+   "best_graph": 82.4468085106383,
+   "hindsight": 92.02127659574468
+  }
+ },
+ "fig3_e2": {
+  "repair": [
+   53.25,
+   57.25,
+   72.0,
+   79.25
+  ],
+  "mean_calls": [
+   28.665,
+   33.1225,
+   34.47,
+   33.4125
+  ],
+  "source": "e2_decomposition.json"
+ },
+ "fig3_e1": {
+  "plain": 61.25000000000001,
+  "check": 70.83333333333334,
+  "source": "e1_split_test.json"
+ },
+ "fig3_a1": {
+  "cap50": 81.75,
+  "cap100": 90.25,
+  "source": "a1_cap_extension.json"
+ },
+ "fig5_bars": {
+  "value": [
+   [
+    "Call 20, train",
+    {
+     "CONT": [
+      81.95876288659794,
+      33.0
+     ],
+     "RESET": [
+      69.0721649484536,
+      37.63917525773196
+     ],
+     "FORK": [
+      61.855670103092784,
+      41.329896907216494
+     ]
+    }
+   ],
+   [
+    "Call 20, test",
+    {
+     "CONT": [
+      85.6,
+      30.992
+     ],
+     "RESET": [
+      71.6,
+      34.884
+     ],
+     "FORK": [
+      68.0,
+      39.116
+     ]
+    }
+   ],
+   [
+    "Call 40, cap 80",
+    {
+     "CONT": [
+      87.93969849246231,
+      36.0
+     ],
+     "RESET": [
+      82.91457286432161,
+      38.94472361809045
+     ]
+    }
+   ]
+  ],
+  "source": "rb_train.json, rb_eval.json, rb_late.json"
+ },
+ "fig5_frontier": {
+  "always": {
+   "STOP": [
+    17.92,
+    44.4
+   ],
+   "CONT": [
+    30.992,
+    85.6
+   ],
+   "RESET": [
+    34.884,
+    71.6
+   ],
+   "FORK": [
+    39.116,
+    68.0
+   ]
+  },
+  "controller_lambda_star": [
+   31.272,
+   84.0
+  ],
+  "source": "rb_eval.json (uniform_caps, pareto, always)"
+ },
+ "fig6_forced_check": {
+  "source": "rb_forced_check_train.json, rb_forced_check_test.json",
+  "train/Tokens": [
+   1.8338256383120477,
+   6.564140740047087,
+   9.08999588244307,
+   13.543378535345841
+  ],
+  "train/Calls": [
+   1.5151515151515138,
+   4.02999062792877,
+   5.7013433302093075,
+   8.809746954076846
+  ],
+  "test/Tokens": [
+   2.6666058306828555,
+   7.686341173315947,
+   10.507889641169843,
+   15.03488748887608
+  ],
+  "test/Calls": [
+   1.9230769230769273,
+   4.414042333505419,
+   6.130614352090857,
+   8.802271553949403
+  ]
+ },
+ "fig6_cascade": {
+  "value": {
+   "Luna alone": [
+    2.820372501998402,
+    61.63069544364509
+   ],
+   "Terra alone": [
+    23.28952278177458,
+    82.33413269384492
+   ],
+   "Perfect verifier": [
+    13.142945643485213,
+    86.41087130295763
+   ],
+   "judge cascade": [
+    17.598541247002398,
+    80.41566746602717
+   ]
+  },
+  "source": "aw_cascade.json"
+ },
+ "table1": {
+  "rows": [
+   [
+    "Always CONTINUE (G3; equals G1 at cap 54)",
+    85.6,
+    30.992,
+    353212.008,
+    "reference"
+   ],
+   [
+    "Frozen controller, lambda* = 0.0",
+    84.0,
+    31.272,
+    345201.348,
+    "-1.6 [-3.2, -0.4]"
+   ],
+   [
+    "Frozen controller, lambda_cons = 0.01",
+    84.39999999999999,
+    31.152,
+    344786.132,
+    "-1.2 [-2.0, -0.4]"
+   ],
+   [
+    "Random routing, same proportions (G2)",
+    84.64000000000004,
+    31.36239999999999,
+    null,
+    "controller minus G2: -0.6 [-1.3, +0.1]"
+   ],
+   [
+    "Always RESET_WITH_DIGEST (G4)",
+    71.6,
+    34.884,
+    286448.412,
+    "-14.0"
+   ],
+   [
+    "Always FORK_JOIN (G5)",
+    68.0,
+    39.116,
+    266263.644,
+    "-17.6"
+   ],
+   [
+    "Stop at call 20",
+    44.4,
+    17.92,
+    114966.752,
+    "-41.2"
+   ]
+  ],
+  "source": "rb_eval.json, artifacts/audit_gates.json"
+ }
+}

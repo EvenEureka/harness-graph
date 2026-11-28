@@ -1,0 +1,74 @@
+{
+ "valid_primary_candidates": 296,
+ "valid_incomplete_candidates": 92,
+ "invalid_by_block": {
+  "primary": 119,
+  "incomplete": 36
+ },
+ "target": 240,
+ "floor": 160,
+ "feasible": true,
+ "primary": {
+  "n": 240,
+  "per_repository": {
+   "life4__textdistance.c3aca916": 21,
+   "pylint-dev__astroid.b114f6b5": 19,
+   "marshmallow-code__apispec.8b421526": 23,
+   "pygments__pygments.27649ebb": 7,
+   "gweis__isodate.17cb25eb": 23,
+   "lincolnloop__python-qrcode.456b01d4": 23,
+   "cantools__cantools.0c6a7871": 23,
+   "theskumar__python-dotenv.2b8635b7": 3,
+   "Mimino666__langdetect.a1598f1a": 23,
+   "django-money__django-money.835c1ab8": 23,
+   "python-openxml__python-docx.0cf6d71f": 11,
+   "rsalmei__alive-progress.35853799": 23,
+   "tobymao__sqlglot.036601ba": 2,
+   "lepture__mistune.bf54ef67": 14,
+   "scanny__python-pptx.278b47b1": 2
+  },
+  "components_per_task": {
+   "3": 61,
+   "2": 139,
+   "4": 23,
+   "5": 10,
+   "1": 7
+  },
+  "split_seed": {
+   "0": 153,
+   "1": 49,
+   "2": 18,
+   "4": 4,
+   "5": 2,
+   "3": 9,
+   "6": 1,
+   "9": 2,
+   "7": 2
+  },
+  "withheld_tests_detect_every_component": 64,
+  "sha256": "6fa1c0443908b332"
+ },
+ "incomplete": {
+  "n": 92,
+  "per_repository": {
+   "tobymao__sqlglot.036601ba": 13,
+   "gweis__isodate.17cb25eb": 5,
+   "lincolnloop__python-qrcode.456b01d4": 14,
+   "scanny__python-pptx.278b47b1": 14,
+   "pygments__pygments.27649ebb": 1,
+   "python-openxml__python-docx.0cf6d71f": 9,
+   "django-money__django-money.835c1ab8": 7,
+   "rsalmei__alive-progress.35853799": 7,
+   "lepture__mistune.bf54ef67": 3,
+   "Mimino666__langdetect.a1598f1a": 12,
+   "theskumar__python-dotenv.2b8635b7": 5,
+   "pylint-dev__astroid.b114f6b5": 1,
+   "cantools__cantools.0c6a7871": 1
+  },
+  "sha256": "7413947089014adb"
+ },
+ "pilot": {
+  "n": 16,
+  "sha256": "ef7a8e100969663e"
+ }
+}

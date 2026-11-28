@@ -1,0 +1,36 @@
+{
+ "tasks_file_sha256": "64fa6f5afa882d32420bb68e36bb04f3bf6fc9cd41e29e1eb076c6a35a911b91",
+ "graphs": {
+  "aw-g0-incremental": "4be24be2e527f6bf558d333969bb40a15c7a1855dd7644d95e7b2e93eda0b570",
+  "aw-g1-plan-execute": "805e30db155a9ae4f9f342a69b45b604c97bf409420d048459ad855ca4facc35",
+  "aw-g2-program-rewrite": "4f343bd015e97578e55db0265b9f9bbd3de49c931b4af3e57391f6d4df66d4a3"
+ },
+ "code": {
+  "harness_graph/appworld/runner.py": "edd98e28ef1a166cd5bffce1374cfc3681aada61b3286cb0bec1d85ab74ae8f0",
+  "harness_graph/appworld/worker.py": "0481264759fb1698a1d0f2a0f9d74b74d310d95bbe365b1b05eb329b600836a3",
+  "harness_graph/appworld/env.py": "1856d702d8e3c06be24c7308b7c60573e3aaa53cb4f0d14ce12e5241f3e70197",
+  "harness_graph/executor.py": "89a3b8fea903fb428d8dc894c3c38a77e330bacf433cdaa4ecb268f2583c910f",
+  "harness_graph/graph.py": "ce8616ce973058c9bde4ca0c5443d1ab04748d7c4e9b5f772c31796a8260de7e",
+  "harness_graph/llm.py": "e47ef524a07a55477c6db196bc9d973c277cbb911918c2313b51360fed71ddb0",
+  "scripts/aw_run.py": "8e39102947d6591ba025651eb322b7d2352c22ad3b05e2c61d0a4c8685f7306e"
+ },
+ "appworld": "0.1.3.post1",
+ "appworld_data": "0.1.0",
+ "model": "gpt-6-luna",
+ "reasoning_effort": "low",
+ "prices": [
+  0.1,
+  0.01,
+  0.5
+ ],
+ "caps": {
+  "model_calls": 50,
+  "total_tokens": 200000,
+  "max_tokens": 4096,
+  "token_headroom": 4096,
+  "max_format_errors": 3,
+  "wall_s": 3600.0,
+  "observation_chars": 6000,
+  "max_docs": 20
+ }
+}

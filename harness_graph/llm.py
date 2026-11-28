@@ -41,6 +41,15 @@ class Prices:
         return ((n_in - n_cached) * self.input + n_cached * self.cached_input + n_out * self.output) / 1e6
 
 
+FRAME_TOKENS = 16          # allowance for the chat format around one message
+
+
+def token_bound(messages: list[dict]) -> int:
+    """Upper bound on the prompt tokens of these messages: a token of a byte-level vocabulary covers at least one
+    byte of UTF-8 text, and 16 tokens per message cover the chat format.  It overstates ordinary text several times."""
+    return sum(len(m["content"].encode("utf-8")) + FRAME_TOKENS for m in messages)
+
+
 class LLM:
     async def chat(self, messages: list[dict], *, max_tokens: int = 4096, seed: int | None = None) -> Completion:
         raise NotImplementedError
@@ -79,7 +88,7 @@ class OpenAIChat(LLM):
         self._secret = api_key if api_key != "EMPTY" else None
 
     def _reserve(self, messages, max_out: int) -> float:
-        est = self.prices.cost(int(sum(len(m["content"]) for m in messages) / 2.5) + 16 * len(messages), 0, max_out)
+        est = self.prices.cost(token_bound(messages), 0, max_out)
         if self.max_usd is not None and self.spent + self.reserved + est > self.max_usd:
             self.capped = True
             raise SpendCapReached(f"spent ${self.spent:.2f} + reserved ${self.reserved:.2f} + next ${est:.2f} "

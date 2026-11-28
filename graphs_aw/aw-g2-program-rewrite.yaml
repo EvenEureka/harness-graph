@@ -1,0 +1,30 @@
+name: aw-g2-program-rewrite
+description: AppWorld, whole program then rewrite; one complete program is run, an execution error sends program, output and trace back for a rewrite (up to 5 times)
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  write:
+    type: aw_write
+  run:
+    type: aw_run
+    max_visits: 6
+  rewrite:
+    type: aw_rewrite
+    max_visits: 5
+edges:
+- - docs
+  - write
+  - next
+- - write
+  - run
+  - next
+- - run
+  - END
+  - ok
+- - run
+  - rewrite
+  - error
+- - rewrite
+  - run
+  - next

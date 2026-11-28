@@ -1,0 +1,149 @@
+{
+ "note": "attribution control of the check-and-retry package; not a complete factorial decomposition",
+ "arms": {
+  "plain_loop": "g-p0-fn-t0-vn-k0-c0-snon",
+  "full_gate": "g-p0-fn-t0-vn-kcon2-c0-snon",
+  "binary_gate": "e2-binary-gate",
+  "forced_continuation": "e2-forced-continue"
+ },
+ "model": "qwen3.8-27b",
+ "seeds": [
+  4,
+  5
+ ],
+ "cap": 50,
+ "tasks": 200,
+ "stored_record_problems": [],
+ "n_problems": 0,
+ "engine_error_records_rerun": 2,
+ "repair": {
+  "plain_loop": {
+   "mean": 0.5325,
+   "lo": 0.475,
+   "hi": 0.59,
+   "n_tasks": 200
+  },
+  "full_gate": {
+   "mean": 0.7925,
+   "lo": 0.7525,
+   "hi": 0.8325,
+   "n_tasks": 200
+  },
+  "binary_gate": {
+   "mean": 0.72,
+   "lo": 0.67,
+   "hi": 0.7675625000000001,
+   "n_tasks": 200
+  },
+  "forced_continuation": {
+   "mean": 0.5725,
+   "lo": 0.5125,
+   "hi": 0.63,
+   "n_tasks": 200
+  }
+ },
+ "contrasts": {
+  "full_gate_minus_binary_gate": {
+   "mean": 0.0725,
+   "lo": 0.02993750000000002,
+   "hi": 0.115,
+   "n_tasks": 200,
+   "role": "primary",
+   "tasks_better_worse": [
+    36,
+    17
+   ],
+   "reading": "benefit supported"
+  },
+  "binary_gate_minus_forced_continuation": {
+   "mean": 0.1475,
+   "lo": 0.1025,
+   "hi": 0.195,
+   "n_tasks": 200,
+   "role": "secondary",
+   "tasks_better_worse": [
+    49,
+    8
+   ],
+   "reading": "benefit supported"
+  },
+  "forced_continuation_minus_plain_loop": {
+   "mean": 0.04,
+   "lo": 0.0025,
+   "hi": 0.08,
+   "n_tasks": 200,
+   "role": "secondary",
+   "tasks_better_worse": [
+    26,
+    18
+   ],
+   "reading": "benefit supported"
+  },
+  "full_gate_minus_plain_loop": {
+   "mean": 0.26,
+   "lo": 0.2025,
+   "hi": 0.31506250000000025,
+   "n_tasks": 200,
+   "role": "secondary",
+   "tasks_better_worse": [
+    73,
+    10
+   ],
+   "reading": "benefit supported"
+  }
+ },
+ "per_run": {
+  "plain_loop": {
+   "model_calls": 28.665,
+   "tokens": 326464.215,
+   "ended_by": {
+    "end": 326,
+    "model_call_budget": 72,
+    "wall_time": 1,
+    "format_errors": 1
+   },
+   "check_visits": 0.0,
+   "runs_sent_back_at_least_once": 0,
+   "checks_passed_without_consulting_the_tests": 0
+  },
+  "full_gate": {
+   "model_calls": 33.4125,
+   "tokens": 399308.165,
+   "ended_by": {
+    "end": 298,
+    "model_call_budget": 99,
+    "context_exceeded": 2,
+    "visit_cap": 1
+   },
+   "check_visits": 1.13,
+   "runs_sent_back_at_least_once": 140,
+   "checks_passed_without_consulting_the_tests": 0
+  },
+  "binary_gate": {
+   "model_calls": 34.47,
+   "tokens": 415070.35,
+   "ended_by": {
+    "end": 265,
+    "model_call_budget": 106,
+    "visit_cap": 28,
+    "context_exceeded": 1
+   },
+   "check_visits": 1.2325,
+   "runs_sent_back_at_least_once": 137,
+   "checks_passed_without_consulting_the_tests": 0
+  },
+  "forced_continuation": {
+   "model_calls": 33.1225,
+   "tokens": 385664.1075,
+   "ended_by": {
+    "end": 316,
+    "model_call_budget": 83,
+    "context_exceeded": 1
+   },
+   "check_visits": 2.465,
+   "runs_sent_back_at_least_once": 341,
+   "checks_passed_without_consulting_the_tests": 0
+  }
+ },
+ "verdict": "complete"
+}

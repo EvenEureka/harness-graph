@@ -6,3 +6,14 @@ logs/
 results/raw/
 data/c1/confirm_a.jsonl
 data/c1/confirm_b.jsonl
+data/e1/candidates.jsonl
+data/e1/tasks_all.jsonl
+data/e1_v1_before_freeze_fix/
+data/a1/smoke8.jsonl
+data/a1/smoke4.jsonl
+report/contact.tex
+report/main.aux
+report/main.bbl
+report/main.blg
+report/main.log
+report/main.out

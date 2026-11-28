@@ -1,0 +1,369 @@
+{
+ "note": "exploratory description of stored runs, declared before the Test-Challenge aggregates were read",
+ "population": "challenge",
+ "tasks": 417,
+ "scenarios": 139,
+ "configurations": [
+  "gpt-6-luna/aw-g0-incremental",
+  "gpt-6-luna/aw-g1-plan-execute",
+  "gpt-6-luna/aw-g2-program-rewrite",
+  "gpt-6.1-terra/aw-g0-incremental",
+  "gpt-6.1-terra/aw-g1-plan-execute",
+  "gpt-6.1-terra/aw-g2-program-rewrite"
+ ],
+ "incomplete_configurations_left_out": [],
+ "per_configuration": {
+  "gpt-6-luna/aw-g0-incremental": {
+   "success": 0.6163069544364509,
+   "success_95": [
+    0.5539568345323741,
+    0.6786770583533174
+   ],
+   "usd_per_task": 0.002820372501998402,
+   "tokens_per_task": 104966.54836131095,
+   "undeclared_share": 0.09672262190247802,
+   "undeclared_among_failures": 0.2520833333333333
+  },
+  "gpt-6-luna/aw-g1-plan-execute": {
+   "success": 0.5787370103916867,
+   "success_95": [
+    0.5131694644284572,
+    0.6434852118305355
+   ],
+   "usd_per_task": 0.0026680695443645082,
+   "tokens_per_task": 124065.46602717826,
+   "undeclared_share": 0.16546762589928057,
+   "undeclared_among_failures": 0.3927893738140417
+  },
+  "gpt-6-luna/aw-g2-program-rewrite": {
+   "success": 0.19984012789768185,
+   "success_95": [
+    0.15667466027178256,
+    0.2446043165467626
+   ],
+   "usd_per_task": 0.001315250199840128,
+   "tokens_per_task": 26007.56274980016,
+   "undeclared_share": 0.13908872901678657,
+   "undeclared_among_failures": 0.17382617382617382
+  },
+  "gpt-6.1-terra/aw-g0-incremental": {
+   "success": 0.8233413269384492,
+   "success_95": [
+    0.7721822541966427,
+    0.8713029576338929
+   ],
+   "usd_per_task": 0.023289522781774583,
+   "tokens_per_task": 93049.38129496403,
+   "undeclared_share": 0.047961630695443645,
+   "undeclared_among_failures": 0.27149321266968324
+  },
+  "gpt-6.1-terra/aw-g1-plan-execute": {
+   "success": 0.7202238209432454,
+   "success_95": [
+    0.6618705035971223,
+    0.7777977617905676
+   ],
+   "usd_per_task": 0.019006413269384494,
+   "tokens_per_task": 107605.25819344525,
+   "undeclared_share": 0.0759392486011191,
+   "undeclared_among_failures": 0.2714285714285714
+  },
+  "gpt-6.1-terra/aw-g2-program-rewrite": {
+   "success": 0.3613109512390088,
+   "success_95": [
+    0.2941646682653877,
+    0.4284572342126299
+   ],
+   "usd_per_task": 0.011930323741007196,
+   "tokens_per_task": 23895.605115907274,
+   "undeclared_share": 0.0,
+   "undeclared_among_failures": 0.0
+  }
+ },
+ "frontier_success_vs_usd": [
+  "gpt-6-luna/aw-g0-incremental",
+  "gpt-6-luna/aw-g1-plan-execute",
+  "gpt-6-luna/aw-g2-program-rewrite",
+  "gpt-6.1-terra/aw-g0-incremental",
+  "gpt-6.1-terra/aw-g1-plan-execute"
+ ],
+ "split_half": {
+  "gpt-6-luna": {
+   "configurations": [
+    "gpt-6-luna/aw-g0-incremental",
+    "gpt-6-luna/aw-g1-plan-execute",
+    "gpt-6-luna/aw-g2-program-rewrite"
+   ],
+   "fixed_on_new_run": 0.6163069544364509,
+   "per_task_on_new_run": 0.6099120703437251,
+   "per_task_minus_fixed": -0.006394884092725817,
+   "per_task_minus_fixed_95": [
+    -0.022382094324540303,
+    0.012789768185451633
+   ],
+   "hindsight_per_task": 0.6730615507593924,
+   "best_fixed_in_hindsight": 0.6163069544364509,
+   "hindsight_gap": 0.05675459632294155
+  },
+  "gpt-6.1-terra": {
+   "configurations": [
+    "gpt-6.1-terra/aw-g0-incremental",
+    "gpt-6.1-terra/aw-g1-plan-execute",
+    "gpt-6.1-terra/aw-g2-program-rewrite"
+   ],
+   "fixed_on_new_run": 0.8233413269384493,
+   "per_task_on_new_run": 0.8281374900079936,
+   "per_task_minus_fixed": 0.004796163069544335,
+   "per_task_minus_fixed_95": [
+    -0.00959232613908867,
+    0.024780175859312473
+   ],
+   "hindsight_per_task": 0.847322142286171,
+   "best_fixed_in_hindsight": 0.8233413269384492,
+   "hindsight_gap": 0.023980815347721784
+  },
+  "all configurations": {
+   "configurations": [
+    "gpt-6-luna/aw-g0-incremental",
+    "gpt-6-luna/aw-g1-plan-execute",
+    "gpt-6-luna/aw-g2-program-rewrite",
+    "gpt-6.1-terra/aw-g0-incremental",
+    "gpt-6.1-terra/aw-g1-plan-execute",
+    "gpt-6.1-terra/aw-g2-program-rewrite"
+   ],
+   "fixed_on_new_run": 0.8233413269384493,
+   "per_task_on_new_run": 0.8505195843325339,
+   "per_task_minus_fixed": 0.027178257394084637,
+   "per_task_minus_fixed_95": [
+    0.005595523581135131,
+    0.052757793764988015
+   ],
+   "hindsight_per_task": 0.8832933653077539,
+   "best_fixed_in_hindsight": 0.8233413269384492,
+   "hindsight_gap": 0.05995203836930474
+  }
+ },
+ "cascades": {
+  "gpt-6-luna/aw-g0-incremental -> gpt-6.1-terra/aw-g0-incremental": {
+   "undeclared": {
+    "success": 0.6727950972555289,
+    "usd_per_task": 0.005857478816946443,
+    "second_run_share": 0.096722621902478
+   },
+   "random": {
+    "success": 0.6363682834707453,
+    "usd_per_task": 0.005072996208309133,
+    "second_run_share": 0.096722621902478
+   },
+   "oracle": {
+    "success": 0.864908073541167,
+    "usd_per_task": 0.013144083399946709,
+    "second_run_share": 0.3836930455635491
+   }
+  },
+  "gpt-6-luna/aw-g0-incremental -> gpt-6.1-terra/aw-g1-plan-execute": {
+   "undeclared": {
+    "success": 0.6568078870237144,
+    "usd_per_task": 0.005421243804956035,
+    "second_run_share": 0.096722621902478
+   },
+   "random": {
+    "success": 0.6263944879268448,
+    "usd_per_task": 0.0046587226263753185,
+    "second_run_share": 0.096722621902478
+   },
+   "oracle": {
+    "success": 0.7913669064748201,
+    "usd_per_task": 0.011333377298161473,
+    "second_run_share": 0.3836930455635491
+   }
+  },
+  "gpt-6-luna/aw-g1-plan-execute -> gpt-6-luna/aw-g0-incremental": {
+   "undeclared": {
+    "success": 0.6248334665600852,
+    "usd_per_task": 0.0032967386091127104,
+    "second_run_share": 0.16546762589928055
+   },
+   "random": {
+    "success": 0.5850207124468292,
+    "usd_per_task": 0.003134749886421798,
+    "second_run_share": 0.16546762589928055
+   },
+   "oracle": {
+    "success": 0.6898481215027977,
+    "usd_per_task": 0.004060296029842792,
+    "second_run_share": 0.4212629896083133
+   }
+  },
+  "gpt-6-luna/aw-g1-plan-execute -> gpt-6.1-terra/aw-g0-incremental": {
+   "undeclared": {
+    "success": 0.6879829469757527,
+    "usd_per_task": 0.007756541966426858,
+    "second_run_share": 0.16546762589928055
+   },
+   "random": {
+    "success": 0.6192781985442821,
+    "usd_per_task": 0.006521731587391957,
+    "second_run_share": 0.16546762589928055
+   },
+   "oracle": {
+    "success": 0.8595790034638956,
+    "usd_per_task": 0.01416018278710365,
+    "second_run_share": 0.4212629896083133
+   }
+  },
+  "gpt-6-luna/aw-g1-plan-execute -> gpt-6.1-terra/aw-g1-plan-execute": {
+   "undeclared": {
+    "success": 0.6605382360778045,
+    "usd_per_task": 0.007072716759925393,
+    "second_run_share": 0.16546762589928055
+   },
+   "random": {
+    "success": 0.6022155896386008,
+    "usd_per_task": 0.005813015624910144,
+    "second_run_share": 0.16546762589928055
+   },
+   "oracle": {
+    "success": 0.778310684785505,
+    "usd_per_task": 0.012169121502797763,
+    "second_run_share": 0.4212629896083133
+   }
+  },
+  "gpt-6-luna/aw-g2-program-rewrite -> gpt-6-luna/aw-g0-incremental": {
+   "undeclared": {
+    "success": 0.2861710631494804,
+    "usd_per_task": 0.0017251673328004262,
+    "second_run_share": 0.13908872901678657
+   },
+   "random": {
+    "success": 0.25786181606273734,
+    "usd_per_task": 0.0017075322264969797,
+    "second_run_share": 0.13908872901678657
+   },
+   "oracle": {
+    "success": 0.6410871302957634,
+    "usd_per_task": 0.0036840812683186785,
+    "second_run_share": 0.8001598721023183
+   }
+  },
+  "gpt-6-luna/aw-g2-program-rewrite -> gpt-6-luna/aw-g1-plan-execute": {
+   "undeclared": {
+    "success": 0.2811084465760725,
+    "usd_per_task": 0.001704271249666933,
+    "second_run_share": 0.13908872901678657
+   },
+   "random": {
+    "success": 0.2526362602963193,
+    "usd_per_task": 0.001686348601694184,
+    "second_run_share": 0.13908872901678657
+   },
+   "oracle": {
+    "success": 0.6048494537703171,
+    "usd_per_task": 0.0035477420730082605,
+    "second_run_share": 0.8001598721023183
+   }
+  },
+  "gpt-6-luna/aw-g2-program-rewrite -> gpt-6.1-terra/aw-g0-incremental": {
+   "undeclared": {
+    "success": 0.310951239008793,
+    "usd_per_task": 0.004575937383426593,
+    "second_run_share": 0.13908872901678657
+   },
+   "random": {
+    "success": 0.2866579637968283,
+    "usd_per_task": 0.00455456032296465,
+    "second_run_share": 0.13908872901678657
+   },
+   "oracle": {
+    "success": 0.8422595257127633,
+    "usd_per_task": 0.020839811617372767,
+    "second_run_share": 0.8001598721023183
+   }
+  },
+  "gpt-6-luna/aw-g2-program-rewrite -> gpt-6.1-terra/aw-g1-plan-execute": {
+   "undeclared": {
+    "success": 0.30402344790834,
+    "usd_per_task": 0.004026580069277911,
+    "second_run_share": 0.13908872901678657
+   },
+   "random": {
+    "success": 0.2723154809485745,
+    "usd_per_task": 0.003958828064646604,
+    "second_run_share": 0.13908872901678657
+   },
+   "oracle": {
+    "success": 0.7444710897948308,
+    "usd_per_task": 0.017337420730082598,
+    "second_run_share": 0.8001598721023183
+   }
+  },
+  "gpt-6-luna/aw-g2-program-rewrite -> gpt-6.1-terra/aw-g2-program-rewrite": {
+   "undeclared": {
+    "success": 0.2592592592592592,
+    "usd_per_task": 0.003032470823341327,
+    "second_run_share": 0.13908872901678657
+   },
+   "random": {
+    "success": 0.22239474607364468,
+    "usd_per_task": 0.002974623765735613,
+    "second_run_share": 0.13908872901678657
+   },
+   "oracle": {
+    "success": 0.42499333866240335,
+    "usd_per_task": 0.011495276845190515,
+    "second_run_share": 0.8001598721023183
+   }
+  },
+  "gpt-6.1-terra/aw-g1-plan-execute -> gpt-6.1-terra/aw-g0-incremental": {
+   "undeclared": {
+    "success": 0.7529976019184652,
+    "usd_per_task": 0.021573832667199574,
+    "second_run_share": 0.07593924860111909
+   },
+   "random": {
+    "success": 0.72805768175228,
+    "usd_per_task": 0.0207750021297111,
+    "second_run_share": 0.07593924860111909
+   },
+   "oracle": {
+    "success": 0.8465227817745804,
+    "usd_per_task": 0.02678680522248867,
+    "second_run_share": 0.27977617905675456
+   }
+  },
+  "gpt-6.1-terra/aw-g2-program-rewrite -> gpt-6.1-terra/aw-g0-incremental": {
+   "undeclared": {
+    "success": 0.3613109512390088,
+    "usd_per_task": 0.011930323741007196,
+    "second_run_share": 0.0
+   },
+   "random": {
+    "success": 0.3613109512390088,
+    "usd_per_task": 0.011930323741007196,
+    "second_run_share": 0.0
+   },
+   "oracle": {
+    "success": 0.8411937116973087,
+    "usd_per_task": 0.028263917132960295,
+    "second_run_share": 0.6386890487609912
+   }
+  },
+  "gpt-6.1-terra/aw-g2-program-rewrite -> gpt-6.1-terra/aw-g1-plan-execute": {
+   "undeclared": {
+    "success": 0.3613109512390088,
+    "usd_per_task": 0.011930323741007196,
+    "second_run_share": 0.0
+   },
+   "random": {
+    "success": 0.3613109512390088,
+    "usd_per_task": 0.011930323741007196,
+    "second_run_share": 0.0
+   },
+   "oracle": {
+    "success": 0.7447375432986945,
+    "usd_per_task": 0.025466131628030908,
+    "second_run_share": 0.6386890487609912
+   }
+  }
+ }
+}

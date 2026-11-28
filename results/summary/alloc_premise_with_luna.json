@@ -1,0 +1,622 @@
+{
+ "note": "exploratory premise test on development data already examined; a GO buys a prospective test and nothing else",
+ "model": "qwen3.8-27b",
+ "features": [
+  "tokens_at_checkpoint",
+  "changed_lines_at_checkpoint",
+  "nonzero_returns_in_last_ten_commands",
+  "check_visits_before_checkpoint"
+ ],
+ "margin": 0.02,
+ "call_limit": "half the calls of continuing every allocation run",
+ "stored_record_problems": [],
+ "n_problems": 0,
+ "description": {
+  "boundary_runs": 97,
+  "solved_at_checkpoint": 27,
+  "checkpoint_grade_unknown": 2,
+  "allocation_runs_with_unknown_as_unsolved": 70,
+  "recovered_when_continued": 34.0,
+  "continue_all_calls": 2063.0,
+  "uniform_caps": {
+   "60": {
+    "repairs_known": 10.0,
+    "repairs_possible": 66.0,
+    "calls": 666.0
+   },
+   "70": {
+    "repairs_known": 21.0,
+    "repairs_possible": 63.0,
+    "calls": 1147.0
+   },
+   "80": {
+    "repairs_known": 27.0,
+    "repairs_possible": 59.0,
+    "calls": 1525.0
+   },
+   "90": {
+    "repairs_known": 30.0,
+    "repairs_possible": 57.0,
+    "calls": 1814.0
+   },
+   "100": {
+    "repairs_known": 34.0,
+    "repairs_possible": 34.0,
+    "calls": 2063.0
+   }
+  },
+  "random_one_half": {
+   "repairs": 17.0,
+   "calls": 1031.5
+  },
+  "perfect_allocation": {
+   "repairs": 34.0,
+   "calls": 673.0
+  },
+  "feature_medians": {
+   "tokens_at_checkpoint": 639931.0,
+   "changed_lines_at_checkpoint": 13.0,
+   "nonzero_returns_in_last_ten_commands": 0.0,
+   "check_visits_before_checkpoint": 0.0
+  },
+  "feature_medians_recovered": {
+   "tokens_at_checkpoint": 643841.0,
+   "changed_lines_at_checkpoint": 17.0,
+   "nonzero_returns_in_last_ten_commands": 0.0,
+   "check_visits_before_checkpoint": 1.0
+  },
+  "feature_medians_not_recovered": {
+   "tokens_at_checkpoint": 638748.0,
+   "changed_lines_at_checkpoint": 8.5,
+   "nonzero_returns_in_last_ten_commands": 0.0,
+   "check_visits_before_checkpoint": 0.0
+  },
+  "points_per_run": 0.25
+ },
+ "selector_minus_comparator": {
+  "lo": -0.095,
+  "hi": 0.0175,
+  "lo_5th_percentile_of_lower_bounds": -0.13,
+  "hi_95th_percentile_of_upper_bounds": 0.0325,
+  "selector_calls": 949.0,
+  "comparator_calls": 919.0
+ },
+ "folds_per_scenario": [
+  [
+   {
+    "fold": 0,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 12.5,
+     "continue_when": "above",
+     "gain": 14.0,
+     "calls": 746.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 11.0,
+     "calls": 735.0
+    },
+    "test_runs": 20
+   },
+   {
+    "fold": 1,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 11.0,
+     "continue_when": "above",
+     "gain": 19.0,
+     "calls": 826.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 65,
+     "lo": 17.0,
+     "calls": 764.0
+    },
+    "test_runs": 12
+   },
+   {
+    "fold": 2,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 566.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 65,
+     "lo": 17.0,
+     "calls": 681.0
+    },
+    "test_runs": 17
+   },
+   {
+    "fold": 3,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 13.5,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 832.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 16.0,
+     "calls": 880.0
+    },
+    "test_runs": 10
+   },
+   {
+    "fold": 4,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 18.0,
+     "calls": 717.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 14.0,
+     "calls": 868.0
+    },
+    "test_runs": 11
+   }
+  ],
+  [
+   {
+    "fold": 0,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 12.0,
+     "continue_when": "above",
+     "gain": 14.0,
+     "calls": 696.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 11.0,
+     "calls": 718.0
+    },
+    "test_runs": 20
+   },
+   {
+    "fold": 1,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 11.0,
+     "continue_when": "above",
+     "gain": 19.0,
+     "calls": 776.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 65,
+     "lo": 17.0,
+     "calls": 749.0
+    },
+    "test_runs": 12
+   },
+   {
+    "fold": 2,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 566.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 65,
+     "lo": 17.0,
+     "calls": 666.0
+    },
+    "test_runs": 17
+   },
+   {
+    "fold": 3,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 13.5,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 832.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 16.0,
+     "calls": 880.0
+    },
+    "test_runs": 9
+   },
+   {
+    "fold": 4,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 18.0,
+     "calls": 717.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 14.0,
+     "calls": 851.0
+    },
+    "test_runs": 11
+   }
+  ],
+  [
+   {
+    "fold": 0,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 13.0,
+     "continue_when": "above",
+     "gain": 14.0,
+     "calls": 646.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 11.0,
+     "calls": 718.0
+    },
+    "test_runs": 20
+   },
+   {
+    "fold": 1,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 11.0,
+     "continue_when": "above",
+     "gain": 19.0,
+     "calls": 826.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 65,
+     "lo": 17.0,
+     "calls": 749.0
+    },
+    "test_runs": 12
+   },
+   {
+    "fold": 2,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 566.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 65,
+     "lo": 17.0,
+     "calls": 666.0
+    },
+    "test_runs": 17
+   },
+   {
+    "fold": 3,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 13.5,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 832.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 16.0,
+     "calls": 880.0
+    },
+    "test_runs": 9
+   },
+   {
+    "fold": 4,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 18.0,
+     "calls": 717.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 14.0,
+     "calls": 851.0
+    },
+    "test_runs": 11
+   }
+  ],
+  [
+   {
+    "fold": 0,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 12.5,
+     "continue_when": "above",
+     "gain": 14.0,
+     "calls": 696.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 11.0,
+     "calls": 701.0
+    },
+    "test_runs": 20
+   },
+   {
+    "fold": 1,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 11.0,
+     "continue_when": "above",
+     "gain": 19.0,
+     "calls": 776.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 65,
+     "lo": 17.0,
+     "calls": 734.0
+    },
+    "test_runs": 12
+   },
+   {
+    "fold": 2,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 566.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 64,
+     "lo": 16.0,
+     "calls": 621.0
+    },
+    "test_runs": 17
+   },
+   {
+    "fold": 3,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 13.5,
+     "continue_when": "above",
+     "gain": 20.0,
+     "calls": 832.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 16.0,
+     "calls": 880.0
+    },
+    "test_runs": 8
+   },
+   {
+    "fold": 4,
+    "selector": {
+     "kind": "stump",
+     "feature": "changed_lines_at_checkpoint",
+     "percentile": 50,
+     "threshold": 14.0,
+     "continue_when": "above",
+     "gain": 18.0,
+     "calls": 717.0
+    },
+    "comparator": {
+     "kind": "cap",
+     "cap": 67,
+     "lo": 14.0,
+     "calls": 834.0
+    },
+    "test_runs": 11
+   }
+  ]
+ ],
+ "reading": "UNDERPOWERED / UNIDENTIFIED",
+ "rule_fitted_on_all_runs": [
+  {
+   "selector": {
+    "kind": "stump",
+    "feature": "changed_lines_at_checkpoint",
+    "percentile": 50,
+    "threshold": 13.0,
+    "continue_when": "above",
+    "gain": 24.0,
+    "calls": 889.0
+   },
+   "comparator": {
+    "kind": "cap",
+    "cap": 67,
+    "lo": 19.0,
+    "calls": 1016.0
+   }
+  },
+  {
+   "selector": {
+    "kind": "stump",
+    "feature": "changed_lines_at_checkpoint",
+    "percentile": 50,
+    "threshold": 13.0,
+    "continue_when": "above",
+    "gain": 24.0,
+    "calls": 889.0
+   },
+   "comparator": {
+    "kind": "cap",
+    "cap": 67,
+    "lo": 19.0,
+    "calls": 999.0
+   }
+  },
+  {
+   "selector": {
+    "kind": "stump",
+    "feature": "changed_lines_at_checkpoint",
+    "percentile": 50,
+    "threshold": 13.0,
+    "continue_when": "above",
+    "gain": 24.0,
+    "calls": 889.0
+   },
+   "comparator": {
+    "kind": "cap",
+    "cap": 67,
+    "lo": 19.0,
+    "calls": 999.0
+   }
+  },
+  {
+   "selector": {
+    "kind": "stump",
+    "feature": "changed_lines_at_checkpoint",
+    "percentile": 50,
+    "threshold": 13.5,
+    "continue_when": "above",
+    "gain": 24.0,
+    "calls": 889.0
+   },
+   "comparator": {
+    "kind": "cap",
+    "cap": 65,
+    "lo": 18.0,
+    "calls": 894.0
+   }
+  }
+ ],
+ "transfer_of_the_frozen_rule": {
+  "model": "gpt-6-luna",
+  "n_problems": 0,
+  "stored_record_problems": [],
+  "description": {
+   "boundary_runs": 29,
+   "solved_at_checkpoint": 3,
+   "checkpoint_grade_unknown": 0,
+   "allocation_runs_with_unknown_as_unsolved": 26,
+   "recovered_when_continued": 5.0,
+   "continue_all_calls": 859.0,
+   "uniform_caps": {
+    "60": {
+     "repairs_known": 1.0,
+     "repairs_possible": 24.0,
+     "calls": 254.0
+    },
+    "70": {
+     "repairs_known": 4.0,
+     "repairs_possible": 20.0,
+     "calls": 445.0
+    },
+    "80": {
+     "repairs_known": 4.0,
+     "repairs_possible": 19.0,
+     "calls": 597.0
+    },
+    "90": {
+     "repairs_known": 5.0,
+     "repairs_possible": 19.0,
+     "calls": 742.0
+    },
+    "100": {
+     "repairs_known": 5.0,
+     "repairs_possible": 5.0,
+     "calls": 859.0
+    }
+   },
+   "random_one_half": {
+    "repairs": 2.5,
+    "calls": 429.5
+   },
+   "perfect_allocation": {
+    "repairs": 5.0,
+    "calls": 87.0
+   },
+   "feature_medians": {
+    "tokens_at_checkpoint": 1385284.0,
+    "changed_lines_at_checkpoint": 18.5,
+    "nonzero_returns_in_last_ten_commands": 4.0,
+    "check_visits_before_checkpoint": 1.0
+   },
+   "feature_medians_recovered": {
+    "tokens_at_checkpoint": 1483317.0,
+    "changed_lines_at_checkpoint": 22.0,
+    "nonzero_returns_in_last_ten_commands": 7.0,
+    "check_visits_before_checkpoint": 1.0
+   },
+   "feature_medians_not_recovered": {
+    "tokens_at_checkpoint": 1350574.0,
+    "changed_lines_at_checkpoint": 18.0,
+    "nonzero_returns_in_last_ten_commands": 4.0,
+    "check_visits_before_checkpoint": 1.0
+   },
+   "points_per_run": 0.25
+  },
+  "frozen_selector_minus_frozen_comparator": {
+   "lo": -0.045,
+   "hi": 0.0025,
+   "selector_calls": 528.0,
+   "comparator_calls": 359.0,
+   "lo_5th_percentile_of_lower_bounds": -0.065,
+   "hi_95th_percentile_of_upper_bounds": 0.01,
+   "reading": "NO-GO"
+  }
+ },
+ "verdict": "complete"
+}

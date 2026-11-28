@@ -1,0 +1,31 @@
+{
+ "splits": "test_challenge",
+ "salt": "aw-challenge-v1",
+ "scenarios_in_these_splits": 139,
+ "debugging_scenarios_left_out": [
+  "82e2fac",
+  "692c77d",
+  "2a163ab",
+  "6104387",
+  "29caf6f",
+  "afc0fce"
+ ],
+ "eligible_scenarios": 139,
+ "chosen_scenarios": 139,
+ "tasks": 417,
+ "by_split": {
+  "test_challenge": 139
+ },
+ "tasks_by_difficulty": {
+  "1": 72,
+  "2": 150,
+  "3": 195
+ },
+ "tasks_file_sha256": "64fa6f5afa882d32420bb68e36bb04f3bf6fc9cd41e29e1eb076c6a35a911b91",
+ "sha256_of_concatenated_ids_without_separators": "fb16ff06e5e694ba",
+ "prefix_file": {
+  "scenarios": 70,
+  "tasks": 210,
+  "tasks_file_sha256": "5870ef75d7f4c7d50ebac3ae48c79eaf8d1e205323684fe24aeeff812f8678f0"
+ }
+}

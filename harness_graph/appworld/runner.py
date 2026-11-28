@@ -1,0 +1,307 @@
+"""Walk a harness graph on one AppWorld task: prompts, node handlers and the stored record.
+
+The three graphs share one conversation format, the same task text, the same documentation (a list of every API
+with a one-line description in the first message; the full documentation of the APIs the model asks for in the
+``docs`` node; the documentation app stays callable from code) and the same API permissions.  They differ in when the
+model sees what its code did.  Every model call of every node counts against the same call and token caps; when a cap
+is reached the world is graded as it stands.  No node receives anything from the grader.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import time
+import traceback
+from dataclasses import asdict, dataclass, field
+
+from ..executor import EpisodeStop, NodeLog, stable_int
+from ..graph import END, Graph, Node
+from ..llm import FRAME_TOKENS, LLM, ContextExceeded, SpendCapReached, token_bound
+
+CODE = re.compile(r"```python[ \t]*\n(.*?)\n?```", re.S)
+BYPASS = re.compile(r"__import__|__builtins__|__subclasses__|ground_truth|evaluation\.py|compiled_solution|getattr\(\s*__")
+MAX_DOCS, OBS_CHARS = 20, 6000
+
+SYSTEM = ("You are an assistant who completes a task on behalf of your supervisor by writing Python code. "
+          "The code runs in a Python shell that holds an `apis` object: `apis.<app_name>.<api_name>(**parameters)` calls an "
+          "app API and returns its JSON response as a Python object.")
+TASK = """Your supervisor: {first_name} {last_name}, email {email}, phone {phone_number}.
+Current date and time: {datetime}.
+
+Task: {instruction}
+
+How to work:
+- Code you send is executed in a stateful shell (variables persist). You see only what your code prints.
+- An API call that fails raises an exception; you get the traceback.
+- Most apps need an access token: read the supervisor's account passwords with `apis.supervisor.show_account_passwords()` and call the app's `login` API.
+- Results that span pages are returned one page at a time (`page_index`).
+- Detailed documentation of an API: `print(apis.api_docs.show_api_doc(app_name='...', api_name='...'))`.
+- When the task is done, call `apis.supervisor.complete_task()`. If the task asks a question, pass the answer: `apis.supervisor.complete_task(answer=...)` (a number, a name, or a comma-separated list; no explanation). If the task cannot be done, call `apis.supervisor.complete_task(status="fail")`.
+- Act only as the task asks; do not change anything else in the supervisor's accounts.
+- Use only the Python standard library and the `apis` object.
+
+Apps:
+{apps}
+
+APIs (app.api: description):
+{apis}"""
+DOCS = ("Before you start: list the APIs whose detailed documentation you want to read, one `app_name.api_name` per line, "
+        f"at most {MAX_DOCS}. Reply with the list only.")
+DOCS_GIVEN = "Documentation of the APIs you asked for:\n\n{docs}"
+STEP = ("Now work on the task step by step. In each reply write a short thought and then exactly one code block:\n"
+        "```python\n<code>\n```\nYou will get its output and can then send the next block.")
+PLAN = ("First write a plan, without code: the operations needed in order, which API serves each, and which result each "
+        "operation depends on. Keep it under 250 words.")
+PLAN_FOLLOW = "Now carry out the plan."
+WRITE = ("Write ONE complete Python program that carries out the entire task from start to finish, including the final "
+         "`apis.supervisor.complete_task(...)` call. The program runs in one piece: you will not see intermediate results, so let "
+         "the program itself read what it needs and decide. Reply with a short thought and exactly one code block:\n"
+         "```python\n<program>\n```")
+REWRITE = ("Your program stopped with an error. The effects of the statements that ran before the error remain in the apps. "
+           "Its output and the error:\n\n{output}\n\nWrite a new complete program that finishes the task from the current state. "
+           "Reply with a short thought and exactly one code block.")
+FORMAT_ERROR = "Your reply must contain exactly one ```python code block (found {n}). Send it again."
+
+
+@dataclass
+class AWBudget:
+    model_calls: int = 50
+    total_tokens: int | None = None      # prompt plus completion tokens over the run; None while the cap is being calibrated
+    wall_s: float = 3600.0
+    max_tokens: int = 4096               # visible output allowed per call
+    token_headroom: int = 4096           # what the client adds to it for hidden reasoning (OpenAIChat.token_headroom)
+    max_format_errors: int = 3
+
+
+@dataclass
+class AWEpisode:
+    episode_id: str
+    graph: str
+    task_id: str
+    run: int
+    model: str
+    status: str = "ok"                   # ok | engine_error | spend_interrupted (the run's spend allowance ended: not scored, tried again)
+    exit_reason: str = ""                # end | visit_cap | model_call_budget | token_budget | wall_time | context_exceeded | format_errors
+    resolved: bool = False
+    task_completed: bool = False         # the agent called complete_task
+    grade: dict = field(default_factory=dict)
+    path: list = field(default_factory=list)
+    node_logs: list = field(default_factory=list)
+    events: list = field(default_factory=list)
+    model_calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cached_tokens: int = 0
+    reasoning_tokens: int = 0
+    cost_usd: float = 0.0
+    executions: int = 0
+    guard_bypass_patterns: int = 0       # executed code that names a route around the environment's guard (reported, see env.py)
+    exec_s: float = 0.0
+    error: str = ""
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def episode_id(graph: str, task_id: str, run: int, model: str) -> str:
+    return f"{model}/{graph}/{task_id}/r{run}"
+
+
+class Ctx:
+    def __init__(self, world, info: dict, llm: LLM, budget: AWBudget, eid: str):
+        self.world, self.llm, self.budget, self.eid = world, llm, budget, eid
+        apis = "\n".join(f"{app}.{a['name']}: {a['description']}" for app, lst in info["apis"].items() for a in lst)
+        apps = "\n".join(f"{a['name']}: {a['description']}" for a in info["apps"])
+        self.messages = [{"role": "system", "content": SYSTEM},
+                         {"role": "user", "content": TASK.format(**info["supervisor"], datetime=info["datetime"],
+                                                                 instruction=info["instruction"], apps=apps, apis=apis)}]
+        self.known = {f"{app}.{a['name']}" for app, lst in info["apis"].items() for a in lst}
+        self.state: dict = {}
+        self.calls, self.t0, self.tokens = 0, time.perf_counter(), 0
+        self.counted = (0, 0)                  # messages already counted by the provider, and their tokens
+        self.events: list = []
+        self.log: NodeLog | None = None
+        self.completed = False
+        self.executions = self.bypass = 0
+        self._truncated = False
+
+    def say(self, text: str) -> None:
+        if self.messages[-1]["role"] == "user":
+            self.messages[-1]["content"] += "\n\n" + text
+        else:
+            self.messages.append({"role": "user", "content": text})
+        self.events.append({"node": self.log.node, "role": "harness", "content": text[:8000]})
+
+    async def ask(self, max_tokens: int | None = None) -> str:
+        if self.calls >= self.budget.model_calls:
+            raise EpisodeStop("model_call_budget")
+        allow = max_tokens or self.budget.max_tokens
+        # the call is sent only if its prompt and the largest completion it may return still fit under the cap
+        if self.budget.total_tokens is not None and (
+                self.tokens + self.next_prompt_bound() + allow + self.budget.token_headroom > self.budget.total_tokens):
+            raise EpisodeStop("token_budget")
+        if time.perf_counter() - self.t0 > self.budget.wall_s:
+            raise EpisodeStop("wall_time")
+        self.calls += 1
+        try:
+            r = await self.llm.chat(self.messages, max_tokens=allow,
+                                    seed=stable_int(self.eid, self.calls), affinity=stable_int(self.eid))
+        except ContextExceeded:
+            raise EpisodeStop("context_exceeded") from None
+        l = self.log
+        l.model_calls += 1
+        l.prompt_tokens += r.prompt_tokens
+        l.completion_tokens += r.completion_tokens
+        l.cached_tokens += r.cached_tokens
+        l.reasoning_tokens += r.reasoning_tokens
+        l.cost_usd = round(l.cost_usd + r.cost_usd, 6)
+        l.truncated += int(r.truncated)
+        self.tokens += r.prompt_tokens + r.completion_tokens
+        self._truncated = r.truncated
+        self.messages.append({"role": "assistant", "content": r.text})
+        self.counted = (len(self.messages), r.prompt_tokens + r.completion_tokens)
+        self.events.append({"node": l.node, "role": "model", "content": r.text[:8000], "truncated": r.truncated})
+        return r.text
+
+    def next_prompt_bound(self) -> int:
+        """Upper bound on the prompt tokens of the next call: what the provider counted for the conversation up to
+        its last reply (prompt and completion; the completion count includes reasoning that is not sent again), the
+        framing of that reply as a message of the next prompt, and a byte bound on the messages added since."""
+        n, tokens = self.counted
+        return tokens + (FRAME_TOKENS if n else 0) + token_bound(self.messages[n:])
+
+    async def code(self) -> str:
+        """One reply that holds exactly one code block (asked again on a format error)."""
+        bad = 0
+        while True:
+            blocks = CODE.findall(await self.ask())
+            if len(blocks) == 1:
+                return blocks[0]
+            bad += 1
+            if bad >= self.budget.max_format_errors:
+                raise EpisodeStop("format_errors")
+            self.say(FORMAT_ERROR.format(n=len(blocks)))
+
+    async def run(self, code: str) -> str:
+        out = await asyncio.to_thread(self.world.execute, code)
+        self.executions += 1
+        self.bypass += bool(BYPASS.search(code))
+        self.log.commands += 1
+        self.completed = self.completed or bool(out["task_completed"])
+        text = out["output"]
+        if len(text) > OBS_CHARS:
+            text = text[: OBS_CHARS // 2] + f"\n... [{len(text) - OBS_CHARS} characters left out] ...\n" + text[-OBS_CHARS // 2:]
+        self.events.append({"node": self.log.node, "role": "command", "content": code[:6000]})
+        self.events.append({"node": self.log.node, "role": "observation", "content": text, "failed": out["output"].startswith("Execution failed")})
+        return text
+
+
+async def _docs(ctx: Ctx, node: Node, visit: int):
+    ctx.say(DOCS)
+    names = []
+    for line in (await ctx.ask(max_tokens=600)).splitlines():
+        name = line.strip().strip("`-* ").split()[0] if line.strip().strip("`-* ") else ""
+        if name in ctx.known and name not in names:
+            names.append(name)
+    names = names[:MAX_DOCS]
+    docs = (await asyncio.to_thread(ctx.world.call, "docs", apis=names))["docs"] if names else {}
+    ctx.say(DOCS_GIVEN.format(docs="\n\n".join(f"## {n}\n{d.strip()}" for n, d in docs.items()) or "(none requested)"))
+    return "next", f"{len(names)} api docs"
+
+
+async def _execute(ctx: Ctx, node: Node, visit: int):
+    ctx.say(STEP)
+    steps = 0
+    while not ctx.completed:
+        out = await ctx.run(await ctx.code())
+        steps += 1
+        ctx.messages.append({"role": "user", "content": "Output:\n```\n" + out + "\n```"})
+    return "done", f"{steps} steps"
+
+
+async def _plan(ctx: Ctx, node: Node, visit: int):
+    ctx.say(PLAN)
+    ctx.state["plan"] = await ctx.ask(max_tokens=800)
+    ctx.say(PLAN_FOLLOW)
+    return "next", f"plan {len(ctx.state['plan'])} chars"
+
+
+async def _write(ctx: Ctx, node: Node, visit: int):
+    ctx.say(WRITE)
+    ctx.state["program"] = await ctx.code()
+    return "next", f"program {len(ctx.state['program'])} chars"
+
+
+async def _run(ctx: Ctx, node: Node, visit: int):
+    out = await ctx.run(ctx.state["program"])
+    ctx.state["feedback"] = out
+    failed = ctx.events[-1]["failed"]
+    return ("error" if failed else "ok"), ("execution error" if failed else "ran to the end")
+
+
+async def _rewrite(ctx: Ctx, node: Node, visit: int):
+    ctx.say(REWRITE.format(output=ctx.state["feedback"]))
+    ctx.state["program"] = await ctx.code()
+    return "next", f"program {len(ctx.state['program'])} chars"
+
+
+HANDLERS = {"aw_docs": _docs, "aw_execute": _execute, "aw_plan": _plan, "aw_write": _write, "aw_run": _run, "aw_rewrite": _rewrite}
+
+
+async def run_episode(graph: Graph, task_id: str, run: int, llm: LLM, model: str, budget: AWBudget, make_world, grade) -> AWEpisode:
+    """``make_world(task_id, experiment)`` gives an isolated world; ``grade(task_id, experiment)`` grades the closed world.
+    Whatever ends the run, the record keeps the events and the usage up to that point."""
+    eid = episode_id(graph.name, task_id, run, model)
+    ep = AWEpisode(eid, graph.name, task_id, run, model)
+    experiment = re.sub(r"[^A-Za-z0-9_.-]", "_", f"hg__{model}__{graph.name}__r{run}")
+    world = ctx = None
+    try:
+        world = await asyncio.to_thread(make_world, task_id, experiment)
+        info = await asyncio.to_thread(world.call, "info")
+        ctx = Ctx(world, info, llm, budget, eid)
+        visits: dict[str, int] = {}
+        name = graph.entry
+        try:
+            while name != END:
+                node = graph.nodes[name]
+                if visits.get(name, 0) >= node.max_visits:
+                    ep.exit_reason = "visit_cap"
+                    break
+                visits[name] = visits.get(name, 0) + 1
+                log = NodeLog(name, node.type, visits[name])
+                ctx.log = log
+                t = time.perf_counter()
+                try:
+                    log.outcome, log.summary = await HANDLERS[node.type](ctx, node, visits[name])
+                finally:
+                    log.latency_s = round(time.perf_counter() - t, 3)
+                    ep.node_logs.append(asdict(log))
+                    ep.path.append(name)
+                name = graph.next_node(name, log.outcome)
+            else:
+                ep.exit_reason = "end"
+        except EpisodeStop as stop:
+            ep.exit_reason = str(stop)
+            ep.node_logs[-1]["outcome"] = "stopped:" + str(stop)
+        ep.exec_s = round(time.perf_counter() - ctx.t0, 3)
+        await asyncio.to_thread(world.close)                  # saves the databases; the world is graded as it stands
+        ep.grade = await asyncio.to_thread(grade, task_id, experiment)
+        ep.resolved = bool(ep.grade.get("success"))
+    except SpendCapReached as e:
+        ep.status, ep.error = "spend_interrupted", str(e)[:300]
+    except Exception as e:
+        ep.status, ep.error = "engine_error", f"{type(e).__name__}: {e}\n{traceback.format_exc()[-1500:]}"
+    finally:
+        if world is not None and ep.status != "ok":
+            world.kill()
+        if ctx is not None:
+            ep.events, ep.task_completed = ctx.events, ctx.completed
+            ep.executions, ep.guard_bypass_patterns = ctx.executions, ctx.bypass
+    ep.model_calls = sum(l["model_calls"] for l in ep.node_logs)
+    ep.prompt_tokens = sum(l["prompt_tokens"] for l in ep.node_logs)
+    ep.completion_tokens = sum(l["completion_tokens"] for l in ep.node_logs)
+    ep.cached_tokens = sum(l["cached_tokens"] for l in ep.node_logs)
+    ep.reasoning_tokens = sum(l["reasoning_tokens"] for l in ep.node_logs)
+    ep.cost_usd = round(sum(l["cost_usd"] for l in ep.node_logs), 6)
+    return ep

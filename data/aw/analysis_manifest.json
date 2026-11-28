@@ -1,0 +1,68 @@
+{
+ "read_out_script": "scripts/aw_premise.py",
+ "read_out_script_sha256": "8a94224b7b76b4162cf9ea9c92964d2ac81d72bb55fb7664e705ed8df407170c",
+ "margin": 0.05,
+ "bootstrap": {
+  "unit": "scenario",
+  "draws": 4000,
+  "seed": 0
+ },
+ "panels": {
+  "L1": {
+   "manifest": "data/aw/premise_manifest.json",
+   "tasks": "data/aw/premise_tasks.txt",
+   "runs": "results/raw/aw/gpt-6-luna.jsonl",
+   "family": 3,
+   "manifest_id": "4e31f64e8acee25d",
+   "model": "gpt-6-luna"
+  },
+  "T1": {
+   "manifest": "data/aw/manifest_T1.json",
+   "manifest_id": "2314f3c63f2d38a4",
+   "model": "gpt-6.1-terra",
+   "tasks": "data/aw/premise_tasks.txt",
+   "runs": "results/raw/aw/gpt-6.1-terra.jsonl",
+   "family": 12
+  },
+  "L2": {
+   "manifest": "data/aw/manifest_L2.json",
+   "manifest_id": "242986e0f579e39c",
+   "model": "gpt-6-luna",
+   "tasks": "data/aw/challenge_tasks.txt",
+   "runs": "results/raw/aw_challenge/gpt-6-luna.jsonl",
+   "family": 12
+  },
+  "T2": {
+   "manifest": "data/aw/manifest_T2.json",
+   "manifest_id": "b6f9041f965b6b58",
+   "model": "gpt-6.1-terra",
+   "tasks": "data/aw/challenge_tasks.txt",
+   "runs": "results/raw/aw_challenge/gpt-6.1-terra.jsonl",
+   "family": 12
+  },
+  "S": {
+   "manifest": "data/aw/manifest_S.json",
+   "manifest_id": "0e6f1c7e95b4f2b7",
+   "model": "gpt-6.2-sol",
+   "tasks": "data/aw/challenge_first70_tasks.txt",
+   "runs": "results/raw/aw_challenge70/gpt-6.2-sol.jsonl",
+   "family": 12
+  }
+ },
+ "readings": "GO: all three contrasts >= margin and all adjusted lower ends > 0; NO-GO: at least one adjusted upper end < margin; otherwise inconclusive; an incomplete panel gets no verdict",
+ "family_of_the_four_new_panels": 12,
+ "flags": {
+  "ceiling_limited": "some graph's repeat coverage >= 0.95",
+  "floor_limited": "diverse coverage <= 0.05",
+  "effect": "description only"
+ },
+ "descriptive_sub_panels": "L2 and T2 restricted to data/aw/challenge_first70_tasks.txt (--restrict), no verdict",
+ "selector_eligibility": "luna if L1 reads GO, otherwise terra if T1 reads GO; L2, T2 and S never make a model eligible",
+ "amendments": [
+  {
+   "when": "2026-11-27 17:25 ET, before any panel outcome was opened",
+   "what": "read-out script gained --panel (files, model and family taken from this manifest) so that no records file is named in a qsub argument; no change to the statistic, the bootstrap or the readings",
+   "script_sha256_before": "0947e573c9152cde190a1bc18de8d0bb31b9bf5553309b615c6d2a48587ea850"
+  }
+ ]
+}

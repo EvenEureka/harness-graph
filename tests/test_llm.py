@@ -39,8 +39,9 @@ def test_cost_counts_cached_input_at_its_own_price():
 
 
 def test_call_that_could_pass_the_cap_is_not_sent():
-    llm = client(prices=Prices(1.0, 0.1, 5.0), max_usd=0.004)       # worst case of one call: about $0.0035
+    # worst case of one call: 2,516 prompt tokens (one per byte plus the message overhead) and 500 out, about $0.0050
+    llm = client(prices=Prices(1.0, 0.1, 5.0), max_usd=0.006)
     asyncio.run(llm.chat(MSG, max_tokens=500))
     with pytest.raises(SpendCapReached):
         asyncio.run(llm.chat(MSG, max_tokens=500))
-    assert len(llm.clients[0].requests) == 1 and llm.capped and llm.spent < 0.004
+    assert len(llm.clients[0].requests) == 1 and llm.capped and llm.spent < 0.006

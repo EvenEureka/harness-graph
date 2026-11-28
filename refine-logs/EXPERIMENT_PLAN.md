@@ -530,3 +530,508 @@ first task set and its 64 pilot runs (seeds 90, 91) are set aside (`data/e1_v1_b
   broken passing test inside a withheld file is reported beside it). The primary outcome is unchanged.
 - Records: the read-out checks every stored per-part record against the task (totals, ranges, flags) and stops on a
   mismatch; tests the grader did not run are counted; the pilot check requires each (task, graph, seed) exactly once.
+- Frozen for the main run (2026-11-27, Codex: GO): scan repeated with the final rule on all 388 valid tasks, all
+  clean; second pilot (16 tasks, seeds 90 and 91) with zero defect: every cell once, no engine error or grader
+  timeout, every check visit with a measured baseline. In three pilot runs the agent asked for a withheld file by a
+  guessed path and was told that it does not exist; the pilot check counts such lines apart from exposure (changed
+  after reading them). Limit: withheld test files were removed; agents could sometimes infer their absence from
+  repository references or failed attempts to access guessed paths. Task files: `data/e1/tasks.jsonl` (240, sha256
+  6fa1c0443908b332), `tasks_incomplete.jsonl` (92, 7413947089014adb); the run file is their concatenation.
+
+## Run-time adaptive edge: premise test on stored runs (written 2026-11-27, before the analysis is run)
+
+Why. The project's goal is a harness that adapts to the task. The pre-run routers among three graphs showed no
+detected gain, and the candidate graphs succeed and fail on largely the same tasks. One place where stored runs show
+recoverable failures is the call cap (A1). This is one finite test of a narrower question: at a fixed checkpoint,
+does the run's own state tell the harness which unsolved runs to continue? It chooses a path through one graph (a
+run-time adaptive edge); it does not select a different graph per task. Hidden-test tasks, restart, graph switching
+and renewed pre-run routing are outside it. Design by Codex, attacked in review, frozen before the analysis.
+
+- Population: the 400 A1 runs (200 tasks, seeds 2 and 3, check-and-retry, tests visible, cap 100, state kept after
+  call 50), all in the denominators. A run that ends before the boundary is the same under every policy.
+- Checkpoint proxy: a boundary run whose kept state is graded solved is submitted under every policy. This uses the
+  grader where a real harness would run its check node; it is a screening assumption, not an executable policy. The
+  two kept states whose grading timed out are unknown, and the analysis is repeated over their possible outcomes.
+- Features of a boundary run, from events before model response 51 only: (1) prompt plus completion tokens of the
+  kept state; (2) added plus deleted lines of its diff; (3) nonzero return codes among the last ten commands;
+  (4) completed automatic check visits. No repository, gold metadata or final-state input.
+- Policy: one decision stump (one feature, threshold at the training 25th, 50th or 75th percentile, one orientation,
+  at least ten tasks per leaf), or stop for all, or feature-independent random continuation. A selected run continues
+  to its recorded end, the others submit the kept state. Training objective: most additional repairs with at most
+  half the continuation calls of continuing every run; ties by fewer calls, then feature, threshold, orientation.
+- Comparators, chosen on the training folds under the same call limit: a uniform cap c in 51..100 (cost
+  min(final calls, c) - 50; a run that ends by c has its recorded grade, a run still active at c is unknown in
+  [0, 1], so a uniform cap has a lower and an upper bound) and random continuation with probability one half.
+- Cross-validation: five repository-grouped folds (repositories ordered by sha256("allocation-v1|<repo>"), assigned
+  round-robin). Read-out: selector minus comparator in task-averaged repair over the 200 tasks, as a lower and an
+  upper bound, with continuation calls. 4,000 bootstrap draws (seed 0) of tasks inside repositories, the whole
+  procedure refitted; the 5th percentile of the lower bounds and the 95th of the upper bounds form the interval.
+- Readings, fixed now. GO: the lower bound of the advantage is at least +2 points, the interval's lower end is above
+  zero, and the selector uses no more continuation calls than the comparator. NO-GO: the interval's upper end is
+  below +2 points. Otherwise UNDERPOWERED / UNIDENTIFIED. A GO buys a prospective test and nothing else.
+- One extension, decided before any outcome (amendment to the earlier order, at the PI's request to use the API
+  budget now): the A1 protocol unchanged on gpt-6-luna at low reasoning effort (same 200 tasks, seeds 2 and 3, hard
+  cap $30 including a $2 smoke of 8 tasks). The rule and comparator frozen on the Qwen runs are applied to the luna
+  runs (primary direction); the reverse is secondary. Same tasks, another model: this is model transfer, not new
+  tasks, and the two sets are not pooled. The stored analysis is run whatever the API runs show; no further model
+  follows. More end-point runs cannot resolve the unknown outcomes of intermediate caps.
+- If GO, the prospective arms (adaptive, random, uniform) are calibrated to the same expected continuation-call
+  allowance on development data, every arm runs the same check at the checkpoint with no new feedback, and the
+  result is worded as a comparison of these policies with realized calls and tokens beside it, never as matched cost.
+
+### Run-time adaptive edge: result of the premise test (2026-11-27, exploratory; judged by Codex)
+- Reading: UNDERPOWERED / UNIDENTIFIED. "The stored trajectories do not resolve whether this selector offers a
+  two-point advantage; sampling uncertainty, ungraded intermediate states or resource differences prevent the planned
+  decision." (`results/summary/alloc_premise.json`, `scripts/alloc_premise.py`)
+- Selector minus comparator: between -9.5 and +1.75 points; conservative 90% envelope -13.0 to +3.25. Continuation
+  calls 949 (largest selector cost over the assignments of the two unknown checkpoint grades) against 919 (smallest
+  comparator cost). The optimistic end is below the two-point margin, the envelope's upper end is above it.
+- Description: 97 boundary runs, 27 solved at the checkpoint, 2 with unknown grade, 70 allocation runs of which 34
+  recover; continuing all costs 2,063 calls. Uniform caps, repairs known / possible / calls: 60: 10 / 66 / 666;
+  70: 21 / 63 / 1,147; 80: 27 / 59 / 1,525; 90: 30 / 57 / 1,814; 100: 34 / 34 / 2,063. The fitted selector is the same
+  in every fold (continue when more than about 13 lines are changed at the checkpoint; fitted on all runs it recovers
+  24 of 34 with 889 calls, a training figure). Comparators chosen: uniform caps 64 to 67.
+- No prospective allocation experiment follows. Extra continuation recovers repairs; that run-state-based allocation
+  improves on a uniform cap is not established. The luna extension is the one outstanding item of this line.
+
+## Second benchmark: is there anything to select? (written 2026-11-27, before any AppWorld run)
+
+Why. On SWE-smith the tested portfolios showed no demonstrated useful complementarity: runs of two graphs disagree on
+little more than two runs of one graph. Published per-task gains come from pools that are heterogeneous by
+construction and from selectors that see a first trajectory, and several published oracle unions are not compared
+with reruns of one option. Before any router is built, this test asks whether three different execution procedures
+solve different tasks by more than reruns of one procedure do. One benchmark, AppWorld (app-API tasks graded on the
+final database state, 750 tasks in scenarios of three), chosen with Codex from a reading of the originals; no switch
+of benchmark if it fails. A second benchmark is not required to say "yes".
+- Feasibility gate (4 engineering hours, $3, training scenarios only, deadline 2026-11-28 14:00 ET): pinned install
+  that runs with container networking off; a reference solution passes and a no-op fails; a reset gives the same
+  initial state and episodes do not affect one another; the agent cannot reach evaluator tests, reference solutions or
+  protected state; one complete plain-loop episode on gpt-6-luna with grade, action log and token accounting; three
+  more smoke episodes for throughput and cost. Any remaining infrastructure or isolation defect, or a throughput that
+  cannot finish by 2026-12-01, stops the line. Agent failure is not a defect; tasks and graphs are not altered to
+  raise smoke success.
+- Graphs (one conversation each, same task text, API documentation, API permissions and demonstrations; they differ
+  in when the model sees observations). G0 incremental: node `execute` (the model writes a piece of code, it runs,
+  the output comes back), edge execute -> execute after each observation, hand-in -> submit. G1 plan then execute:
+  node `plan` (one call writes the operations and their dependencies into the same history) -> `execute`, then G0's
+  edges; planning is charged. G2 whole program then rewrite (an adaptation of the benchmark paper's FullCodeRefl):
+  node `write` (one complete program) -> node `run`; normal completion -> submit the current world; execution error
+  -> node `rewrite` with program, output and error trace in the same conversation -> `run`; at most five rewrites.
+  The world is kept across rewrites (no rollback). No grader feedback in any graph.
+- Caps: 50 model calls per run for every graph, all nodes counted. Token cap: the nearest-rank 90th percentile of
+  total tokens of the plain-loop smoke runs, rounded up to a multiple of 100,000, frozen once before the premise runs
+  (with four runs this is their maximum; no population claim; a smoke run censored by a provisional limit leaves the
+  calibration unresolved). Budget exhaustion submits the current state.
+- Population: 120 tasks of 40 complete scenarios from train and dev in a frozen hash order, debugging scenarios
+  excluded; three independent runs per graph and task (1,080 runs) on gpt-6-luna at low effort; $60, with a 50% cost
+  contingency in the projection; cut by whole scenarios before launch if the projection exceeds it, minimum 30
+  scenarios, below that the premise is deferred; no cut after launch.
+- Statistic, per task: diverse coverage = share of the 27 combinations of one run per graph in which at least one run
+  succeeds; repeat coverage of graph g = at least one of its three runs succeeds. Diverse minus repeat for each of the
+  three graphs. Scenarios redrawn (4,000 draws, seed 0), Bonferroni over the three contrasts.
+- Readings, fixed now. GO: all three differences at least five points and all adjusted lower ends above zero.
+  NO-GO: at least one adjusted upper end below five points. Otherwise inconclusive, and no selector experiment.
+  This is oracle coverage beyond reruns at equal rollout allowances; it says nothing about learnability, matched
+  tokens or per-task optimality. Calls, tokens and cap exits are reported by graph.
+- Only if GO (first thing cut if time slips): all 168 Test-N tasks (56 scenarios), one replicate, four policies with
+  the same total token allowance: text-routed (graph chosen from the task text; base and chosen graph run in fresh
+  worlds), trajectory-routed (graph chosen after the base run from its observable trajectory), best fixed graph with
+  twice the allowance, two runs of the best fixed graph. The two-run policies use one frozen grade-blind selector of
+  the world to submit. Primary: trajectory-routed minus repeat of the best fixed graph, scenario-clustered 95%
+  interval. $85.
+
+- Frozen for the premise runs (2026-11-27, Codex: GO after three rounds of implementation review). Feasibility gate
+  passed in about half an hour and $0.03 (`results/summary/aw_feasibility.json`): reference solution graded solved
+  and a no-op graded failed on six training tasks; database hashes of no-op worlds identical before, during and after
+  a reference run; 17 probes from one of two simultaneous worlds, all blocked at the operating-system level (canaries
+  in the home directory, the full benchmark data, the store of finished worlds, the repository results and the other
+  world, also through /proc; a real solution; unmounting the covers; writing into the task data; network; API key).
+  The benchmark's own guard is static and can be stepped around, so each world runs in its own user, network, mount
+  and process namespaces without capabilities.
+- Recorded amendments. A `docs` node opens every graph: one charged call names up to 20 APIs and the harness adds
+  their documentation (same documentation access and retrieval procedure in the three graphs; the first message lists
+  all 457 APIs with one line each). Incremental graphs end when the agent declares the task complete; the
+  whole-program graph submits after a program that ran to its end, whether or not it declared completion.
+  Observations longer than 6,000 characters are cut in the middle. Token cap 200,000, from the four predetermined
+  plain-loop smoke runs (56,043 to 112,303 tokens); a call is sent only if an upper bound of its prompt plus its
+  largest completion fits under the cap. The installed data version has 90 train and 57 dev tasks (49 scenarios);
+  six debugging scenarios are left out, 40 of the other 43 are drawn: 120 tasks, difficulty 1: 60, 2: 48, 3: 12.
+- Execution manifest `data/aw/premise_manifest.json` (id 4e31f64e8acee25d): hashes of the task file, the three graph
+  files and the adapter code, benchmark and data version, model, effort and every cap. Every record carries the id;
+  the read-out refuses records of another manifest, contradictory grades and incomplete cells. The output file is
+  append-only (scored runs, engine errors, runs interrupted by the spend allowance); the allowance is that of the
+  file over all starts; a start that was cut off blocks the next one until its unrecorded spending is booked.
+
+### Second benchmark: model and population extension (written 2026-11-27, committed 16:59 ET, before any premise outcome was opened)
+The PI raised the API ceiling to $400 and named gpt-6-luna, gpt-6.1-terra and a sol model as candidates. At that time
+the luna train/dev premise was running; its records, log and read-out had not been opened by either party to this
+design, and they stay unopened until this amendment is committed. Design by Codex, one panel added in review.
+- Panels, all unconditional on every efficacy result, same graphs, prompts, documentation procedure, code, grading,
+  effort (low), run indices 0-2 and caps (50 calls, 200,000 tokens); a manifest per panel in which only model, prices
+  and task file differ:
+  L1 gpt-6-luna on the 120 train/dev tasks (running; its analysis stays exactly as frozen above);
+  T1 gpt-6.1-terra on the same 120 tasks;
+  L2 gpt-6-luna and T2 gpt-6.1-terra on all of Test-Challenge (139 scenarios, 417 tasks);
+  S gpt-6.2-sol on the first 70 scenarios (210 tasks) of the frozen Test-Challenge order.
+  Test-Challenge order: scenario ids sorted by sha256("aw-challenge-v1|<scenario id>"), ties by id, three tasks per
+  scenario in id order. Test-Normal stays untouched for the selector.
+- This is model replication and population replication, not a capability scale and not extra observations for L1:
+  panels are not pooled. Each new model gets one infrastructure-only smoke on the four debugging tasks (accounting,
+  isolation, grading, API compatibility), charged to its panel; nothing is calibrated from it.
+- Read-out of the four new panels: the same statistic and the same five-point GO / NO-GO logic, with Bonferroni over
+  their twelve contrasts (99.5833% intervals, 4,000 scenario draws, seed 0), kept even if S is not run; the per-panel
+  98.33% intervals are shown as description. Descriptive flags, assessed on complete panels only and changing no
+  reading: ceiling-limited when some graph's repeat coverage is at least 95%, floor-limited when diverse coverage is
+  at most 5%. Luna and terra restricted to S's 70 scenarios are shown beside S as description, with no verdict. An
+  incomplete panel gets no verdict; no smaller replacement panel, no change of effort, caps or tasks after launch.
+- Selector (frozen design above, Test-Normal, $85): one experiment at most, for luna if L1 reads GO, otherwise for
+  terra if T1 reads GO; Test-Challenge results and S do not make a model eligible. Its routing rule, grade-blind
+  world selector and best-fixed tie rule are frozen before any Test-Normal outcome is opened.
+- Allowances (hard, per output file; a central ledger keeps reservations plus booked spending at or under $400):
+  spent and smokes $2; luna A1 extension $28; L1 $60; T1 $55; L2 $25; T2 $140; selector $85; unallocated $5. S: $120,
+  funded only from allowances released by completed items, launched when the ledger can carry it and before
+  2026-12-02 00:00 ET whatever any panel showed; otherwise reported as "not run: funding/deadline rule". At $0.06 per
+  run S would cost about $113 before its smoke, so $120 carries the risk of an incomplete panel; that risk is
+  accepted and its size is not changed. Unused allowance is not moved to new models, efforts, tasks or attempts.
+- Allowed combined sentence: "We measured rerun-controlled harness complementarity separately for two models on two
+  AppWorld populations; the results establish where this particular portfolio has oracle coverage headroom, not
+  whether a deployable router can exploit it." (with S: a third model on a Test-Challenge subset). Not allowed:
+  "stronger models eliminate complementarity", "Challenge proves adaptivity works", "at least one significant panel
+  establishes general adaptive benefit"; a difference between panels needs a direct contrast. Every panel is reported.
+
+### Second benchmark: result of panel L1 (2026-11-27; gpt-6-luna, 120 train/dev tasks; judged by Codex)
+- Reading: NO-GO. "The tested portfolio did not establish the pre-set coverage advantage over repeated execution of a
+  fixed graph." 1,080 scored runs, no engine error, $1.54 (`results/summary/aw_premise.json`).
+- "On these 120 tasks, estimated oracle coverage from one run of each procedure was 91.5%, compared with 92.5% from
+  three runs of either incremental procedure. The differences were -1.0 percentage points, with adjusted intervals of
+  [-4.6, +2.6] and [-3.9, +1.7]. The whole-program procedure solved 28.9% of runs, compared with about 86% for either
+  incremental procedure." Against three runs of the whole-program procedure (53.3%) the difference is +38.2
+  [+26.4, +51.2]. Diverse coverage averages the 27 combinations of stored runs and uses the grades to see whether
+  any run succeeded; it is not a selection policy.
+- Limits to state with the panels: the diverse triple gives one of its three runs to a much weaker procedure, so the
+  test asks whether that weak-but-different run is worth a third run of a strong one, not whether every heterogeneous
+  portfolio fails; between-graph disagreement (42.7% of run pairs against 15.9% within a graph) comes largely from
+  unequal success rates and is not complementarity; allowances are equal, realized tokens are not (66k, 88k, 21k per
+  run); the whole-program result holds for this implementation (submit after a program that ran to its end, state
+  kept across rewrites); 40 scenarios and three runs per graph exclude the five-point target, not smaller benefits.
+- Not to be said: "diversity hurts", "the procedures are equivalent", "there is nothing to select".
+- gpt-6-luna is not eligible for the selector. The other panels were still running and unopened at this point.
+
+### Second benchmark: result of panel T1 and of the luna transfer (2026-11-27)
+- T1 (gpt-6.1-terra, the same 120 train/dev tasks; 1,080 scored runs, no engine error, $10.91;
+  `results/summary/aw_premise_T1.json`): success per run 98.3% / 98.1% / 54.7% (incremental / plan / whole program);
+  repeat coverage 99.2 / 98.3 / 75.8; diverse coverage 98.5; contrasts −0.6 [−2.8, 0.0], +0.2 [−0.4, +1.2],
+  +22.7 [+8.1, +41.0] (99.58% intervals, family of 12). Frozen reading: NO-GO, flagged ceiling-limited: three runs of
+  the incremental graph already cover 99.2% of the tasks, so this population leaves the test no room.
+- Allocation line, frozen rule applied to gpt-6-luna (400 runs with a 100-call cap, complete after a three-run
+  resume; `results/summary/alloc_premise_with_luna.json`): 29 runs reach call 50, 26 of them unsolved there, 5 of the
+  26 are repaired when they continue; frozen selector minus frozen comparator −4.5 to +0.25 points (528 against 359
+  calls). Frozen reading: NO-GO. Perfect allocation would need 87 further calls against 859 for continuing every run.
+
+## Change of plan by the PI (2026-11-27, after an external review of the project)
+
+The review's point, which the PI adopted: the adaptive question had only been approached through gates on stored or
+pooled runs (is there anything to select?) and never through a controller that was built and then tested on new
+repositories; and the coverage gate on AppWorld could not have read GO on a population the stronger model solves at
+98%. Decisions:
+
+1. Panel S (gpt-6.2-sol) is withdrawn. It was never launched; nothing was spent.
+2. The selector experiment on AppWorld Test-Normal is withdrawn, together with the rule that tied it to a GO of the
+   coverage gate and the rule that Test-Challenge panels confer no eligibility. Nothing was run under either rule.
+3. Panels L2 and T2 (Test-Challenge, both models) run to their end. The frozen coverage statistic is still computed
+   and reported for them, as a description, with the readings of L1 and T1 left as they were. It no longer decides
+   what is run. Two analyses of the stored panels are added, declared here before any aggregate of L2 or T2 was read
+   (`scripts/aw_frontier.py`, exploratory): the held-out value of choosing a configuration per task (two runs known,
+   the third new, three rotations), and the cost-accuracy frontier of the six (model, graph) configurations with
+   cascades from a cheap to a strong configuration (triggers: run did not declare completion; random at the same
+   share; oracle).
+4. Routing by task text on SWE-smith is closed: the two frozen policies gave +0.1 and 0.0 points and no further work
+   goes into it.
+5. Codex's role from here on is statistical inspection (leakage between train and test, interval construction,
+   budget matching). The research question and the order of experiments are the PI's.
+6. E1 and E2 run to completion as frozen.
+7. The main experiment of the remaining week is O1 below: a controller that acts during a run, built on train
+   repositories and tested on repositories the project has never used.
+
+## O1. Online control of a run from its trajectory
+
+Question: can a controller that watches a run decide, at fixed points, to stop it, let it go on, or restart it from
+a summary, and reach a higher repair rate than a uniform call cap at the same token cost?
+
+Why here: with visible tests the check-and-retry graph solves 81.75% of the follow-up tasks at 50 calls and 90.25% at
+100, for 49.6% more tokens; the runs that end by call 25 use 5.8% of all tokens; of the 97 runs still going at call
+50, 61 end as repairs and 36 do not. The cost of the 100-call cap is concentrated in a minority of long runs, and
+which of them recover is the thing a controller has to predict.
+
+**System.** One graph throughout, the enforced check-and-retry graph of E1 (`graphs_o1/`): node `solve` is one agent
+conversation that edits the repository and ends by declaring the task done; node `check` is a program that runs the
+visible failing tests against the repository; edge solve→check fires when the agent declares done; edge check→END
+fires when the tests pass; edge check→solve fires when they fail and carries nothing (the failure text is written to
+the shared conversation by the check node), at most two times. Around this graph sits the controller, which is not a
+node of the graph: after 25, 50 and 75 model calls, if the run is still going, it reads features of the trajectory
+so far and returns one of three actions.
+- stop: the repository as it stands is submitted.
+- continue: nothing changes.
+- restart: the model writes a summary of what it learned and changed; the conversation is replaced by the task
+  text, that summary and the current diff; the graph goes on from the node it was in with the retries it had left.
+  The summary call counts against the budget. A run is restarted at most once.
+The total budget is 100 model calls whatever the controller does.
+
+**Data: every action observed on every trajectory** (`harness_graph/online.py`, `scripts/o1_run.py`). For each task
+the base run goes to 100 calls. At each mark (25, 30, 40, 50, 60, 75, 90 calls) the diff is recorded as it stands and
+graded after the run: the result of stopping there. At each checkpoint (25, 50, 75) the workspace directory and the
+conversation are copied, and a branch run from the copy carries out the restart and goes on to the 100-call budget,
+with its own marks. One unit therefore contains the outcome, the calls and the tokens of every controller of the
+class above on that trajectory; no importance weighting and no model of the counterfactual is needed to evaluate a
+controller. Nothing the engine does at a mark or a checkpoint is visible to the agent. The model's own estimate of
+its chance (one question asked on a copy of the conversation at each checkpoint) is stored as a candidate feature;
+a controller that uses it is charged for those calls.
+
+**Features** (label-free, from the run up to the checkpoint): calls and tokens used, size of the last prompt; lines
+and files changed, whether the diff is empty, calls since the last edit; share of commands with a nonzero return in
+total and in the last ten, repeated commands, test-runner invocations and their last result; visits and results of
+the check node, whether the agent has declared done; format errors; length of the task text and number of failing
+tests shown; the model's estimate. No repository identity and no grade.
+
+**Repositories.** Train: the 900 follow-up tasks of 15 repositories (`data/c1/confirm.jsonl`), one new seed (7).
+Test: tasks of repositories that no experiment of this project has used, drawn by the rules of the follow-up pool
+with all 27 used repositories and the six that failed that pool's probe excluded (`scripts/o1_pool.py`, target 480
+tasks, 60 per repository; no model call), seeds 7 and 8. Model: Qwen3.8-27B, thinking disabled, failing tests visible.
+
+**Controller.** Fitted on train units only, by backward induction over the three checkpoints: for each checkpoint and
+action, a model of the final outcome and of the remaining tokens when that action is taken and the fitted controller
+is followed afterwards; the controller takes the action with the highest estimated success minus λ times estimated
+tokens. Candidates compared by repository-grouped cross-validation on train: a one-feature threshold that only stops
+or continues, logistic regression, gradient-boosted trees, each with and without the restart action and with and
+without the model's estimate. One candidate and one λ are frozen (file hash recorded) before any test unit is run;
+λ is the value whose cross-validated token cost is closest to that of the uniform 50-call cap.
+
+**Primary comparison (test repositories).** Repair rate of the frozen controller minus the repair rate of the uniform
+cap at the same mean tokens per task, where the uniform cap at that cost is the mixture of the two adjacent caps
+among 25, 30, 40, 50, 60, 75, 90, 100 whose mean tokens equals the controller's (a randomised cap, itself a valid
+policy). 95% percentile bootstrap, tasks resampled within repositories with both seeds of a task kept together, 4,000
+draws, seed 0, the mixture recomputed in every draw. Reported with its sign whatever it is.
+**Also reported:** the controller's whole cost-accuracy curve over the λ grid against the curve of the uniform caps and
+against random stopping (calls and tokens); tokens needed to reach the repair rate of the 100-call cap; the frozen
+controller without restart; the fixed policies "restart at 25 / 50 / 75"; a bootstrap that resamples repositories.
+**Limits known in advance:** one model and one graph; the cost is tokens of a local model, not dollars; the test
+repositories come from the same benchmark and strategies as train; a copy of a workspace carries files but not
+running processes.
+
+### O1: corrections after the statistical inspection (Codex, 2026-11-27; before any train unit ran)
+Collection (implemented, 194 unit tests pass, second smoke of four units clean):
+- A trace row is stored before every model call, on the base run and on every branch (branches inherit the rows of
+  their prefix): calls, tokens, last prompt, node and visit, hash and size of the diff, numbers of events and node
+  visits so far. Features of a checkpoint use rows and events up to that call only.
+- The model's estimate is asked at every checkpoint a path reaches, including the later checkpoints of a branch (no
+  copy is taken there). The 100-call budget counts execution calls (agent steps and the summary). Estimate calls are
+  outside it; a controller that consults the estimate is charged their calls and tokens at every checkpoint it
+  visits, the one where it stops included.
+- No wall-clock limit binds (6 h per run); a run ended by it is counted and reported. Per-command timeouts are as in
+  every earlier experiment.
+- Restart, as built and as a deployed controller would run it: the node is entered again as the same visit (the
+  retries left are kept), the agent receives the node's opening or continuation prompt after the summary, and the
+  handler's step and consecutive-format-error counters start anew.
+- Final and summary diffs are read with the checked reader: a failed read is an engine error, never an empty patch.
+- Recovery: a base trajectory is never drawn again because a branch failed. A failed branch is tried once more on a
+  fresh copy of the same capture; every attempt is stored. A unit whose branch failed twice is kept with status
+  `branch_missing`; such units are counted, and the primary analysis leaves them out when they are at most 1% of the
+  units of a split (otherwise the split is repaired before any analysis). A base run that failed for an engine
+  reason is stored as an attempt and run again.
+- Resume: one writer per file (session marker), a manifest of code, graph, task file, seeds, marks, checkpoints and
+  budget that must match, and a stop on any foreign, repeated or unreadable record. Seeds have no default.
+- A workspace copy carries the repository and scratch files, not running processes; it is not a process snapshot.
+- The test pool is checked to be disjoint from every task file under `data/`; the analysis uses the repositories the
+  pool actually yields (the builder accepts 300 tasks from six repositories as a minimum).
+Analysis (frozen now, scripts to be inspected before the controller is frozen):
+- Folds keep every state, branch and seed of a task, and every task of a repository, together. Preprocessing, action
+  models and the later-stage policies used as targets are fitted on the training part of a fold only. Grades,
+  reference patches and `gold_files` are never features.
+- Primary comparison, stated exactly: with controller cost C (mean tokens per task, estimate calls included when
+  used) and the uniform caps of adjacent cost C_a < C ≤ C_b, w = (C − C_a)/(C_b − C_a) and the comparator's repair
+  rate is (1 − w)·R_a + w·R_b. It is a test-calibrated equal-mean-token comparison. Controller cost, cap costs, w and
+  the repair rates are recomputed in every bootstrap draw; the controller is not refitted. Caps of equal cost are
+  merged at the higher repair rate. If C lies outside the range of the caps, on the test set or in a draw, nothing is
+  clipped or extrapolated: the comparison is reported as not identified at that cost, with the share of draws
+  outside the range, next to the differences from the two end caps.
+- Sensitivity, all with cost matching recomputed: a bootstrap that resamples repositories (labelled imprecise with
+  six to eight repositories), leave-one-repository-out estimates, and the upper cost-repair envelope over all
+  mixtures of uniform caps as a stronger descriptive comparator. The within-repository interval is conditional on
+  these repositories.
+- λ: grid, cost unit, candidate-selection rule and tie-breaking are fixed in the analysis script before the train
+  data are opened for fitting; λ is never retuned on test.
+Second inspection (same day, before any train unit ran): three more collection fixes (a cut-off last record is set
+aside and the file cut back in place before anything is appended; failed attempts keep their estimate usage; the
+single writer is enforced by an atomically created lock that can only be taken over from a job the scheduler no
+longer knows) and three analysis rules:
+- Trace rows of a branch after its origin index the branch's own events and node visits. Features at a branch
+  checkpoint read `base.events[:origin_events_n] + branch.events[:row.events_n]` (node visits likewise).
+- Wall clock: the claim that the evaluated controllers differ only in calls and tokens needs zero runs ended by wall
+  time. A run ended by it is kept, and every policy outcome that passes through it is flagged time-censored.
+- Units with a missing branch stay in the population (this replaces the 1% rule above). A policy whose path on such a
+  unit is observed is scored as usual; a policy that selects the missing branch has no outcome there, and the result
+  is reported as bounds (that outcome set to failure and to success, its cost set to the mean cost of the observed
+  branches from the same checkpoint), with the number of such units.
+
+### Second benchmark: Test-Challenge panels L2 and T2 (2026-11-27; 417 tasks, 139 scenarios, 3,753 scored runs each)
+No engine error in either panel; $8.51 (gpt-6-luna) and $67.84 (gpt-6.1-terra). Not yet judged by Codex.
+- Success per run, incremental / plan / whole program: luna 61.6% / 57.9% / 20.0%; terra 82.3% / 72.0% / 36.1%.
+- Frozen coverage statistic, reported as a description (it no longer decides anything): luna, diverse 70.3% against
+  repeat 75.3 / 70.0 / 33.6, contrasts −5.0 [−8.4, −1.5], +0.3 [−2.8, +3.7], +36.8 [+28.1, +45.3]; terra, diverse 86.0%
+  against repeat 87.5 / 82.0 / 45.1, contrasts −1.5 [−4.0, +1.9], +4.0 [+0.3, +8.1], +40.9 [+31.0, +51.4]. Frozen
+  reading NO-GO for both, neither at a ceiling or floor (`results/summary/aw_premise_L2.json`, `aw_premise_T2.json`).
+- Choosing per task, two runs known and the third new (`results/summary/aw_frontier_challenge.json`, exploratory):
+  among the three graphs of one model the per-task choice gives −0.6 points [−2.2, +1.3] (luna) and +0.5 [−1.0, +2.5]
+  (terra) over the fixed graph. Among all six (model, graph) configurations it gives 85.1% against 82.3% for the best
+  fixed configuration, +2.7 points [+0.6, +5.3]. The in-sample hindsight gaps are 5.7, 2.4 and 6.0 points. The
+  task-by-configuration structure that survives a new run lies between the models, not between the graphs of a model.
+- Cost and accuracy: terra with the incremental graph solves 82.3% at $0.0233 per task; luna with the incremental
+  graph 61.6% at $0.0028. A cascade that runs luna first and terra in a fresh world only where luna failed (oracle
+  trigger) solves 86.5% at $0.0131 per task: 4.2 points above terra alone at 56% of its cost. The label-free trigger
+  available in the stored runs (the run did not declare completion or stopped on a budget) fires on 9.7% of tasks and
+  gives 67.3% at $0.0059, against 63.6% for a random trigger of the same share; it reaches 25% of luna's failures.
+  The same pattern holds on train/dev (oracle cascade 98.7% at $0.0035 against 98.3% at $0.0116 for terra alone,
+  `aw_frontier_traindev.json`), where that label-free trigger never fires.
+- What this sets up: a failure detector on the cheap model's trajectory is the missing part of a cascade; its
+  headroom on Test-Challenge is 4.2 points and 44% of the cost at once. A detector and a cost-matched prospective
+  test are planned after O1 ($40–60).
+
+### E1 result (2026-11-27; 240 primary tasks, 2 seeds, 960 runs, no engine error; not yet inspected by Codex)
+Scored on the failing tests the agent never saw plus every passing test: check-and-retry 70.8% [65.6, 75.4], plain
+loop 61.3% [55.6, 66.5], difference +9.6 points [5.2, 14.0], better on 43 tasks and worse on 15; leaving one repository
+out, +8.1 to +10.8. Frozen reading: positive transfer advantage supported. On the shown failing tests the difference
+is +31.9 points [26.3, 37.5]; with the full grader +25.0 [19.6, 30.6]. Among patches that pass every shown test, the
+withheld tests reject 22.3% (check-and-retry) and 22.8% (plain loop). Block of 92 tasks whose shown tests do not
+detect every defect: +1.6 points [−3.3, 6.5] on the withheld tests (`results/summary/e1_split_test.json`).
+
+## Route B (2026-11-27): the PI's protocol in AGENTS.md replaces O1
+
+AGENTS.md at the repository root is the protocol: one routing decision at call 20 among CONTINUE, RESET_WITH_DIGEST,
+FORK_JOIN and EARLY_STOP, budget 54 calls, eight program-computed features, logistic-regression controller fitted on
+200 train tasks (15 repositories) and tested on 250 tasks of seven repositories never used before, Codex auditing four
+gates only. O1's engine (trace, marks, workspace copies) is reused; O1's train collection was cancelled before it
+started. The PI allowed four GPUs for this project from this point on.
+Implementation record (choices AGENTS.md leaves open, fixed before the train collection started):
+- Every subgraph is run from a copy of the workspace directory and conversation taken at call 20, so the four
+  outcomes of a task share one prefix. `snap.patch` is the diff stored at mark 20.
+- CONTINUE is the base run; its diff is stored at every call from 20 to 53, which gives every uniform cap for G1.
+- RESET digest: `git status --short`, `git diff --stat`, last 30 lines of the latest test output (the check node's
+  failure text or the output of the last test command), at most 2,000 characters; no model call. The graph is entered
+  again at the node it was in, as the same visit.
+- FORK_JOIN: both branches always run (17 calls each, A then B). A keeps the last ten messages. B is refused as an
+  engine error unless the tree shows no difference from the initial commit and no untracked file. Visible pass ratio
+  = 1 − (failing tests outside the healthy-repository baseline) / (tests the task lists); a suite that does not
+  finish scores 0; an empty diff scores −1 and never wins. Full tie: A.
+- EARLY_STOP: the diff at call 20 is submitted and graded. The decision rule uses p = 0 and c = 0 for it as
+  specified; the evaluation scores the graded patch, exactly as a uniform cap of 20 is scored, and also reports the
+  variant in which a stop counts as a failure.
+- Features: a "test run" is a check-node failure or an agent command that invokes a test runner; its pass ratio is
+  read from the runner's summary line (check node: from its count of failing tests).
+- Controller: c_g(x) is ridge regression on extra calls / 34. FORK_JOIN is pruned if it is chosen for under 1% of
+  routed tasks at every λ (out-of-fold). λ* = highest out-of-fold repair rate among λ with mean total calls in
+  [34, 38]; λ_cons = fewest mean calls among λ within 1.0 point of always-continue.
+- The seven test repositories were probed with grader controls (no model) at 20:27 ET, before AGENTS.md arrived; no
+  agent has run on them. They stay untouched until Gate 3.
+- Gates: Gate 1 PASS (20:34 ET). Gate 2 FAIL then PASS (21:10 ET) after the branch-B reset check was made to compare
+  against the initial commit. Smoke: 5 units, 4 routed, `results/raw/rb_smoke/`.
+
+## Route B: train collection, frozen controller, Gate 3 (2026-11-27 23:55 ET)
+
+- Train collection: 200 units, 194 usable (6 base errors), 141 routed at call 20, 15 repositories. Files
+  `results/raw/rb_train/{a,b}`; summary `results/summary/rb_train.json`.
+- Fixed actions on all 194 tasks (repair rate, mean total calls, mean tokens): always-continue 82.0%, 33.0, 438k;
+  always-reset 69.1%, 37.6, 335k; always-fork 61.9%, 41.3, 304k; stop at call 20 37.6%, 18.7, 130k.
+  On the 141 routed tasks: continue 75.2%, reset 57.4%, fork 47.5%, the diff at call 20 already correct 14.2%.
+- Overlap on routed tasks (continue/reset/fork repaired): 111: 60, 110: 20, 101: 5, 100: 21, 010: 1, 001: 2, 000: 32.
+  Continue fails on 35; reset or fork repairs 3 of them. Hindsight best of three 83.5% against 82.0%.
+- Controller (grouped 5-fold CV): 92% of routed tasks to continue, 4% reset, 4% fork, repair 80.9% at 33.4 calls.
+  Recorded fallbacks: no penalty reaches mean calls in [34, 38] (always-continue averages 33.0), so lambda* = 0.0
+  (closest to 36); no penalty stays within 1.0 point of always-continue, so lambda_cons = 0.01 (highest CV repair).
+  FORK kept (largest share 3.5%).
+- Frozen: `artifacts/controller.pkl` fe28d76f…, `artifacts/frozen_config.json` 029c1dfe…; Gate 3 PASS (Codex).
+- Test collection launched 23:55 in four shards (`data/rb/test_s{0..3}.jsonl` = every fourth line of test_a + test_b),
+  two GPUs on a borrowed idle node with the PI's consent.
+
+## Additions after the external review of 2026-11-28 (PI instruction)
+
+1. **Forced mid-run check, replay on stored records** (`scripts/rb_forced_check.py`; no model call). The harness runs
+   the visible tests on the working tree at fixed calls from call 20 and ends the run when they pass. In this setting
+   the visible tests are the graded tests, so the stored grade of each call's diff is the check result. Train (194
+   tasks): once at call 20 ends 20 runs, saves 1.5% of calls [0.8, 2.4] and 1.8% of tokens; every 10 calls 4.0% and
+   6.6%; every 5 calls 5.7% [4.3, 7.1] and 9.1% [6.5, 11.9]; every call 8.8% [6.8, 10.8] and 13.5% [10.0, 17.4].
+   Repair rate unchanged by construction. The test-set replay is a secondary result, declared here before the test
+   records exist.
+2. **AppWorld cascade with a judge** (`scripts/aw_judge.py`, `scripts/aw_cascade.py`; declared before any judge output;
+   $0.51 of API, ledger item closed). gpt-6-luna reads each of its 1,251 stored Challenge runs (instruction +
+   transcript, no grade) and answers COMPLETED / NOT_COMPLETED; gpt-6.1-terra's stored run replaces the outcome unless
+   the verdict is COMPLETED. Nothing fitted. Result (`results/summary/aw_cascade.json`): cascade 80.4% at $0.0176 per
+   task; terra alone 82.3% at $0.0233; difference -1.9 points [-3.9, -0.1], cost 75.6% of terra [69.6, 80.8]; +6.8
+   points [4.8, 8.7] over escalating the same share (58%) at random. The judge catches 85.4% of luna's failures and
+   escalates 40.9% of its successes; AUC of p_completed 0.805. Adding the undeclared trigger: 81.4%, -1.0 [-3.0, 0.9],
+   cost 76.9%. A perfect verifier: 86.4% at $0.0131. Not reviewed by Codex (its role is limited to Gates 1-4).
+3. Late-checkpoint diagnostic (routing at call 40, cap 80, continue against reset) is planned after Gate 4; the engine
+   file is left untouched until then so that its hash matches the frozen configuration.
+
+## Notes after the second external review (2026-11-28 00:15 ET)
+
+- **The six train units that are not usable.** All six are python-dotenv tasks with one cause: a test of that repository
+  creates an unreadable `.env` file inside the working tree, and the checkpoint copy at call 20 (`cp -a`) fails on it.
+  The engine records `base_error` before any branch runs, so the exclusion does not depend on a branch outcome. The
+  same rule (status `base_error` left out, listed with its cause) applies to the test records; none so far.
+- **Forced check, two limits to state with the result.** (a) The saving is in model calls and tokens; every check is one
+  run of the visible tests, so checking every call costs the most test time. Every 5 calls keeps most of the saving
+  (9.1% of tokens against 13.5%) with a fifth of the test runs. (b) Here the visible tests are the graded tests. With
+  partial tests (the E1 setting) a check that passes can end a run whose patch fails a withheld test.
+- **Cascade statistics checked by Codex** (pairing, scenario bootstrap, cost accounting, no leakage, every number
+  reproduced). Its note: these are stored-run replays, and the random comparator matches the escalated share, not the
+  dollar cost. The judge prompt and the rule stay as they are; no tuning.
+- **Freeze rule.** After the call-40 diagnostic no new experiment is started; what follows is figures and writing.
+
+## Route B: prospective test (250 tasks, 7 repositories) and Gate 4 — 2026-11-28
+
+Collection: `results/raw/rb_test/s0..s3`, 250 units, all `ok` (no `base_error`), 176 routed at call 20.
+Evaluation: `scripts/rb_analysis.py eval`, output `results/summary/rb_eval.json` (job 1831081); forced-check replay
+`results/summary/rb_forced_check_test.json`.
+
+| Policy | Repair | Mean calls | Mean tokens |
+|---|---|---|---|
+| Always CONTINUE (G3) | 85.6% | 31.0 | 353k |
+| Frozen controller, lambda* = 0.0 | 84.0% | 31.3 | 345k |
+| Frozen controller, lambda_cons = 0.01 | 84.4% | 31.2 | 345k |
+| Random routing, same proportions (G2) | 84.6% | 31.4 | |
+| Always RESET_WITH_DIGEST (G4) | 71.6% | 34.9 | 286k |
+| Always FORK_JOIN (G5) | 68.0% | 39.1 | 266k |
+| Stop at call 20 | 44.4% | 17.9 | 115k |
+
+- Controller routing: 94.3% CONTINUE, 2.3% RESET, 3.4% FORK at lambda*; 95.5 / 1.7 / 2.8 at lambda_cons; no stop.
+- **Endpoint A: not met.** pi(lambda*) vs G1 −1.6 points [−3.2, −0.4]; vs G2 −0.6 [−1.3, +0.1].
+  G1 is the largest cap (54): the policy averages 31.27 calls, an uncapped run 30.99, so no cap within B_max matches
+  the policy's calls (`budget_matched: false`). The comparator spends 0.9% fewer calls.
+- **Endpoint B: not met.** pi(lambda_cons) vs G3 −1.2 points [−2.0, −0.4]; call saving −0.5% [−1.1, −0.1];
+  token saving +2.4% [−0.1, +5.3].
+- Forced visible-test check on the always-continue runs (test): once at call 20 ends 37 runs, saves 1.9% of calls
+  [1.2, 2.6] and 2.7% of tokens; every 10 calls 4.4% / 7.7%; every 5 calls 6.1% [4.1, 8.1] / 10.5% [6.8, 13.7];
+  every call 8.8% [6.7, 11.0] / 15.0% [11.4, 18.2]. Repair unchanged by construction. Train and test agree.
+- **Gate 4 (Codex): FAIL, solely on G1 strict matching** — not identifiable within caps 20–54. Hashes, test split,
+  pairing, 5,000-draw repository bootstrap and reproduction of every number verified. First round also found that
+  the G2 interval resampled a fixed comparator; fixed by re-matching proportions inside every draw (interval moved
+  from [−2.0, +0.5] to [−1.3, +0.1]); earlier output kept as `rb_eval_v0_before_gate4_fix.json`.
+- Seven test repositories: the repository bootstrap has seven clusters.
+
+## Late-checkpoint diagnostic (call 40, cap 80, CONTINUE vs RESET_WITH_DIGEST) — 2026-11-28
+
+Train repositories, 200 units (`results/raw/rb_late/a,b`; engine switches `HG_RB_TC=40 HG_RB_BMAX=80 HG_RB_NOFORK=1`,
+added to `harness_graph/routeb.py` after Gate 4; defaults unchanged). 199 usable (one python-dotenv unit, the same
+unreadable `.env` copy failure), 67 unsolved at call 40. Output `results/summary/rb_late.json` (`scripts/rb_late.py`).
+
+- Routed tasks (67): CONTINUE 64.2%, RESET 49.3%, delta −14.9 points [−25.4, −1.7]; the diff at call 40 is already
+  correct on 19.4%. Outcome pattern continue/reset: both 29, continue only 14, reset only 4, neither 20.
+- All tasks (199): CONTINUE 87.9% at 36.0 calls and 541k tokens; RESET 82.9% at 38.9 calls and 432k tokens;
+  delta −5.0 [−10.0, −0.5]; hindsight best-of-two 89.9%.
+- Exit reasons of the 67 CONTINUE runs: 43 end, 16 call budget, 6 context exceeded, 1 format errors, 1 visit cap.
+  RESET runs: 27 end, 35 call budget, 5 visit cap, 0 context exceeded.
+- Reading: moving the checkpoint from call 20 to call 40 does not turn the reset into the better action; the
+  context-preserving run stays ahead while the reset spends more calls and fewer tokens.
+
+**Freeze (PI instruction after the second external review): no new experiment after this diagnostic.** Open item:
+E2 read-out waits on two engine-error records of seed 4 being run again (job hg_e2_s4r).

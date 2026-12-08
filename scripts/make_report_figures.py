@@ -105,6 +105,12 @@ null_rows = [
     ("Routing at call 20", route20),
     ("Reset at call 40", late40),
 ]
+pcp = L("pc_panel")
+if pcp.get("verdict") == "complete":
+    d = pcp["per_task_choice"]["gpt-6-luna"]
+    pc_choice = (pp(d["per_task_minus_fixed"]), pp(d["per_task_minus_fixed_95"][0]), pp(d["per_task_minus_fixed_95"][1]))
+    NUM["plancraft_per_task_choice_luna"] = {"value": pc_choice, "source": "pc_panel.json"}
+    null_rows.insert(4, ("PlanCraft graph choice", pc_choice))
 work_rows = [
     ("Pass/fail check", tri(C["binary_gate_minus_forced_continuation"], "e2_decomposition.json", "e2_binary_minus_forced")),
     ("Check, unseen tests", tri(e1["primary"], "e1_split_test.json", "e1_check_minus_plain_withheld")),
@@ -114,9 +120,14 @@ work_rows = [
     ("Sent back, no check", tri(C["forced_continuation_minus_plain_loop"], "e2_decomposition.json", "e2_forced_minus_plain")),
     ("Cross-model choice", sh("all configurations")),
 ]
+if pcp.get("verdict") == "complete":
+    d = pcp["cascade_executed_outcome"]
+    pc_casc = (pp(d["minus_random_same_share"]), pp(d["minus_random_same_share_95"][0]), pp(d["minus_random_same_share_95"][1]))
+    NUM["plancraft_cascade_minus_random_same_share"] = {"value": pc_casc, "source": "pc_panel.json"}
+    work_rows.insert(5, ("PlanCraft cascade*", pc_casc))
 
 # ------------------------------------------------------------------------------------------------- Figure 1 (teaser)
-fig, (a, b) = plt.subplots(1, 2, figsize=(8.2, 3.5), sharey=True, gridspec_kw={"width_ratios": [6, 7], "wspace": 0.08})
+fig, (a, b) = plt.subplots(1, 2, figsize=(9.2, 3.6), sharey=True, gridspec_kw={"width_ratios": [len(null_rows), len(work_rows)], "wspace": 0.08})
 for ax, rows, title, hi in ((a, null_rows, "(a) Changing the graph", False), (b, work_rows, "(b) Feedback, budget, model choice", True)):
     ax.set_ylim(-13, 24)
     ax.axhline(0, color=INK, lw=1.1, zorder=1)

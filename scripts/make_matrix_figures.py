@@ -147,7 +147,8 @@ check_rows = {n for g, n in GRAPHS if g in CHECK}
 cols = REPOS + ["All"] + REPOS + ["All"]
 NUM["fig7_swe"] = {"source": "results/raw/confirm_visible, confirm_hidden", "rows": rows, "columns": cols, "tasks_per_repository": 9}
 _pc = ROOT / "results" / "summary" / "pc_panel.json"                      # PlanCraft panels are drawn only from a complete, analysed panel
-PC = _pc.exists() and json.loads(_pc.read_text()).get("verdict") == "complete"
+PCJ = json.loads(_pc.read_text()) if _pc.exists() else {}
+PC = PCJ.get("verdict") == "complete"
 fig = plt.figure(figsize=(11.4, 11.6 if PC else 9.6))
 gs = fig.add_gridspec(4 if PC else 3, 2, height_ratios=[9, 9, 3.4, 3.4] if PC else [9, 9, 3.4], hspace=0.7, wspace=0.55)
 for mi, (m, mname) in enumerate(MODELS):
@@ -191,7 +192,9 @@ cb.ax.tick_params(length=0, labelsize=8.5)
 save(fig, "fig7_success_by_graph_and_group")
 
 # ============================================================================================= Figure 8: cost and success
-fig, (a, b) = plt.subplots(1, 2, figsize=(11.2, 4.3), gridspec_kw={"wspace": 0.26})
+fig = plt.figure(figsize=(11.2, 7.6 if PC else 4.3))
+gs8 = fig.add_gridspec(2 if PC else 1, 2, wspace=0.26, hspace=0.42)
+a, b = fig.add_subplot(gs8[:, 0]), fig.add_subplot(gs8[0, 1])
 # (a) the 32-graph panel on SWE-smith, Qwen3.8-27B
 res, tok = defaultdict(list), defaultdict(list)
 for f in sorted((RAW / "search_table").glob("*/visible/*.jsonl")):
@@ -243,11 +246,11 @@ NUM["fig8_appworld"] = {"source": "results/raw/aw_challenge, results/summary/aw_
                         "fixed": {f"{m}/{g}": [round(v[0], 2), round(v[1], 1)] for (m, g), v in fixed.items()},
                         "per_task_choice_new_run": {t: {"fixed": [round(k * v[1], 2), round(100 * v[0], 1)], "per_task": [round(k * v[3], 2), round(100 * v[2], 1)]} for t, v in sh.items()},
                         "judge_cascade": [round(k * cj["usd_per_task"], 2), round(100 * cj["success"], 1)], "hindsight_oracle": [round(k * orc[1], 2), round(100 * orc[0], 1)]}
-b.plot(k * sh["all"][3], 100 * sh["all"][2], "s", ms=9.5, mfc=D_LAV, mec=INK, mew=1.0, zorder=5, label="per-task choice across models, new run")
-b.plot(k * sh["luna"][3], 100 * sh["luna"][2], "s", ms=7.5, mfc=D_TEAL, mec=INK, mew=1.0, zorder=5, label="per-task graph choice within a model, new run")
+b.plot(k * sh["all"][3], 100 * sh["all"][2], "s", ms=9.5, mfc=D_LAV, mec=INK, mew=1.0, zorder=5, label="per-task choice, both models")
+b.plot(k * sh["luna"][3], 100 * sh["luna"][2], "s", ms=7.5, mfc=D_TEAL, mec=INK, mew=1.0, zorder=5, label="per-task graph choice, one model")
 b.plot(k * sh["terra"][3], 100 * sh["terra"][2], "s", ms=7.5, mfc=D_TEAL, mec=INK, mew=1.0, zorder=5)
-b.plot(k * cj["usd_per_task"], 100 * cj["success"], "*", ms=18, mfc=HI, mec=HI_EDGE, mew=1.3, zorder=6, label="judge-gated cascade (replay)")
-b.plot(k * orc[1], 100 * orc[0], "D", ms=9, mfc=D_BLUE, mec=INK, mew=1.0, zorder=5, label="hindsight oracle (upper bound)")
+b.plot(k * cj["usd_per_task"], 100 * cj["success"], "*", ms=18, mfc=HI, mec=HI_EDGE, mew=1.3, zorder=6, label="judge-gated cascade")
+b.plot(k * orc[1], 100 * orc[0], "D", ms=9, mfc=D_BLUE, mec=INK, mew=1.0, zorder=5, label="hindsight oracle")
 b.set_xscale("log")
 b.set_xlabel("Cost per 1,000 tasks (USD, log scale)")
 b.set_ylabel("Tasks completed (%)")
@@ -257,12 +260,39 @@ b.set_xlim(1.0, 60)
 b.set_xticks([1, 2, 5, 10, 20, 50])
 b.set_xticklabels(["1", "2", "5", "10", "20", "50"])
 b.minorticks_off()
-b.legend(loc="upper center", fontsize=7.6, labelspacing=0.4, ncol=2, columnspacing=1.0)
+b.legend(loc="upper center", fontsize=7.4, labelspacing=0.4, ncol=2, columnspacing=0.8, handletextpad=0.4)
 b.set_title("(b) AppWorld: model and graph options")
+if PC:
+    # (c) PlanCraft, every value from the analysed panel (results/summary/pc_panel.json)
+    c = fig.add_subplot(gs8[1, 1])
+    pcn = {"pc-g0-incremental": "incremental", "pc-g1-plan-act": "plan, then act", "pc-g2-gate-act": "feasibility gate"}
+    pcf = {tuple(key.split("/")): (k * d["usd_per_task"], 100 * d["success"]) for key, d in PCJ["per_configuration"].items()}
+    pc_off = {("gpt-6-luna", "pc-g0-incremental"): (-8, -12, "left"), ("gpt-6-luna", "pc-g1-plan-act"): (-8, 12, "left"), ("gpt-6-luna", "pc-g2-gate-act"): (9, 0, "left"),
+              ("gpt-6.1-terra", "pc-g0-incremental"): (10, -15, "left"), ("gpt-6.1-terra", "pc-g1-plan-act"): (9, 2, "left"), ("gpt-6.1-terra", "pc-g2-gate-act"): (-14, -16, "right")}
+    for (m, g), (x, yv) in pcf.items():
+        c.plot(x, yv, "o", ms=8, mfc=TEAL if m == "gpt-6-luna" else LAV, mec=D_TEAL if m == "gpt-6-luna" else D_LAV, mew=1.3, zorder=3)
+        ox, oy, ha = pc_off[(m, g)]
+        c.annotate(f"{short[m]}, {pcn[g]}", (x, yv), xytext=(ox, oy), textcoords="offset points", fontsize=7.6, fontweight="normal", ha=ha, va="center")
+    pcc = PCJ["cascade_executed_outcome"]
+    c.plot(k * pcc["usd"], 100 * pcc["success"], "*", ms=18, mfc=HI, mec=HI_EDGE, mew=1.3, zorder=6, label="outcome-gated cascade")
+    c.plot(k * pcc["random_same_share_usd"], 100 * pcc["random_same_share_success"], "X", ms=9.5, mfc=D_GREY, mec=INK, mew=1.0, zorder=5, label="random escalation, same share")
+    NUM["fig8_plancraft"] = {"source": "results/summary/pc_panel.json", "fixed": {"/".join(key): [round(v[0], 2), round(v[1], 1)] for key, v in pcf.items()},
+                             "outcome_gated_cascade": [round(k * pcc["usd"], 2), round(100 * pcc["success"], 1)],
+                             "random_same_share": [round(k * pcc["random_same_share_usd"], 2), round(100 * pcc["random_same_share_success"], 1)],
+                             "escalated_share": round(100 * pcc["escalated_share"], 1)}
+    c.set_xlabel("Cost per 1,000 tasks (USD)")
+    c.set_ylabel("Tasks solved (%)")
+    c.set_xlim(0, 5.3)
+    c.set_ylim(40, 128)
+    c.set_yticks(range(40, 101, 20))
+    c.legend(loc="upper center", fontsize=7.6, labelspacing=0.4, ncol=2, columnspacing=1.0)
+    c.set_title("(c) PlanCraft: model and graph options")
 save(fig, "fig8_cost_and_success")
 
 # ============================================================================== Figure 9: every graph and the baselines
-fig, (a, b) = plt.subplots(1, 2, figsize=(11.2, 5.6), gridspec_kw={"wspace": 0.42, "width_ratios": [1.15, 1]})
+fig = plt.figure(figsize=(11.2, 7.4 if PC else 5.6))
+gs9 = fig.add_gridspec(2 if PC else 1, 2, wspace=0.42, hspace=0.42, width_ratios=[1.15, 1], height_ratios=[6, 5] if PC else None)
+a, b = fig.add_subplot(gs9[:, 0]), fig.add_subplot(gs9[0, 1])
 COL = {"gpt-6-luna": (TEAL, D_TEAL), "gpt-6.1-terra": (LAV, D_LAV)}
 h = 0.38
 
@@ -320,6 +350,20 @@ b.axhline(2.5, color="#9aa0a8", lw=1.0, ls=(0, (4, 3)))
 b.set_xticks(range(0, 101, 20))
 b.set_xlabel("Tasks completed (%)")
 b.set_title("(b) AppWorld, 417 tasks")
+if PC:
+    c = fig.add_subplot(gs9[1, 1])
+    names = [n for _, n in PCG] + ["Per-task choice, new run", "Best graph per task\n(hindsight)"]
+    vals, notes = {}, {}
+    for m, _ in MODELS:
+        pcm, ptc = [PCJ["per_configuration"][f"{m}/{g}"] for g, _ in PCG], PCJ["per_task_choice"][m]
+        vals[m] = [d["success"] for d in pcm] + [ptc["per_task_on_new_run"], ptc["hindsight_per_task"]]
+        notes[m] = [f"{d['tokens'] / 1000:.0f}k tokens" for d in pcm] + ["", ""]
+    NUM["fig9_plancraft"] = {"source": "results/summary/pc_panel.json", "rows": names, **{m: [round(100 * x, 1) for x in vals[m]] for m, _ in MODELS}}
+    hbars(c, names, vals, notes, 128)
+    c.axhline(1.5, color="#9aa0a8", lw=1.0, ls=(0, (4, 3)))
+    c.set_xticks(range(0, 101, 20))
+    c.set_xlabel("Tasks solved (%)")
+    c.set_title(f"(c) PlanCraft, {PCJ['tasks']} tasks")
 save(fig, "fig9_graphs_and_baselines")
 
 

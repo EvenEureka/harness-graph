@@ -55,6 +55,14 @@
   ],
   "source": "aw_frontier_challenge.json"
  },
+ "plancraft_per_task_choice_luna": {
+  "value": [
+   1.1396011396011319,
+   -1.139601139601143,
+   4.558404558404572
+  ],
+  "source": "pc_panel.json"
+ },
  "e2_binary_minus_forced": {
   "value": [
    14.75,
@@ -102,6 +110,14 @@
    5.275779376498802
   ],
   "source": "aw_frontier_challenge.json"
+ },
+ "plancraft_cascade_minus_random_same_share": {
+  "value": [
+   16.54369688557722,
+   15.279096760578248,
+   17.14921145120576
+  ],
+  "source": "pc_panel.json"
  },
  "fig2": {
   "value": [

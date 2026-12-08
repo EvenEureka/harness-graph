@@ -13,7 +13,7 @@ Project page: <https://eveneureka.github.io/harness-graph/> · Technical report:
   across models, and ending a run once a check passes.
 
 Each bar in the figure is one paired comparison with its 95% bootstrap interval. The bars come from different
-experiments and task pools; the starred bar is a replay of stored runs.
+experiments and task pools; the two starred bars are replays of stored runs.
 
 ## Main results
 

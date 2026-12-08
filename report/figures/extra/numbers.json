@@ -753,6 +753,44 @@
    90.0
   ]
  },
+ "fig8_plancraft": {
+  "source": "results/summary/pc_panel.json",
+  "fixed": {
+   "gpt-6-luna/pc-g0-incremental": [
+    0.52,
+    58.4
+   ],
+   "gpt-6-luna/pc-g1-plan-act": [
+    0.65,
+    62.1
+   ],
+   "gpt-6-luna/pc-g2-gate-act": [
+    1.16,
+    60.4
+   ],
+   "gpt-6.1-terra/pc-g0-incremental": [
+    3.02,
+    98.6
+   ],
+   "gpt-6.1-terra/pc-g1-plan-act": [
+    3.51,
+    98.9
+   ],
+   "gpt-6.1-terra/pc-g2-gate-act": [
+    2.86,
+    96.9
+   ]
+  },
+  "outcome_gated_cascade": [
+   2.6,
+   98.9
+  ],
+  "random_same_share": [
+   2.58,
+   82.3
+  ],
+  "escalated_share": 55.0
+ },
  "fig9_swe": {
   "source": "results/raw/confirm_visible",
   "rows": [
@@ -825,6 +863,30 @@
    84.7
   ],
   "note": "row 5 is one value for both models together, drawn on the terra bar"
+ },
+ "fig9_plancraft": {
+  "source": "results/summary/pc_panel.json",
+  "rows": [
+   "Incremental",
+   "Plan, then act",
+   "Feasibility gate, then act",
+   "Per-task choice, new run",
+   "Best graph per task\n(hindsight)"
+  ],
+  "gpt-6-luna": [
+   58.4,
+   62.1,
+   60.4,
+   63.2,
+   68.1
+  ],
+  "gpt-6.1-terra": [
+   98.6,
+   98.9,
+   96.9,
+   98.3,
+   98.9
+  ]
  },
  "swe_check_minus_plain_visible": {
   "gpt-6-luna": {

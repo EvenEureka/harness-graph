@@ -7,7 +7,7 @@ Project page: <https://eveneureka.github.io/harness-graph/> · Technical report:
 - We evaluate three increasingly adaptive forms of harness-graph optimization (static graph search, pre-run per-task
   routing, mid-run trajectory switching) under one out-of-sample rule: every graph choice is scored on tasks,
   repositories or runs that did not inform it.
-- Across 24,845 SWE-smith trajectories and 7,506 AppWorld runs, single-model graph adaptation shows no detectable gain
+- Across 29,049 SWE-smith trajectories and 7,506 AppWorld runs, single-model graph adaptation shows no detectable gain
   in repair or task success over simple fixed baselines such as a two-node check-and-retry loop.
 - Large measured gains come from other design choices: executed-test feedback, call budget, selection and escalation
   across models, and ending a run once a check passes.
@@ -19,6 +19,7 @@ experiments and task pools; the starred bar is a replay of stored runs.
 
 | Comparison | Setting | Result (points, 95% interval) |
 |---|---|---|
+| Check-and-retry vs. plain loop, tests visible | 81 tasks, two hosted models | +23.5 [14.8, 32.5]; +13.6 [7.0, 20.6] |
 | Searched graph vs. check-and-retry | 900 fresh SWE-smith tasks | +0.2 [−1.3, 1.7] |
 | Pre-run router vs. fixed graph | 232 held-out tasks | 0.0 [−1.7, 1.7] |
 | Frozen mid-run controller vs. always continuing | 250 tasks, 7 unseen repositories | −1.6 [−3.2, −0.4] |
@@ -54,6 +55,7 @@ Cost results from stored-run replays: a judge-gated cascade from a cheap model t
 | `artifacts/` | the prospective test: `split.json` (repository split), `controller.pkl` and `frozen_config.json` (frozen before the test), `audit_gates.json` (gate verdicts with hashes) |
 | `results/summary/` | one JSON file per analysis; every number in the report and figures is read from here |
 | `scripts/make_report_figures.py` | draws the report figures and the main results table from `results/summary/` |
+| `scripts/make_matrix_figures.py` | draws the graph-by-task-group heat map, the cost figure and the baseline bars from the stored runs (`results/raw/`, not in the repository); numbers in `report/figures/extra/numbers.json` |
 | `scripts/rb_*.py` | mid-run switching: runs, analysis, scheduled-check replay, late checkpoint |
 | `scripts/e1_*.py`, `e2_analysis.py`, `a1_*.py` | withheld-test control, check-and-retry ablation, budget extension |
 | `scripts/aw_*.py` | AppWorld runs, per-task choice, judge and cascade |

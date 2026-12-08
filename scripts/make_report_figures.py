@@ -240,7 +240,8 @@ b.set_title("(b) Test set: repair against calls")
 save(fig, "fig5_midrun_routing")
 
 # ------------------------------------------------------------------------------- Figure 6 (the two efficiency levers)
-fig, (a, b) = plt.subplots(1, 2, figsize=(8.8, 3.5), gridspec_kw={"wspace": 0.3})
+fig, a = plt.subplots(figsize=(5.2, 3.5))
+_aux, b = plt.subplots()           # the AppWorld cost panel is drawn in scripts/make_matrix_figures.py (Figure 8b); its numbers are still recorded here
 sched = ["once_at_20", "every_10_from_20", "every_5_from_20", "every_call_from_20"]
 xl = ["once,\nat call 20", "every\n10 calls", "every\n5 calls", "every\ncall"]
 NUM["fig6_forced_check"] = {"source": "rb_forced_check_train.json, rb_forced_check_test.json"}
@@ -262,7 +263,7 @@ a.set_xlim(-0.25, 4.3)
 a.set_ylim(0, 20)
 a.set_yticks(range(0, 21, 5))
 a.set_ylabel("Saved at equal repair (%)")
-a.set_title("(a) Scheduled test check ↑")
+a.set_title("Scheduled test check ↑")
 pts = [("Luna alone", cas["luna_alone"], "X", D_GREY, 10, (-4, 9), "left"), ("Terra alone", cas["terra_alone"], "o", D_LAV, 9, (0, 9), "center"),
        ("Perfect verifier", cas["cascade_perfect_verifier"], "D", "#3f7fbf", 8, (-9, 3), "right")]
 fr = sorted(cas["frontier_p_completed"], key=lambda f: f["usd_per_task"])
@@ -285,6 +286,7 @@ b.set_xlim(0, 28)
 b.set_ylim(48, 95)
 b.legend(loc="lower right", fontsize=7.6, borderpad=0.5, labelspacing=0.45)
 b.set_title("(b) AppWorld: cost against success")
+plt.close(_aux)
 save(fig, "fig6_efficiency_levers")
 
 # ------------------------------------------------------------------------------------------------------ Table 1

@@ -103,6 +103,8 @@ docs = ROOT / "docs"
 for f in ("fig1_where_gains_come_from.png", "fig2_hindsight_vs_new_run.png", "fig3_e2_steps_e1_control.png", "fig4_method_overview.png", "fig5_midrun_routing.png",
           "fig6_efficiency_levers.png"):
     shutil.copyfile(ROOT / "report" / "figures" / f, docs / "fig" / f)
+for f in ("fig7_success_by_graph_and_group.png", "fig8_cost_and_success.png", "fig9_graphs_and_baselines.png"):
+    shutil.copyfile(ROOT / "report" / "figures" / "extra" / f, docs / "fig" / f)
 shutil.copyfile(ROOT / "report" / "main.pdf", docs / "harness_graph_report.pdf")
 (docs / "index.html").write_text(page)
 (docs / ".nojekyll").write_text("")

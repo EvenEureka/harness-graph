@@ -156,13 +156,21 @@ figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4p
     <img src="fig/fig4_method_overview.png" alt="Diagram of mid-run switching in two panels. Top: training runs follow the work-and-test loop to a checkpoint, each subgraph is replayed from the snapshot, and a controller is fitted and frozen. Bottom: at test time a router sends an open run to Continue, Reset, Fork-Join or Stop.">
     <figcaption><b>Mid-run trajectory switching.</b> <em>Work</em> is the agent conversation, <em>Test</em> the program that runs the visible tests, <em>Digest</em> a program that summarizes the repository state; edges are labelled with the outcome that triggers them. On the prospective test this controller does not outperform always choosing Continue (table below).</figcaption>
   </figure>
-  <p>The tasks are SWE-smith bug repairs in real Python repositories, run with Qwen3.8-27B under a cap of 50 model calls, and AppWorld app-API tasks, run with two hosted models. The study comprises 24,845 scored SWE-smith trajectories and 7,506 AppWorld runs.</p>
+  <p>The tasks are SWE-smith bug repairs in real Python repositories, run with Qwen3.8-27B under a cap of 50 model calls, and AppWorld app-API tasks, run with two hosted models. The study comprises 29,049 scored SWE-smith trajectories and 7,506 AppWorld runs.</p>
 </section>
 
 <section id="graph">
   <h2>1 · Single-model graph adaptation against fixed baselines</h2>
+  <figure>
+    <img src="fig/fig7_success_by_graph_and_group.png" alt="Heat maps of success rate. Rows are nine hand-designed harness graphs, columns are nine repositories with tests visible and with tests hidden, for a small and a large hosted model. With tests visible the three rows with an enforced test check are darkest; with tests hidden all rows look alike. Two smaller heat maps show three AppWorld graphs at three difficulty levels.">
+    <figcaption><b>Success by graph and task group for two hosted models.</b> (a, b) Share of SWE-smith tasks repaired by nine hand-designed graphs in nine repositories, with the tests visible and hidden; graphs with an enforced test check are marked in red. (c, d) AppWorld tasks completed by three graphs at three difficulty levels. Each repository contributes nine tasks, so single cells are noisy; the report gives the data qualification for two repositories.</figcaption>
+  </figure>
   <div class="finding"><p><b>Static search.</b>On {{f_tasks}} fresh tasks the graph selected by search repairs {{f_top}} against {{f_h04}} for check-and-retry, a difference of {{f_d}} points [{{f_lo}}, {{f_hi}}], while using {{f_tok}} fewer tokens. The check itself matters far more: check-and-retry repairs {{f_k_h04}} of those tasks in a single run against {{f_k_h01}} for the plain loop, {{f_k}} points [{{f_k_lo}}, {{f_k_hi}}]. All ten live searches end on a graph with the enforced check.</p></div>
   <div class="finding"><p><b>Pre-run routing.</b>On {{c_tasks}} held-out tasks the frozen router repairs {{rt_router}} and the fixed graph selected on the training data {{rt_fixed}}: {{rt_d}} points {{rt_ci}}. Picking the best graph per task in hindsight would give {{rt_oracle}}.</p></div>
+  <figure>
+    <img src="fig/fig9_graphs_and_baselines.png" alt="Horizontal bars of success rate and tokens for every graph and two hosted models, with selection and coverage baselines below a dashed line.">
+    <figcaption><b>Every graph next to selection and coverage baselines.</b> Success rate and mean tokens per run of each graph for the two hosted models. Below the dashed line: (a) uniform random graph choice, the best graph per repository selected in hindsight, and the share of tasks repaired by any stored run; (b) per-task choice scored on a new run, and the best graph per task in hindsight.</figcaption>
+  </figure>
   <div class="finding"><p><b>Hindsight versus fresh runs.</b>On SWE-smith the per-task best in hindsight reaches {{hs_hind}} against {{hs_fixed}} for the best fixed graph; picked on one run and scored on the other it reaches {{hs_new}}. On AppWorld, choosing among three graphs from two runs and scoring on a third changes success by {{aw_lu_d}} points {{aw_lu_ci}} for gpt-6-luna and {{aw_te_d}} points {{aw_te_ci}} for gpt-6.1-terra, where the hindsight gaps are {{aw_lu_gap}} and {{aw_te_gap}} points.</p></div>
 </section>
 
@@ -206,10 +214,14 @@ figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4p
   <h2>4 · Model escalation and early stopping</h2>
   <div class="finding"><p><b>Cross-model selection.</b>On {{aw_tasks}} AppWorld tasks, per-task selection among six model and graph configurations reaches {{aw_all_new}} on a new run against {{aw_all_fixed}} for the best fixed configuration, a gain of {{aw_all_d}} points {{aw_all_ci}}.</p></div>
   <div class="finding"><p><b>Judge-gated cascade.</b>A cascade runs the cheap model first; a judge reads the transcript without the grade, and a verdict of “not completed” starts the strong model. Replayed on {{cas_runs}} stored runs, it succeeds on {{cas}} of tasks at {{cas_usd}} per task against {{te}} at {{te_usd}} for the strong model alone: {{cas_d}} points lower {{cas_ci}} at {{cas_cost}} of the cost, and {{cas_rand}} points above escalating the same share of runs at random {{cas_rand_ci}}.</p></div>
+  <figure>
+    <img src="fig/fig8_cost_and_success.png" alt="Left: 32 graphs by tokens and repair rate; graphs with the enforced check sit higher. Right: AppWorld options by cost per 1,000 tasks and success, with the best fixed options, per-task choice on a new run, the judge cascade and a hindsight oracle.">
+    <figcaption><b>Cost and success of the options.</b> (a) The 32 graphs of the search table by mean tokens and repair rate. (b) AppWorld: the six fixed model and graph configurations, per-task choice scored on a new run, the judge-gated cascade, and a hindsight oracle that selects the cheapest successful configuration for each task and run.</figcaption>
+  </figure>
   <div class="finding"><p><b>Scheduled early stopping.</b>A harness that runs the visible tests itself and ends the run on a pass saves calls the agent would spend before submitting. Replayed on the stored test runs, a check after every call from call 20 saves {{fc1_calls}} of calls {{fc1_calls_ci}} and {{fc1_tok}} of tokens {{fc1_tok_ci}}, with the repair rate unchanged at {{fc_repair}}; a check every five calls saves {{fc5_calls}} and {{fc5_tok}}.</p></div>
   <figure>
-    <img src="fig/fig6_efficiency_levers.png" alt="Left: savings in calls and tokens grow as the scheduled check runs more often, up to {{fc1_calls}} of calls and {{fc1_tok}} of tokens. Right: cost against success on AppWorld for the cheap model, the strong model, the judge cascade and an oracle cascade.">
-    <figcaption><b>Cost savings from a scheduled check and from model escalation.</b> (a) Savings in calls and tokens when the harness checks the visible tests on a schedule from call 20 and ends the run on a pass. (b) AppWorld: the judge-gated cascade at the rule fixed in advance (large star) and at twelve probability thresholds (small stars), against choosing a model at random (dotted line).</figcaption>
+    <img src="fig/fig6_efficiency_levers.png" alt="Savings in calls and tokens grow as the scheduled check runs more often, up to {{fc1_calls}} of calls and {{fc1_tok}} of tokens.">
+    <figcaption><b>Cost savings from a scheduled check.</b> Savings in calls and tokens when the harness checks the visible tests on a schedule from call 20 and ends the run on a pass. </figcaption>
   </figure>
 </section>
 

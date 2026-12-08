@@ -100,7 +100,7 @@ if used - set(N):
 page = re.sub(r"\{\{(\w+)\}\}", lambda m: N[m.group(1)], page)
 docs = ROOT / "docs"
 (docs / "fig").mkdir(parents=True, exist_ok=True)
-for f in ("fig1_where_gains_come_from.png", "fig2_hindsight_vs_new_run.png", "fig3_e2_steps_e1_control.png", "fig4_method_overview.png", "fig5_midrun_routing.png",
+for f in ("fig1_where_gains_come_from.png", "fig2_hindsight_vs_new_run.png", "fig3_e2_steps_e1_control.png", "fig3_study_overview.png", "fig5_midrun_routing.png",
           "fig6_efficiency_levers.png"):
     shutil.copyfile(ROOT / "report" / "figures" / f, docs / "fig" / f)
 for f in ("fig7_success_by_graph_and_group.png", "fig8_cost_and_success.png", "fig9_graphs_and_baselines.png"):

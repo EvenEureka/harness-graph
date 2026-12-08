@@ -78,9 +78,67 @@
     "results/raw/aw_judge/judge_gpt-6-luna.jsonl",
     "results/raw/aw_judge/smoke_v0.jsonl"
    ]
+  },
+  {
+   "name": "PlanCraft smoke, gpt-6-luna, 12 train tasks x 3 graphs [discarded: episodes shared one inventory object]",
+   "allowance": 1.0,
+   "state": "closed",
+   "files": [
+    "results/raw/pc_discarded_shared_inventory/smoke_gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "PlanCraft smoke, gpt-6.1-terra, 12 train tasks x 3 graphs [discarded: episodes shared one inventory object]",
+   "allowance": 3.0,
+   "state": "closed",
+   "files": [
+    "results/raw/pc_discarded_shared_inventory/smoke_gpt-6.1-terra.jsonl"
+   ]
+  },
+  {
+   "name": "PlanCraft panel, gpt-6-luna, test.small x 3 graphs x 3 runs [discarded: episodes shared one inventory object]",
+   "allowance": 15.0,
+   "state": "closed",
+   "files": [
+    "results/raw/pc_discarded_shared_inventory/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "PlanCraft panel, gpt-6.1-terra, test.small x 3 graphs x 3 runs [discarded: episodes shared one inventory object]",
+   "allowance": 60.0,
+   "state": "closed",
+   "files": [
+    "results/raw/pc_discarded_shared_inventory/gpt-6.1-terra.jsonl"
+   ]
+  },
+  {
+   "name": "PlanCraft smoke after the fix, gpt-6-luna, 12 train tasks x 3 graphs x 2 runs",
+   "allowance": 1.0,
+   "state": "open",
+   "files": [
+    "results/raw/pc_smoke/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "PlanCraft panel (rerun), gpt-6-luna, test.small x 3 graphs x 3 runs",
+   "allowance": 15.0,
+   "state": "open",
+   "files": [
+    "results/raw/pc/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "PlanCraft panel (rerun), gpt-6.1-terra, test.small x 3 graphs x 3 runs",
+   "allowance": 60.0,
+   "state": "open",
+   "files": [
+    "results/raw/pc/gpt-6.1-terra.jsonl"
+   ]
   }
  ],
  "notes": [
-  "2026-11-27: the PI withdrew Panel S (gpt-6.2-sol) and the Test-Normal selector; neither was run."
+  "2026-11-27: the PI withdrew Panel S (gpt-6.2-sol) and the Test-Normal selector; neither was run.",
+  "2026-12-07: the PI added PlanCraft as a third agent benchmark (four items, $79 in all); protocol in refine-logs/EXPERIMENT_PLAN.md.",
+  "2026-12-08: the first PlanCraft smokes and panels ($3.69) are discarded: the environment edits the inventory dict it is given and concurrent episodes of one task shared it; fixed by copying per episode, with a check at the end of each start."
  ]
 }

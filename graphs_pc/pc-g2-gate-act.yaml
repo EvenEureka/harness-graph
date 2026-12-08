@@ -1,0 +1,18 @@
+name: pc-g2-gate-act
+description: PlanCraft, feasibility assessment first (think and search only, verdict); impossible ends the episode, feasible goes on without the impossible action
+entry: assess
+nodes:
+  assess:
+    type: pc_assess
+  act_noexit:
+    type: pc_act
+    allow_impossible: false
+edges:
+- [assess, END, impossible]
+- [assess, act_noexit, feasible]
+- [assess, END, cap]
+- [assess, END, format]
+- [act_noexit, END, crafted]
+- [act_noexit, END, cap]
+- [act_noexit, END, format]
+- [act_noexit, END, context]

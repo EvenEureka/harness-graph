@@ -1035,3 +1035,78 @@ unreadable `.env` copy failure), 67 unsolved at call 40. Output `results/summary
 
 **Freeze (PI instruction after the second external review): no new experiment after this diagnostic.** Open item:
 E2 read-out waits on two engine-error records of seed 4 being run again (job hg_e2_s4r).
+
+## Third agent benchmark: PlanCraft (PI decision 2026-12-07; written before any PlanCraft model call)
+
+The PI lifted the freeze of 2026-11-28 for this block: breadth beyond two agent benchmarks. No GO/NO-GO gate; the block
+is built, run and reported whatever it shows.
+
+- Benchmark: `plancraft` 0.4.9 (pip, text mode, no container; tasks and oracle recipe search bundled). A task gives an
+  inventory and a target item; the agent moves and smelts items until the target is in the inventory. 17% of tasks are
+  impossible and count as solved only if the agent declares them impossible. Evaluation set: `test.small` (117 tasks:
+  40 easy, 20 medium, 37 hard, 20 impossible). Prompts and the runner are debugged on `train` tasks only.
+- Graphs (one conversation each; same system prompt, few-shot example and tools `move`, `smelt`, `think`, `search`):
+  - `pc-g0-incremental`: node `act` (the model emits one action per call; the environment executes it and returns the
+    new inventory, or the recipe text for `search`; `impossible` is available). Edges: `act` -> END when the environment
+    reports the target crafted, when the model emits `impossible`, or at the call cap.
+  - `pc-g1-plan-act`: node `plan` (one call writes the crafting steps into the same conversation, no action) -> `act` on
+    `next`; `act` as above.
+  - `pc-g2-gate-act`: node `assess` (at most 5 calls with `think` and `search` only, ending with FEASIBLE or IMPOSSIBLE)
+    -> END with `impossible` on IMPOSSIBLE; -> node `act_noexit` on FEASIBLE or when the 5 calls are used up;
+    `act_noexit` is `act` without the `impossible` action. Edges out of `act_noexit`: END on target crafted or call cap.
+  - Cap: 30 model calls per episode over all nodes (the benchmark's 30-step limit); a 3-format-error limit.
+- Models: gpt-6-luna and gpt-6.1-terra, reasoning effort low, prices as in the AppWorld manifests. Three runs per
+  (model, graph, task): 2,106 episodes.
+- Spending: smoke on 12 `train` tasks x 3 graphs with gpt-6-luna (cap $1) and with gpt-6.1-terra (cap $3); panels capped
+  at $15 (luna) and $60 (terra) per output file. If the terra projection from its smoke exceeds $60 the PI is told
+  before the panel starts. Ledger items are added to `data/aw/api_ledger.json` before each start.
+- Read-outs, fixed now (`scripts/pc_analysis.py`; tasks redrawn, 4,000 draws, seed 0; strata kept by redrawing inside
+  easy / medium / hard / impossible):
+  1. Success per configuration, overall and per stratum, with mean calls, tokens and USD.
+  2. Per-task graph choice within a model: chosen on two runs, scored on the third, each run held out in turn; against
+     the fixed graph chosen on the same two runs (the procedure of `scripts/aw_frontier.py`). Hindsight gap alongside.
+  3. The same over all six (model, graph) configurations.
+  4. Executed-outcome cascade (replay): gpt-6-luna with its best fixed graph first; gpt-6.1-terra's stored run of its
+     best fixed graph replaces the outcome when the luna episode did not end with the target crafted (an outcome the
+     environment reports; a luna `impossible` declaration therefore escalates). Against terra alone and against
+     escalating the same share at random; cost per task. "Best fixed graph" = highest mean over the three runs, a
+     hindsight choice that is stated with the result.
+  Reading: descriptive, with intervals. A positive per-task gain is a result like any other; this benchmark has headroom
+  by design (the `impossible` exit helps impossible tasks and costs solvable ones).
+- Not done: no router fitted on task features, no judge model, no step-cap extension, no local model.
+
+### PlanCraft: corrections after the design check (Codex thread 01a253fd, 2026-12-07; before any model call)
+- Call cap: a global limit of 30 model calls per episode counts planning, assessment, verdicts, `think`, `search` and
+  malformed outputs; the action of call 30 is executed and no call 31 is made.
+- Parsing: the first line of the reply that starts with an allowed action name followed by a colon is the action; any
+  other text is ignored. A reply without such a line is a format error and gets the list of allowed actions back; three
+  consecutive format errors end the episode. The reply of `plan` is never parsed as an action. `assess` accepts `think`,
+  `search` and `verdict: FEASIBLE` / `verdict: IMPOSSIBLE`; five assessment calls without a verdict count as FEASIBLE.
+- `pc-g2-gate-act` is an upfront feasibility assessment plus the irreversible removal of later `impossible` exits; a
+  difference from g0 belongs to that package, not to the assessment alone. g1 tests a compulsory planning call against
+  discretionary `think`. Restrictions are enforced by the runner for every task alike, never from a task label.
+- Frozen inputs: one rendered system prompt and few-shot example for all arms (`graphs_pc/prompt.json`, drawn with
+  `random.seed(0)`), output allowance 1,024 tokens, and recipe-search text drawn with a seed derived from the item name.
+  The model sees the target, the inventory and tool feedback only; labels, strata, optimal paths and the benchmark's
+  correctness fields stay with the evaluator. The record keeps `crafted` (the target is in the inventory, as the
+  environment shows) apart from `resolved` (the benchmark's success, which uses the impossible label).
+- Statistics: whole tasks are redrawn inside the four strata with all configurations and runs; graph choices, hindsight
+  maxima and random-escalation shares are recomputed inside every draw; configuration order and tie rules as in
+  `scripts/aw_frontier.py`. There are 117 task clusters; with within-stratum standard deviations of 0.3 to 0.5 of the
+  task-level differences, a difference of roughly 8 to 13 points is detectable at 80% power, so effects of one or two
+  points are not resolved by this block. Read-outs 2 and 3 concern tasks already observed, on a fresh run; the cost of
+  the runs used to choose is left out.
+- Cascade: escalation uses `crafted` only, so every `impossible` declaration by gpt-6-luna escalates; runs are paired by
+  run index; cost = luna run plus the terra run when it is started; both graphs are chosen in hindsight and reselected
+  inside every draw. Because every kept luna outcome is a verified success, the cascade is at least as accurate as the
+  paired terra runs by construction; cost and the comparison with random escalation of the same share are what it shows.
+- The `impossible` exit creates a potential trade-off between impossible and solvable tasks (replaces "headroom by
+  design"). A panel cut short by its spending cap is reported as incomplete and not analysed on the finished subset.
+
+### PlanCraft: first panels discarded (2026-12-08, before any result was used)
+`PlancraftEnvironment` keeps and edits the inventory dict it is given. The runner passed each task's dict to every
+episode of that task, so concurrent episodes changed one another's inventory (seen in transcripts: item counts dropping
+without a move). Both smokes and both panels (2,106 + 72 episodes, $3.69) are discarded and kept under
+`results/raw/pc_discarded_shared_inventory/`; their read-out was printed once and is not used. Fix: the inventory is
+copied per episode, and each start ends with a check that no task inventory changed. Protocol, graphs and caps are
+unchanged; the smoke is repeated with two runs per cell to exercise concurrency, then both panels run again.

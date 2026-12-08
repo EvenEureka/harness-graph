@@ -146,8 +146,10 @@ rows = [n for _, n in GRAPHS]
 check_rows = {n for g, n in GRAPHS if g in CHECK}
 cols = REPOS + ["All"] + REPOS + ["All"]
 NUM["fig7_swe"] = {"source": "results/raw/confirm_visible, confirm_hidden", "rows": rows, "columns": cols, "tasks_per_repository": 9}
-fig = plt.figure(figsize=(11.4, 9.6))
-gs = fig.add_gridspec(3, 2, height_ratios=[9, 9, 3.4], hspace=0.7, wspace=0.55)
+_pc = ROOT / "results" / "summary" / "pc_panel.json"                      # PlanCraft panels are drawn only from a complete, analysed panel
+PC = _pc.exists() and json.loads(_pc.read_text()).get("verdict") == "complete"
+fig = plt.figure(figsize=(11.4, 11.6 if PC else 9.6))
+gs = fig.add_gridspec(4 if PC else 3, 2, height_ratios=[9, 9, 3.4, 3.4] if PC else [9, 9, 3.4], hspace=0.7, wspace=0.55)
 for mi, (m, mname) in enumerate(MODELS):
     M = np.full((len(GRAPHS), len(cols)), np.nan)
     for ci, cond in enumerate(("confirm_visible", "confirm_hidden")):
@@ -168,7 +170,21 @@ for mi, (m, mname) in enumerate(MODELS):
     NUM["fig7_aw"][m] = [[round(100 * v, 1) for v in row] for row in M]
     ax = fig.add_subplot(gs[2, mi])
     heat(ax, M, [n for _, n in AWG], ["Level 1", "Level 2", "Level 3", "All"], f"({'cd'[mi]}) AppWorld, {m}: completed (%)", sep=(3,))
-cax = fig.add_axes([0.92, 0.36, 0.012, 0.5])
+if PC:
+    PCG = [("pc-g0-incremental", "Incremental"), ("pc-g1-plan-act", "Plan, then act"), ("pc-g2-gate-act", "Feasibility gate, then act")]
+    PCS = ["easy", "medium", "hard", "impossible"]
+    NUM["fig7_plancraft"] = {"source": "results/raw/pc", "rows": [n for _, n in PCG], "columns": ["Easy", "Medium", "Hard", "Impossible", "All"]}
+    for mi, (m, mname) in enumerate(MODELS):
+        acc = defaultdict(list)
+        for line in open(RAW / "pc" / f"{m}.jsonl"):
+            r = json.loads(line)
+            if r["status"] == "ok":
+                acc[(r["graph"], r["task"]["stratum"])].append(float(r["resolved"])); acc[(r["graph"], None)].append(float(r["resolved"]))
+        M = np.array([[np.mean(acc[(g, d)]) for d in PCS + [None]] for g, _ in PCG])
+        NUM["fig7_plancraft"][m] = [[round(100 * v, 1) for v in row] for row in M]
+        ax = fig.add_subplot(gs[3, mi])
+        heat(ax, M, [n for _, n in PCG], ["Easy", "Medium", "Hard", "Impossible", "All"], f"({'ef'[mi]}) PlanCraft, {m}: solved (%)", sep=(4,))
+cax = fig.add_axes([0.92, 0.42 if PC else 0.36, 0.012, 0.45 if PC else 0.5])
 cb = fig.colorbar(plt.cm.ScalarMappable(cmap=CMAP, norm=plt.Normalize(0, 100)), cax=cax)
 cb.outline.set_visible(False)
 cb.ax.tick_params(length=0, labelsize=8.5)

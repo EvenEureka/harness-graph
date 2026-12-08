@@ -1,0 +1,13 @@
+name: pc-g0-incremental
+description: PlanCraft, one action per call with the environment's feedback; the impossible action is available
+entry: act
+nodes:
+  act:
+    type: pc_act
+    allow_impossible: true
+edges:
+- [act, END, crafted]
+- [act, END, declared]
+- [act, END, cap]
+- [act, END, format]
+- [act, END, context]

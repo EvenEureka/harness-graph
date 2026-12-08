@@ -42,7 +42,14 @@ Across 29,049 SWE-smith trajectories and 7,506 AppWorld runs, single-model graph
 \subsection{Harness-Graph Formulation}
 \label{sec:graphs}
 
-A harness graph $g$ consists of nodes and edges over a shared state. A \emph{node} is one unit of execution: an agent conversation in which the model issues shell commands until it submits, or a program such as a test run. A node reads and writes the state $s$, which holds the conversation, the working copy of the repository and the latest feedback, and returns an outcome label. An \emph{edge} is a control rule: node $X$ returned outcome $r$, so node $Y$ runs next. A run of $g$ on a task under a cap of $B$ model calls yields a patch that is graded as repaired, $y = 1$, or not, together with its cost in calls and tokens.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_study_overview.pdf}
+  \caption{\textbf{Study overview.} Top: a harness graph is one short file of nodes and edges, shown for check-and-retry, and every run is scored and saved the same way. Bottom: the six steps of the study. Steps 1 to 4 use data the optimizer may see and end with a frozen choice; steps 5 and 6 score that choice on tasks, repositories or runs that did not inform it.}
+  \label{fig:method}
+\end{figure}
+
+A harness graph $g$ consists of nodes and edges over a shared state (Figure~\ref{fig:method}, top). A \emph{node} is one unit of execution: an agent conversation in which the model issues shell commands until it submits, or a program such as a test run. A node reads and writes the state $s$, which holds the conversation, the working copy of the repository and the latest feedback, and returns an outcome label. An \emph{edge} is a control rule: node $X$ returned outcome $r$, so node $Y$ runs next. A run of $g$ on a task under a cap of $B$ model calls yields a patch that is graded as repaired, $y = 1$, or not, together with its cost in calls and tokens.
 
 Two graphs anchor the study. The \emph{plain loop} is the single node \node{solve} with the edge \node{done}~$\rightarrow$~submit. \emph{Check-and-retry} adds the program node \node{check}, which runs the task's tests on the current patch. Its edges are: \node{solve} returns \node{done}~$\rightarrow$~\node{check}; \node{check} returns \node{pass}~$\rightarrow$~submit, or \node{fail}~$\rightarrow$~\node{solve} with the failure output written into the conversation, at most twice. The conversation is kept across retries.
 
@@ -53,14 +60,9 @@ Two graphs anchor the study. The \emph{plain loop} is the single node \node{solv
 
 \paragraph{Pre-Run Routing.} A router picks one of three graphs per task before the run: the plain loop, check-and-retry, or the graph selected by search. For each graph, a ridge regression predicts repair from five features of the task, namely test visibility, the log word count of the issue, and indicators for code formatting, for a traceback or error marker, and for a Python file name. The router runs the graph with the highest prediction. It is fitted on the 188 search tasks and frozen.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.97\textwidth]{figures/fig4_method_overview.png}
-  \caption{\textbf{Mid-run trajectory switching.} \emph{Work} is the agent conversation, \emph{Test} the program that runs the visible tests, and \emph{Digest} a program that summarizes the repository state; edges are labelled with the outcome that triggers them. (1) Training runs execute check-and-retry to the checkpoint, and each non-stop subgraph is replayed from the snapshot to give a repair label $y_g$ and a call cost $c_g$ next to the trajectory features $x$. (2) At test time the frozen router picks $g^{*} = \arg\max_g P_g(x) - \lambda c_g(x)$.}
-  \label{fig:method}
-\end{figure}
 
-\paragraph{Mid-Run Trajectory Switching.} The third regime decides after part of the trajectory is known (Figure~\ref{fig:method}). Every run follows check-and-retry up to call 20, and runs that pass the check earlier finish normally. For a run still open at that checkpoint, the harness stores the workspace and conversation and computes eight features $x$ without a model call, such as whether a source file was edited, the latest visible pass ratio and the length of the current streak of identical errors. It then commits the remaining 34 calls to one of four subgraphs. \act{Continue} keeps the conversation and the files. \act{Reset-with-digest} keeps the files and starts a new conversation from a programmatic digest of the repository status and the latest test output. \act{Fork-join} splits the calls between a branch that refines the existing patch and a branch that starts from the clean repository, and the visible tests pick the winner. \act{Early-stop} submits the checkpoint patch. Logistic regressions predict each subgraph's repair probability $P_g(x)$ and ridge regressions its normalized extra calls $c_g(x)$, and the controller chooses
+
+\paragraph{Mid-Run Trajectory Switching.} The third regime decides after part of the trajectory is known. Every run follows check-and-retry up to call 20, and runs that pass the check earlier finish normally. For a run still open at that checkpoint, the harness stores the workspace and conversation and computes eight features $x$ without a model call, such as whether a source file was edited, the latest visible pass ratio and the length of the current streak of identical errors. It then commits the remaining 34 calls to one of four subgraphs. \act{Continue} keeps the conversation and the files. \act{Reset-with-digest} keeps the files and starts a new conversation from a programmatic digest of the repository status and the latest test output. \act{Fork-join} splits the calls between a branch that refines the existing patch and a branch that starts from the clean repository, and the visible tests pick the winner. \act{Early-stop} submits the checkpoint patch. Logistic regressions predict each subgraph's repair probability $P_g(x)$ and ridge regressions its normalized extra calls $c_g(x)$, and the controller chooses
 \begin{equation}
 g^{*}(x; \lambda) = \arg\max_{g}\; P_g(x) - \lambda\, c_g(x),
 \end{equation}
@@ -69,7 +71,7 @@ where $\lambda \geq 0$ is a cost penalty and stopping enters with $P = c = 0$. T
 \subsection{Out-of-Sample Evaluation Protocol}
 \label{sec:protocol}
 
-A choice is scored only on data that did not inform it: a graph selected by search is scored on held-out and fresh tasks, a per-task choice on a new run of the task, and a fitted controller on repositories it never saw. Differences are paired over tasks, and 95\% intervals come from a bootstrap that redraws tasks inside repositories, whole repositories for the mid-run test, or whole scenarios on AppWorld.
+A choice is scored only on data that did not inform it (Figure~\ref{fig:method}, steps 4 and 5): a graph selected by search is scored on held-out and fresh tasks, a per-task choice on a new run of the task, and a fitted controller on repositories it never saw. Differences are paired over tasks, and 95\% intervals come from a bootstrap that redraws tasks inside repositories, whole repositories for the mid-run test, or whole scenarios on AppWorld.
 
 The mid-run test is prospective. The 450 tasks are split by repository into 200 training tasks from 15 repositories and 250 test tasks from seven repositories on which no agent had run and nothing had been tuned. On the training tasks all three non-stop subgraphs run from the same snapshot, so each open run yields three outcomes that share a prefix. The controller and its configuration are hashed before any agent runs on a test repository, two endpoints are registered in advance, and four protocol gates covering repository separation, leakage controls, the frozen artifacts and the statistical implementation are audited independently with Codex. Appendix~\ref{app:protocol} gives the endpoints, the gate verdicts and the deviations from the protocol.
 

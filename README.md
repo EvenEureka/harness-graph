@@ -7,7 +7,7 @@ Project page: <https://eveneureka.github.io/harness-graph/> · Technical report:
 - We evaluate three increasingly adaptive forms of harness-graph optimization (static graph search, pre-run per-task
   routing, mid-run trajectory switching) under one out-of-sample rule: every graph choice is scored on tasks,
   repositories or runs that did not inform it.
-- Across 29,049 SWE-smith trajectories and 7,506 AppWorld runs, single-model graph adaptation shows no detectable gain
+- Across 29,049 SWE-smith trajectories, 7,506 AppWorld runs and 2,106 PlanCraft runs, single-model graph adaptation shows no detectable gain
   in repair or task success over simple fixed baselines such as a two-node check-and-retry loop.
 - Large measured gains come from other design choices: executed-test feedback, call budget, selection and escalation
   across models, and ending a run once a check passes.
@@ -30,6 +30,8 @@ experiments and task pools; the starred bar is a replay of stored runs.
 | Check-and-retry vs. plain loop on withheld tests | 240 tasks | +9.6 [5.2, 14.0] |
 | 100 calls vs. 50 calls, same runs | 200 tasks | +8.5 [5.8, 11.5] |
 | Per-task choice across two models, new run | AppWorld | +2.7 [0.6, 5.3] |
+| Large vs. small model, same graph | 117 PlanCraft tasks | +40.2 [33.0, 47.3] |
+| Per-task graph choice, small model, new run | 117 PlanCraft tasks | +1.1 [−1.1, 4.6] |
 
 Prospective mid-run test (250 tasks from seven repositories held out of all earlier agent runs):
 
@@ -59,6 +61,7 @@ Cost results from stored-run replays: a judge-gated cascade from a cheap model t
 | `scripts/rb_*.py` | mid-run switching: runs, analysis, scheduled-check replay, late checkpoint |
 | `scripts/e1_*.py`, `e2_analysis.py`, `a1_*.py` | withheld-test control, check-and-retry ablation, budget extension |
 | `scripts/aw_*.py` | AppWorld runs, per-task choice, judge and cascade |
+| `scripts/pc_*.py`, `harness_graph/plancraft/`, `graphs_pc/` | PlanCraft: runner, three graphs, analysis |
 | `harness_graph/` | graph format and engine, the 3,600-graph grammar, search procedures, routers, the mid-run subgraphs (`routeb.py`), SWE-smith containers and grader |
 | `graphs*/` | graph definitions (YAML): hand-designed graphs, the 32-graph panel, the graphs of each experiment |
 | `data/` | task lists and splits |

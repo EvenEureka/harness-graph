@@ -1110,3 +1110,21 @@ without a move). Both smokes and both panels (2,106 + 72 episodes, $3.69) are di
 `results/raw/pc_discarded_shared_inventory/`; their read-out was printed once and is not used. Fix: the inventory is
 copied per episode, and each start ends with a check that no task inventory changed. Protocol, graphs and caps are
 unchanged; the smoke is repeated with two runs per cell to exercise concurrency, then both panels run again.
+
+### PlanCraft: result of the rerun panels (2026-12-08; checked by Codex, thread 01a253fd)
+2,106 scored episodes, no engine error, no missing cell; $0.82 (gpt-6-luna) + $3.29 (gpt-6.1-terra); smoke $0.07.
+`results/summary/pc_panel.json` (`scripts/pc_analysis.py`).
+- Success, incremental / plan / gate: luna 58.4% / 62.1% / 60.4%; terra 98.6% / 98.9% / 96.9%.
+  Terra minus luna, incremental: +40.2 points [33.0, 47.3]. Luna: plan minus incremental +3.7 [-0.3, 7.7], gate minus
+  incremental +2.0 [-1.7, 6.0]. Terra: gate minus incremental -1.7 [-4.0, -0.3].
+- Per-task graph choice on a held-out run: luna +1.1 [-1.1, 4.6] (hindsight gap 6.0); terra 0.0 (near saturation).
+- Executed-outcome cascade (both models with the plan graph, chosen in hindsight): escalates 55%, 98.9% as terra alone
+  (not lower by construction), 74.2% of terra's cost [65.2, 95.5], +16.5 points over random escalation of the same
+  share [15.3, 17.1].
+- Disagreement: two runs of one graph 5.8%, two graphs of one model 6.7%.
+- Deviations found in the check, none with an effect on the panel: the assessment node looks for a verdict anywhere in
+  the reply (all 698 verdicts also satisfy the first-line rule); malformed move/smelt arguments do not count toward the
+  three-format-error stop (79 such replies, never three in a row); the API completion allowance is 3,072 tokens
+  including reasoning (1,024 nominal plus 2,048 adapter headroom), the same in every arm; recipe-search text for three
+  items differs between the two model processes in the order of an ingredient list. Calls, tokens and USD are
+  summarized overall, not per stratum. The code is left as run.

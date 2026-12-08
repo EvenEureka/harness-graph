@@ -490,6 +490,67 @@
    ]
   ]
  },
+ "fig7_plancraft": {
+  "source": "results/raw/pc",
+  "rows": [
+   "Incremental",
+   "Plan, then act",
+   "Feasibility gate, then act"
+  ],
+  "columns": [
+   "Easy",
+   "Medium",
+   "Hard",
+   "Impossible",
+   "All"
+  ],
+  "gpt-6-luna": [
+   [
+    56.7,
+    60.0,
+    36.9,
+    100.0,
+    58.4
+   ],
+   [
+    66.7,
+    53.3,
+    41.4,
+    100.0,
+    62.1
+   ],
+   [
+    61.7,
+    56.7,
+    40.5,
+    98.3,
+    60.4
+   ]
+  ],
+  "gpt-6.1-terra": [
+   [
+    95.8,
+    100.0,
+    100.0,
+    100.0,
+    98.6
+   ],
+   [
+    96.7,
+    100.0,
+    100.0,
+    100.0,
+    98.9
+   ],
+   [
+    95.0,
+    95.0,
+    98.2,
+    100.0,
+    96.9
+   ]
+  ]
+ },
  "fig8_panel": {
   "source": "results/raw/search_table (32 graphs, one run on each of 188 tasks)",
   "graphs": {

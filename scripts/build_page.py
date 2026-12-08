@@ -93,6 +93,14 @@ s5, s1 = fcT["schedules"]["every_5_from_20"], fcT["schedules"]["every_call_from_
 N.update(fc5_calls=P(s5["call_saving"]), fc5_tok=P(s5["token_saving"]), fc1_calls=P(s1["call_saving"]), fc1_tok=P(s1["token_saving"]),
          fc1_calls_ci=CI(*s1["call_saving_ci"]), fc1_tok_ci=CI(*s1["token_saving_ci"]), fc_repair=P(s1["repair"]))
 
+pc = L("pc_panel")
+pcc, pcs = pc["cascade_executed_outcome"], pc["per_task_choice"]["gpt-6-luna"]
+gm = pc["contrasts"]["pc-g0-incremental: gpt-6.1-terra minus gpt-6-luna"]
+N.update(pc_tasks=str(pc["tasks"]), pc_runs=f"{pc['scored_runs']:,}", pc_terra=P(pc["per_configuration"]["gpt-6.1-terra/pc-g0-incremental"]["success"]),
+         pc_luna=P(pc["per_configuration"]["gpt-6-luna/pc-g0-incremental"]["success"]), pc_gap=V(gm["mean"]), pc_gap_ci=CI(*gm["ci"]),
+         pc_sel_d=D(pcs["per_task_minus_fixed"]), pc_sel_ci=CI(*pcs["per_task_minus_fixed_95"]), pc_sel_gap=V(pcs["hindsight_gap"]),
+         pc_cas=P(pcc["success"]), pc_cas_cost=P(pcc["cost_ratio_to_terra"]), pc_cas_cost_ci=CI(*pcc["cost_ratio_to_terra_95"]),
+         pc_rand=V(pcc["minus_random_same_share"]), pc_rand_ci=CI(*pcc["minus_random_same_share_95"]), pc_esc=f"{100 * pcc['escalated_share']:.0f}%")
 page = (ROOT / "site" / "page.template.html").read_text()
 used = set(re.findall(r"\{\{(\w+)\}\}", page))
 if used - set(N):

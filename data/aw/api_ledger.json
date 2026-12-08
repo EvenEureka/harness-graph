@@ -114,7 +114,7 @@
   {
    "name": "PlanCraft smoke after the fix, gpt-6-luna, 12 train tasks x 3 graphs x 2 runs",
    "allowance": 1.0,
-   "state": "open",
+   "state": "closed",
    "files": [
     "results/raw/pc_smoke/gpt-6-luna.jsonl"
    ]
@@ -122,7 +122,7 @@
   {
    "name": "PlanCraft panel (rerun), gpt-6-luna, test.small x 3 graphs x 3 runs",
    "allowance": 15.0,
-   "state": "open",
+   "state": "closed",
    "files": [
     "results/raw/pc/gpt-6-luna.jsonl"
    ]
@@ -130,7 +130,7 @@
   {
    "name": "PlanCraft panel (rerun), gpt-6.1-terra, test.small x 3 graphs x 3 runs",
    "allowance": 60.0,
-   "state": "open",
+   "state": "closed",
    "files": [
     "results/raw/pc/gpt-6.1-terra.jsonl"
    ]

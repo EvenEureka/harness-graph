@@ -1,0 +1,296 @@
+{
+ "tasks": 117,
+ "strata": {
+  "easy": 40,
+  "medium": 20,
+  "hard": 37,
+  "impossible": 20
+ },
+ "configurations": [
+  "gpt-6-luna/pc-g0-incremental",
+  "gpt-6-luna/pc-g1-plan-act",
+  "gpt-6-luna/pc-g2-gate-act",
+  "gpt-6.1-terra/pc-g0-incremental",
+  "gpt-6.1-terra/pc-g1-plan-act",
+  "gpt-6.1-terra/pc-g2-gate-act"
+ ],
+ "scored_runs": 2106,
+ "records_not_scored": {},
+ "missing_cells": 0,
+ "per_configuration": {
+  "gpt-6-luna/pc-g0-incremental": {
+   "success": 0.584045584045584,
+   "success_95": [
+    0.5128205128205128,
+    0.6581196581196581
+   ],
+   "by_stratum": {
+    "easy": 0.5666666666666667,
+    "medium": 0.6,
+    "hard": 0.36936936936936937,
+    "impossible": 1.0
+   },
+   "crafted": 0.4131054131054131,
+   "declared_impossible": {
+    "easy": 0.43333333333333335,
+    "medium": 0.4,
+    "hard": 0.5855855855855856,
+    "impossible": 1.0
+   },
+   "calls": 6.663817663817664,
+   "tokens": 14851.182336182335,
+   "usd_per_task": 0.000516965811965812
+  },
+  "gpt-6-luna/pc-g1-plan-act": {
+   "success": 0.6210826210826211,
+   "success_95": [
+    0.5498575498575499,
+    0.6923076923076923
+   ],
+   "by_stratum": {
+    "easy": 0.6666666666666666,
+    "medium": 0.5333333333333333,
+    "hard": 0.4144144144144144,
+    "impossible": 1.0
+   },
+   "crafted": 0.45014245014245013,
+   "declared_impossible": {
+    "easy": 0.3333333333333333,
+    "medium": 0.4666666666666667,
+    "hard": 0.5585585585585585,
+    "impossible": 1.0
+   },
+   "calls": 7.7407407407407405,
+   "tokens": 17192.02849002849,
+   "usd_per_task": 0.000654982905982906
+  },
+  "gpt-6-luna/pc-g2-gate-act": {
+   "success": 0.603988603988604,
+   "success_95": [
+    0.5299145299145299,
+    0.6780626780626781
+   ],
+   "by_stratum": {
+    "easy": 0.6166666666666667,
+    "medium": 0.5666666666666667,
+    "hard": 0.40540540540540543,
+    "impossible": 0.9833333333333333
+   },
+   "crafted": 0.4358974358974359,
+   "declared_impossible": {
+    "easy": 0.08333333333333333,
+    "medium": 0.13333333333333333,
+    "hard": 0.26126126126126126,
+    "impossible": 0.9833333333333333
+   },
+   "calls": 13.142450142450143,
+   "tokens": 34479.89458689459,
+   "usd_per_task": 0.0011572165242165241
+  },
+  "gpt-6.1-terra/pc-g0-incremental": {
+   "success": 0.9857549857549858,
+   "success_95": [
+    0.9629629629629629,
+    1.0
+   ],
+   "by_stratum": {
+    "easy": 0.9583333333333334,
+    "medium": 1.0,
+    "hard": 1.0,
+    "impossible": 1.0
+   },
+   "crafted": 0.8148148148148148,
+   "declared_impossible": {
+    "easy": 0.041666666666666664,
+    "medium": 0.0,
+    "hard": 0.0,
+    "impossible": 1.0
+   },
+   "calls": 8.284900284900285,
+   "tokens": 17883.706552706553,
+   "usd_per_task": 0.003015034188034188
+  },
+  "gpt-6.1-terra/pc-g1-plan-act": {
+   "success": 0.9886039886039886,
+   "success_95": [
+    0.9686609686609686,
+    1.0
+   ],
+   "by_stratum": {
+    "easy": 0.9666666666666667,
+    "medium": 1.0,
+    "hard": 1.0,
+    "impossible": 1.0
+   },
+   "crafted": 0.8176638176638177,
+   "declared_impossible": {
+    "easy": 0.03333333333333333,
+    "medium": 0.0,
+    "hard": 0.0,
+    "impossible": 1.0
+   },
+   "calls": 8.638176638176638,
+   "tokens": 18526.222222222223,
+   "usd_per_task": 0.0035053247863247863
+  },
+  "gpt-6.1-terra/pc-g2-gate-act": {
+   "success": 0.9686609686609686,
+   "success_95": [
+    0.9344729344729344,
+    0.9943019943019943
+   ],
+   "by_stratum": {
+    "easy": 0.95,
+    "medium": 0.95,
+    "hard": 0.9819819819819819,
+    "impossible": 1.0
+   },
+   "crafted": 0.7977207977207977,
+   "declared_impossible": {
+    "easy": 0.05,
+    "medium": 0.05,
+    "hard": 0.018018018018018018,
+    "impossible": 1.0
+   },
+   "calls": 9.179487179487179,
+   "tokens": 19878.34188034188,
+   "usd_per_task": 0.002855603988603989
+  }
+ },
+ "usd_total": {
+  "gpt-6-luna": 0.8175370000000001,
+  "gpt-6.1-terra": 3.290963
+ },
+ "per_task_choice": {
+  "gpt-6-luna": {
+   "fixed_on_new_run": 0.6210826210826211,
+   "per_task_on_new_run": 0.6324786324786325,
+   "per_task_minus_fixed": 0.011396011396011319,
+   "per_task_minus_fixed_95": [
+    -0.01139601139601143,
+    0.04558404558404572
+   ],
+   "hindsight_per_task": 0.680911680911681,
+   "best_fixed_in_hindsight": 0.6210826210826211,
+   "hindsight_gap": 0.05982905982905984
+  },
+  "gpt-6.1-terra": {
+   "fixed_on_new_run": 0.9829059829059827,
+   "per_task_on_new_run": 0.9829059829059827,
+   "per_task_minus_fixed": 0.0,
+   "per_task_minus_fixed_95": [
+    0.0,
+    0.0
+   ],
+   "hindsight_per_task": 0.9886039886039886,
+   "best_fixed_in_hindsight": 0.9886039886039887,
+   "hindsight_gap": -1.1102230246251565e-16
+  },
+  "all configurations": {
+   "fixed_on_new_run": 0.9829059829059827,
+   "per_task_on_new_run": 0.9829059829059827,
+   "per_task_minus_fixed": 0.0,
+   "per_task_minus_fixed_95": [
+    0.0,
+    0.0
+   ],
+   "hindsight_per_task": 0.9886039886039886,
+   "best_fixed_in_hindsight": 0.9886039886039887,
+   "hindsight_gap": -1.1102230246251565e-16
+  }
+ },
+ "cascade_executed_outcome": {
+  "luna_graph": "pc-g1-plan-act",
+  "terra_graph": "pc-g1-plan-act",
+  "success": 0.9886039886039886,
+  "usd": 0.002602683760683761,
+  "escalated_share": 0.5498575498575499,
+  "terra_success": 0.9886039886039886,
+  "terra_usd": 0.0035053247863247863,
+  "luna_success": 0.6210826210826211,
+  "luna_usd": 0.000654982905982906,
+  "random_same_share_success": 0.8231670197482164,
+  "random_same_share_usd": 0.0025824122044463926,
+  "minus_terra_alone": 0.0,
+  "minus_terra_alone_95": [
+   0.0,
+   0.0
+  ],
+  "cost_ratio_to_terra": 0.7424943248732698,
+  "cost_ratio_to_terra_95": [
+   0.65208309510595,
+   0.9547980059064257
+  ],
+  "minus_random_same_share": 0.1654369688557722,
+  "minus_random_same_share_95": [
+   0.15279096760578248,
+   0.1714921145120576
+  ]
+ },
+ "contrasts": {
+  "gpt-6-luna: pc-g1-plan-act minus pc-g0-incremental": {
+   "mean": 0.03703703703703709,
+   "ci": [
+    -0.002849002849002802,
+    0.07692307692307698
+   ],
+   "by_stratum": {
+    "easy": 0.09999999999999998,
+    "medium": -0.06666666666666665,
+    "hard": 0.04504504504504503,
+    "impossible": 0.0
+   }
+  },
+  "gpt-6-luna: pc-g2-gate-act minus pc-g0-incremental": {
+   "mean": 0.019943019943019946,
+   "ci": [
+    -0.017094017094017144,
+    0.05982905982905984
+   ],
+   "by_stratum": {
+    "easy": 0.050000000000000044,
+    "medium": -0.033333333333333326,
+    "hard": 0.03603603603603606,
+    "impossible": -0.01666666666666672
+   }
+  },
+  "gpt-6.1-terra: pc-g1-plan-act minus pc-g0-incremental": {
+   "mean": 0.002849002849002802,
+   "ci": [
+    0.0,
+    0.008547008547008628
+   ],
+   "by_stratum": {
+    "easy": 0.008333333333333304,
+    "medium": 0.0,
+    "hard": 0.0,
+    "impossible": 0.0
+   }
+  },
+  "gpt-6.1-terra: pc-g2-gate-act minus pc-g0-incremental": {
+   "mean": -0.017094017094017144,
+   "ci": [
+    -0.03988603988603989,
+    -0.002849002849002802
+   ],
+   "by_stratum": {
+    "easy": -0.008333333333333415,
+    "medium": -0.050000000000000044,
+    "hard": -0.018018018018018056,
+    "impossible": 0.0
+   }
+  },
+  "pc-g0-incremental: gpt-6.1-terra minus gpt-6-luna": {
+   "mean": 0.4017094017094017,
+   "ci": [
+    0.33048433048433046,
+    0.4729344729344729
+   ]
+  }
+ },
+ "disagreement": {
+  "same_graph_two_runs": 0.05792972459639126,
+  "two_graphs_of_one_model_two_runs": 0.06695156695156695
+ },
+ "verdict": "complete"
+}

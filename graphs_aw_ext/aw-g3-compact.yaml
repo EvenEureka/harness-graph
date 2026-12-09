@@ -1,0 +1,27 @@
+name: aw-g3-compact
+description: AppWorld, incremental execution; when a prompt passes 16,000 tokens the conversation is replaced by the task head and the model's summary
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  execute:
+    type: aw_execute
+    params:
+      compact_at: 16000
+    max_visits: 8
+  compact:
+    type: aw_compact
+    max_visits: 7
+edges:
+- - docs
+  - execute
+  - next
+- - execute
+  - END
+  - done
+- - execute
+  - compact
+  - context_high
+- - compact
+  - execute
+  - next

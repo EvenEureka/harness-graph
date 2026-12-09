@@ -1,0 +1,25 @@
+name: aw-g4-review
+description: 'AppWorld, self-review: when the agent declares the task complete it is sent back once, in the same conversation, to verify every requirement'
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  execute:
+    type: aw_execute
+  review:
+    type: aw_review
+  execute2:
+    type: aw_execute
+edges:
+- - docs
+  - execute
+  - next
+- - execute
+  - review
+  - done
+- - review
+  - execute2
+  - next
+- - execute2
+  - END
+  - done

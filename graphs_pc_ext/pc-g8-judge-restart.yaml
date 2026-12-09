@@ -1,0 +1,49 @@
+name: pc-g8-judge-restart
+description: 'PlanCraft, like pc-g7, but after the diagnosis the attempt is discarded: the inventory is restored and a fresh conversation starts with only the diagnosis'
+entry: act
+nodes:
+  act:
+    type: pc_act
+    allow_impossible: true
+  judge:
+    type: pc_judge
+    max_visits: 2
+  reflect:
+    type: pc_reflect
+    go: false
+  reset:
+    type: pc_reset
+edges:
+- - act
+  - END
+  - crafted
+- - act
+  - END
+  - cap
+- - act
+  - END
+  - format
+- - act
+  - END
+  - context
+- - act
+  - judge
+  - declared
+- - judge
+  - END
+  - pass
+- - judge
+  - reflect
+  - fail
+- - judge
+  - END
+  - cap
+- - reflect
+  - reset
+  - next
+- - reflect
+  - END
+  - cap
+- - reset
+  - act
+  - next

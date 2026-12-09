@@ -1,0 +1,156 @@
+{
+ "graphs": [
+  "pc-g0-incremental",
+  "pc-g1-plan-act",
+  "pc-g2-gate-act",
+  "pc-g3-compact",
+  "pc-g4-review",
+  "pc-g5-review-fresh",
+  "pc-g6-judge-retry",
+  "pc-g7-judge-reflect",
+  "pc-g8-judge-restart"
+ ],
+ "note": "exploratory; stored runs; first three graphs and the six new ones collected on different dates",
+ "gpt-6-luna": {
+  "verdict": "complete",
+  "success_by_graph": {
+   "pc-g0-incremental": 0.584045584045584,
+   "pc-g1-plan-act": 0.6210826210826211,
+   "pc-g2-gate-act": 0.603988603988604,
+   "pc-g3-compact": 0.5868945868945868,
+   "pc-g4-review": 0.5783475783475783,
+   "pc-g5-review-fresh": 0.5811965811965812,
+   "pc-g6-judge-retry": 0.5897435897435898,
+   "pc-g7-judge-reflect": 0.5982905982905983,
+   "pc-g8-judge-restart": 0.6381766381766382
+  },
+  "three graphs, 1 labelled run(s)": {
+   "fixed_on_new_run": 0.6210826210826211,
+   "per_task_on_new_run": 0.6253561253561254,
+   "per_task_minus_fixed": 0.004273504273504258,
+   "per_task_minus_fixed_95": [
+    -0.007122507122507171,
+    0.02564102564102566
+   ],
+   "calls_fixed": 7.7407407407407405,
+   "calls_per_task": 8.079772079772079,
+   "share_of_tasks_switched": 0.07977207977207977,
+   "hindsight_per_task": 0.680911680911681,
+   "best_fixed_in_hindsight": 0.6210826210826211
+  },
+  "three graphs, 2 labelled run(s)": {
+   "fixed_on_new_run": 0.6210826210826211,
+   "per_task_on_new_run": 0.6324786324786325,
+   "per_task_minus_fixed": 0.011396011396011319,
+   "per_task_minus_fixed_95": [
+    -0.01139601139601143,
+    0.04558404558404572
+   ],
+   "calls_fixed": 7.7407407407407405,
+   "calls_per_task": 8.042735042735044,
+   "share_of_tasks_switched": 0.1168091168091168,
+   "hindsight_per_task": 0.680911680911681,
+   "best_fixed_in_hindsight": 0.6210826210826211
+  },
+  "nine graphs, 1 labelled run(s)": {
+   "fixed_on_new_run": 0.6153846153846154,
+   "per_task_on_new_run": 0.6253561253561254,
+   "per_task_minus_fixed": 0.009971509971509973,
+   "per_task_minus_fixed_95": [
+    -0.01139601139601154,
+    0.027065527065527006
+   ],
+   "calls_fixed": 9.5997150997151,
+   "calls_per_task": 9.353276353276353,
+   "share_of_tasks_switched": 0.12535612535612536,
+   "hindsight_per_task": 0.7264957264957265,
+   "best_fixed_in_hindsight": 0.6381766381766381
+  },
+  "nine graphs, 2 labelled run(s)": {
+   "fixed_on_new_run": 0.6381766381766382,
+   "per_task_on_new_run": 0.6239316239316239,
+   "per_task_minus_fixed": -0.014245014245014231,
+   "per_task_minus_fixed_95": [
+    -0.042735042735042694,
+    0.045584045584045496
+   ],
+   "calls_fixed": 9.863247863247862,
+   "calls_per_task": 9.065527065527066,
+   "share_of_tasks_switched": 0.18233618233618235,
+   "hindsight_per_task": 0.7264957264957265,
+   "best_fixed_in_hindsight": 0.6381766381766381
+  },
+  "interaction_correlation_between_runs_nine_graphs": 0.09012539138560098
+ },
+ "gpt-6.1-terra": {
+  "verdict": "complete",
+  "success_by_graph": {
+   "pc-g0-incremental": 0.9857549857549858,
+   "pc-g1-plan-act": 0.9886039886039886,
+   "pc-g2-gate-act": 0.9686609686609686,
+   "pc-g3-compact": 0.98005698005698,
+   "pc-g4-review": 0.9857549857549858,
+   "pc-g5-review-fresh": 0.9829059829059829,
+   "pc-g6-judge-retry": 0.9829059829059829,
+   "pc-g7-judge-reflect": 0.9829059829059829,
+   "pc-g8-judge-restart": 0.9886039886039886
+  },
+  "three graphs, 1 labelled run(s)": {
+   "fixed_on_new_run": 0.9857549857549857,
+   "per_task_on_new_run": 0.9857549857549857,
+   "per_task_minus_fixed": 0.0,
+   "per_task_minus_fixed_95": [
+    0.0,
+    0.0
+   ],
+   "calls_fixed": 8.51139601139601,
+   "calls_per_task": 8.51139601139601,
+   "share_of_tasks_switched": 0.0,
+   "hindsight_per_task": 0.9886039886039886,
+   "best_fixed_in_hindsight": 0.9886039886039886
+  },
+  "three graphs, 2 labelled run(s)": {
+   "fixed_on_new_run": 0.9829059829059829,
+   "per_task_on_new_run": 0.9829059829059829,
+   "per_task_minus_fixed": 0.0,
+   "per_task_minus_fixed_95": [
+    0.0,
+    0.0
+   ],
+   "calls_fixed": 8.384615384615385,
+   "calls_per_task": 8.384615384615385,
+   "share_of_tasks_switched": 0.0,
+   "hindsight_per_task": 0.9886039886039886,
+   "best_fixed_in_hindsight": 0.9886039886039886
+  },
+  "nine graphs, 1 labelled run(s)": {
+   "fixed_on_new_run": 0.9857549857549857,
+   "per_task_on_new_run": 0.9857549857549857,
+   "per_task_minus_fixed": 0.0,
+   "per_task_minus_fixed_95": [
+    0.0,
+    0.0
+   ],
+   "calls_fixed": 8.668091168091168,
+   "calls_per_task": 8.668091168091168,
+   "share_of_tasks_switched": 0.0,
+   "hindsight_per_task": 0.9914529914529915,
+   "best_fixed_in_hindsight": 0.9886039886039886
+  },
+  "nine graphs, 2 labelled run(s)": {
+   "fixed_on_new_run": 0.9829059829059829,
+   "per_task_on_new_run": 0.9829059829059829,
+   "per_task_minus_fixed": 0.0,
+   "per_task_minus_fixed_95": [
+    0.0,
+    0.0
+   ],
+   "calls_fixed": 8.698005698005698,
+   "calls_per_task": 8.698005698005698,
+   "share_of_tasks_switched": 0.0,
+   "hindsight_per_task": 0.9914529914529915,
+   "best_fixed_in_hindsight": 0.9886039886039886
+  },
+  "interaction_correlation_between_runs_nine_graphs": 0.26630838359904213
+ }
+}

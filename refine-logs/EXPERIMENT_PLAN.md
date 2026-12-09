@@ -1128,3 +1128,103 @@ unchanged; the smoke is repeated with two runs per cell to exercise concurrency,
   including reasoning (1,024 nominal plus 2,048 adapter headroom), the same in every arm; recipe-search text for three
   items differs between the two model processes in the order of an ingredient list. Calls, tokens and USD are
   summarized overall, not per stratum. The code is left as run.
+
+## Nine-graph extension on AppWorld and PlanCraft (PI decision 2026-12-08; written before any model call of the extension)
+
+**Why.** The heat map shows nine hand-designed graphs on SWE-smith and three on each of the other two benchmarks. The
+PI asked for the same breadth of graph structures on all three. This is a descriptive panel: no pass/fail rule, no
+selection of graphs after the fact; every graph listed here is reported.
+
+**What does not transfer.** SWE-smith's check node runs the task's tests. AppWorld and PlanCraft have no tests the
+harness can run, and the benchmark grader is not given to any node. The check rows therefore use a model judge (the
+same model as the agent, in a fresh conversation, no tools, no grader output). "Reproduce the bug first" has no
+counterpart; each benchmark keeps its own third graph from the first panel in that row (AppWorld: whole program,
+rewrite; PlanCraft: feasibility gate).
+
+**Graphs (six new per benchmark; the three of the first panel are not run again).** A run "ends on its own" when the
+agent calls `complete_task` (AppWorld) or declares the target impossible (PlanCraft; crafting the target is reported
+by the environment and ends every graph at once).
+
+| Row | Nodes | Edges |
+|---|---|---|
+| Summarize long context | `act`, `compact` | `act` –context_high→ `compact` (the last prompt exceeded the threshold) –next→ `act`; `compact` = one call writes a summary, the conversation is replaced by the task head, the summary and (PlanCraft) the current inventory. Threshold 16,000 prompt tokens on AppWorld (the SWE-smith value), 3,000 on PlanCraft (first prompt about 1,100 tokens); both set from stored prompt sizes, before any outcome of these graphs |
+| Self-review | `act`, `review` | `act` –ends on its own→ `review` (one message in the same conversation: verify each requirement, then finish again) –next→ `act2` → END |
+| Self-review, fresh context | `act`, `compact`, `review` | as above, but `compact` replaces the conversation by a summary before `review` |
+| Judge check, retry | `act`, `judge` | `act` –ends on its own→ `judge`; `judge` –pass→ END; –fail→ `act` with the judge's reasons, at most twice (third visit of `act` allowed, a fourth ends the run) |
+| Judge check, find cause, retry | + `reflect` | `judge` –fail→ `reflect` (one call: diagnosis, at most 6 sentences) –next→ `act` |
+| Judge check, find cause, restart | + `reset` | `reflect` –next→ `reset` (a fresh task world or environment and a fresh conversation that holds only the diagnosis) –next→ `act` |
+
+All model calls of every node, the judge included, count against the same call cap (AppWorld 50, PlanCraft 30) and
+are in the cost. A judge reply without a parsable verdict counts as pass and is counted in the record. On AppWorld a
+world keeps accepting calls after `complete_task`; a later `complete_task` replaces the stored answer (checked in the
+package source and with a no-model probe), so a run that is sent back is graded on its last state. After a send-back
+the harness cannot read a second completion from the world's flag (it stays set), so it treats an executed block that
+contains `complete_task(` and did not raise as the new completion. On PlanCraft a send-back withdraws the declaration;
+the final declaration state is the graded one.
+
+**Panel.** PlanCraft: 6 graphs × 117 tasks × 3 runs × 2 models (4,212 new episodes), same prompt file, caps and models
+as the first panel. AppWorld: 6 graphs × 417 Test-Challenge tasks × 2 runs (runs 0 and 1) × 2 models (10,008 new
+episodes); two runs instead of three to stay inside the spend ceiling. Read-out: success per graph by the benchmark's
+difficulty levels and overall, mean tokens and cost; paired difference of each new graph to the incremental graph of
+the first panel on the same tasks and run indices, task bootstrap (AppWorld: scenario clusters, as before). The first
+panel ran earlier, so the comparison is across two collection dates with the same model ids.
+
+**Spend.** Hard caps: PlanCraft $3 (luna) + $12 (terra); AppWorld $20 (luna) + $170 (terra). Smoke gate first: every
+new graph on 4 tasks with luna (cap $0.5 per benchmark), records read for path, send-backs, judge verdict parsing and
+grading before the panels start. Ledger: `data/aw/api_ledger.json` (about $102 spent of the $400 ceiling before this).
+
+### Nine-graph extension: corrections after the implementation check (Codex thread 01a253fd, 2026-12-08; before any panel run)
+
+- **AppWorld completion after a send-back (blocking, fixed).** Reading a new completion from the text of the executed
+  block was wrong in both directions. The worker now has two operations: `reopen` sets the task record back to active
+  and keeps the earlier status and answer; `restore` puts them back. A send-back calls `reopen`, so the world's own
+  flag reports the next real `complete_task` call; a run that is sent back and stops before a new completion is closed
+  after `restore`, so its earlier completion stands (as a patch stands on SWE-smith when a retry runs out of calls).
+  Checked on a real world without a model: a comment that contains `complete_task(` does not count, a completion
+  followed by an exception does, and `restore` brings back status and answer.
+- The token cap of the first panel (`--total-tokens 200000`) is passed on every AppWorld start of the extension.
+- PlanCraft: the stored transcript starts with the original first observation after a compaction; the send-back test
+  now declares first and then runs into the cap; the test fixture uses the train split.
+- `aw_run.py` takes either `--out` or `--out-dir` with `--name`.
+- No new node receives grader output or the task label; the three graphs of the first panels do not enter any new path.
+- Wording the report carries: the rows are analogous, not identical harnesses (same-model transcript judge without
+  tools instead of executed tests; unparsed verdicts pass; PlanCraft reviews only `impossible` declarations); at most
+  two judged send-backs and the third attempt is scored without another judge (SWE-smith allows three checks); a
+  "fresh" conversation keeps the task head (AppWorld: also the shell) and a restart keeps the head plus the diagnosis;
+  PlanCraft compacts at 3,000 tokens without a compaction limit; differences to the first panel pair tasks across two
+  collection dates, identical run indices are not identical random draws, and the intervals do not cover drift of the
+  hosted models.
+- Spend caps before the panels: PlanCraft $5 (luna) and $15 (terra), raised from $3 and $12 because the smoke showed up
+  to twice the calls of the incremental graph; AppWorld unchanged.
+
+PlanCraft smoke (8 tasks, 6 graphs, luna, $0.02): every path, the judge verdicts (11 ACCEPT, 3 REJECT, none unparsed),
+one restart and five fresh-context reviews were read in the records; compaction did not fire on these short runs.
+
+AppWorld smoke (4 tasks, 6 graphs, luna, $0.07, after the fix): 24 records scored, no engine error; paths, reopen and
+restore, judge verdicts (7 COMPLETED, 14 NOT_COMPLETED, none unparsed) and six restarts were read in the records.
+Panels started 2026-12-08 12:45 ET: PlanCraft `results/raw/pc_ext/`, AppWorld `results/raw/aw_ext/`.
+
+### Nine-graph extension: result (2026-12-08; numbers checked by Codex, thread 01a253fd)
+
+All four panels are complete: 5,004 scored AppWorld runs and 2,106 scored PlanCraft runs per model, one scored record per
+cell. Spend: PlanCraft $1.50 (luna) + $5.24 (terra); AppWorld $15.80 + $116.39; smokes $0.09. Analysis
+`scripts/ext_analysis.py` -> `results/summary/ext_panel.json`. Codex recomputed every success rate, paired difference
+and interval from the raw files and found no difference.
+
+- AppWorld: no added graph shows a detectable improvement over incremental. Largest positive estimate: luna self-review
+  +2.9 [-0.1, 5.9], 25.7% more calls. Judge + find cause + restart: -21.0 [-25.8, -16.2] (luna), -21.6 [-26.6, -16.7]
+  (terra); 355 of 451 and 227 of 339 restarted runs end on the token cap; all 251 runs with no model call after the last
+  reset fail. Discarded worlds are not graded, so the loss is not attributed to false rejections alone. Terra compaction
+  -5.4 [-8.5, -2.5]. Difficulty 1 on matched runs: incremental 79.2% vs judge-and-retry 71.5% (luna), 91.7% vs 83.3% (terra).
+- PlanCraft: terra 96.9-98.9% on all nine graphs. Luna: judge + find cause + restart +5.4 [1.1, 10.0] at 9.9 vs 6.7 calls
+  (one of six comparisons, no multiplicity correction); the other five between -0.6 and +1.4.
+
+Deviations and corrections:
+1. Seven cells (two PlanCraft luna, five AppWorld luna) first ended as engine errors because the provider's content
+   filter rejected a request; they were rerun by resubmitting the same command. Failed records stay in the files.
+2. `runs_sent_back` in the first version of the analysis required a second judge visit on the judge-and-retry graph and
+   undercounted (41.0% -> 57.3% luna, 30.1% -> 39.1% terra on AppWorld); it now counts re-entry into execution.
+3. The file cost in `ext_panel.json` sums scored runs only and is labelled so.
+4. Exploratory addition after the results (proposed in the claim audit, refine-logs/REVIEW_TOPOLOGY_CLAIMS_20261208.md):
+   `scripts/pc_ext_selector.py`, per-task choice over all nine PlanCraft graphs on stored runs. Luna: hindsight 72.6% vs
+   best fixed 63.8%; choice on a new run -1.4 [-4.3, 4.6] with two labelled runs, +1.0 [-1.1, 2.7] with one.

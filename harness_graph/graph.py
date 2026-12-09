@@ -54,7 +54,7 @@ NODE_TYPES: dict[str, NodeType] = {t.name: t for t in [
         doc="Replace the conversation with a model-written summary and the current diff."),
     # AppWorld (second benchmark): the agent writes Python that calls app APIs; there is no repository and no test
     _nt("aw_docs", ["next"], doc="One model call that names the APIs whose documentation it wants; the harness adds it."),
-    _nt("aw_execute", ["done"], writes=["work"],
+    _nt("aw_execute", ["done"], writes=["work"], params=["compact_at"],
         doc="Model-in-the-loop segment: one piece of code per step, its output comes back, until the task is declared complete."),
     _nt("aw_plan", ["next"], writes=["plan"], doc="One model call that writes the operations and their dependencies."),
     _nt("aw_write", ["next"], writes=["program"], doc="One model call that writes one complete program for the whole task."),
@@ -62,6 +62,14 @@ NODE_TYPES: dict[str, NodeType] = {t.name: t for t in [
         doc="Run the program in the task world; 'error' when its execution raised."),
     _nt("aw_rewrite", ["next"], reads=["feedback"], writes=["program"],
         doc="One model call that rewrites the whole program after an execution error; the world keeps earlier effects."),
+    # nine-graph extension (2026-12-08): no test exists here, so the check is a model judge that sees no grader output
+    _nt("aw_compact", ["next"], doc="Replace the conversation with the task head and a model-written summary."),
+    _nt("aw_review", ["next"], doc="Reopen a run that declared completion: one message asks the agent to verify each requirement."),
+    _nt("aw_judge", ["pass", "fail"], reads=["work"], writes=["feedback"],
+        doc="One model call in a fresh conversation reads the task and the transcript; 'fail' reopens the run with its reasons."),
+    _nt("aw_reflect", ["next"], reads=["feedback"], writes=["lesson"], doc="One model call that diagnoses a rejected run."),
+    _nt("aw_reset", ["next"], reads=["feedback"],
+        doc="Discard the attempt: a fresh task world and a fresh conversation that carries only the diagnosis."),
 ]}
 ACTING = ("agent", "aw_execute", "aw_run")          # node types that can change the thing being graded
 
@@ -93,6 +101,8 @@ class Node:
                 out.append("context_high")       # the prompt grew past the threshold
             if "edit_by" in self.params:
                 out.append("stalled")            # this many steps and still no change to the repository
+        if self.type == "aw_execute" and "compact_at" in self.params:
+            out.append("context_high")
         return tuple(out)
 
     @property

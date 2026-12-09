@@ -171,7 +171,7 @@ caps = [("agent tasks graded by execution", "tasks split by repository"), ("node
 for cx, (l1, l2) in zip(CX, caps):
     T(cx, 7.4, l1, fontsize=6.4, color=MUTED)
     T(cx, 5.3, l2, fontsize=6.4, color=MUTED)
-foot = "29,049 SWE-smith trajectories · 7,506 AppWorld runs" + (" · PlanCraft: 2,106 runs" if a.benchmarks == 3 else "") + " · paired differences with 95% bootstrap intervals"
+foot = "29,049 SWE-smith trajectories · 17,514 AppWorld runs" + (" · PlanCraft: 6,318 runs" if a.benchmarks == 3 else "") + " · paired differences with 95% bootstrap intervals"
 T(57.5, 1.6, foot, fontsize=6.6, color=MUTED)
 for ext in ("pdf", "png"):
     fig.savefig(ROOT / "report" / "figures" / f"fig3_study_overview.{ext}", dpi=260, bbox_inches="tight", facecolor="white")

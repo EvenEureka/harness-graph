@@ -134,11 +134,53 @@
    "files": [
     "results/raw/pc/gpt-6.1-terra.jsonl"
    ]
+  },
+  {
+   "name": "Nine-graph extension smokes (PlanCraft and AppWorld)",
+   "allowance": 2.0,
+   "state": "closed",
+   "files": [
+    "results/raw/pc_ext_smoke",
+    "results/raw/aw_ext_smoke2"
+   ]
+  },
+  {
+   "name": "Nine-graph extension, PlanCraft, gpt-6-luna, 6 graphs x 117 tasks x 3 runs",
+   "allowance": 5.0,
+   "state": "closed",
+   "files": [
+    "results/raw/pc_ext/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "Nine-graph extension, PlanCraft, gpt-6.1-terra, 6 graphs x 117 tasks x 3 runs",
+   "allowance": 15.0,
+   "state": "closed",
+   "files": [
+    "results/raw/pc_ext/gpt-6.1-terra.jsonl"
+   ]
+  },
+  {
+   "name": "Nine-graph extension, AppWorld, gpt-6-luna, 6 graphs x 417 tasks x 2 runs",
+   "allowance": 20.0,
+   "state": "closed",
+   "files": [
+    "results/raw/aw_ext/gpt-6-luna.jsonl"
+   ]
+  },
+  {
+   "name": "Nine-graph extension, AppWorld, gpt-6.1-terra, 6 graphs x 417 tasks x 2 runs",
+   "allowance": 170.0,
+   "state": "closed",
+   "files": [
+    "results/raw/aw_ext/gpt-6.1-terra.jsonl"
+   ]
   }
  ],
  "notes": [
   "2026-11-27: the PI withdrew Panel S (gpt-6.2-sol) and the Test-Normal selector; neither was run.",
   "2026-12-07: the PI added PlanCraft as a third agent benchmark (four items, $79 in all); protocol in refine-logs/EXPERIMENT_PLAN.md.",
-  "2026-12-08: the first PlanCraft smokes and panels ($3.69) are discarded: the environment edits the inventory dict it is given and concurrent episodes of one task shared it; fixed by copying per episode, with a check at the end of each start."
+  "2026-12-08: the first PlanCraft smokes and panels ($3.69) are discarded: the environment edits the inventory dict it is given and concurrent episodes of one task shared it; fixed by copying per episode, with a check at the end of each start.",
+  "2026-12-08: the PI added the nine-graph extension on AppWorld and PlanCraft (spent $1.50 + $5.24 PlanCraft, $15.80 + $116.39 AppWorld, $0.09 smokes); protocol in refine-logs/EXPERIMENT_PLAN.md."
  ]
 }

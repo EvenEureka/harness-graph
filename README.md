@@ -7,7 +7,7 @@ Project page: <https://eveneureka.github.io/harness-graph/> · Technical report:
 - We evaluate three increasingly adaptive forms of harness-graph optimization (static graph search, pre-run per-task
   routing, mid-run trajectory switching) under one out-of-sample rule: every graph choice is scored on tasks,
   repositories or runs that did not inform it.
-- Across 29,049 SWE-smith trajectories, 7,506 AppWorld runs and 2,106 PlanCraft runs, single-model graph adaptation shows no detectable gain
+- Across 29,049 SWE-smith trajectories, 17,514 AppWorld runs and 6,318 PlanCraft runs, the tested within-model graph-selection procedures show no detectable gain
   in repair or task success over simple fixed baselines such as a two-node check-and-retry loop.
 - Large measured gains come from other design choices: executed-test feedback, call budget, selection and escalation
   across models, and ending a run once a check passes.

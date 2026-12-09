@@ -144,48 +144,99 @@ def heat(ax, M, rows, cols, title, ylab=True, sep=None, bold_rows=(), pad=6):
 
 rows = [n for _, n in GRAPHS]
 check_rows = {n for g, n in GRAPHS if g in CHECK}
-cols = REPOS + ["All"] + REPOS + ["All"]
-NUM["fig7_swe"] = {"source": "results/raw/confirm_visible, confirm_hidden", "rows": rows, "columns": cols, "tasks_per_repository": 9}
+
+
+def swe_levels():
+    """Difficulty of a SWE-smith task from its planted bug alone (fixed before any outcome was read):
+    easy = one file and at most 8 changed lines, medium = one file and more, hard = two or more files."""
+    lev = {}
+    for line in open(ROOT / "data" / "confirm_tasks.jsonl"):
+        t = json.loads(line)
+        body = t["bug_patch"].splitlines()
+        files = sum(x.startswith("diff --git") for x in body)
+        lines = sum((x.startswith("+") or x.startswith("-")) and not x.startswith(("+++", "---")) for x in body)
+        lev[t["instance_id"]] = "Hard" if files >= 2 else ("Easy" if lines <= 8 else "Medium")
+    return lev
+
+
+LEV = swe_levels()
+LEVELS = ["Easy", "Medium", "Hard"]
+cols = LEVELS + ["All"] + LEVELS + ["All"]
+NUM["fig7_swe"] = {"source": "results/raw/confirm_visible, confirm_hidden; levels from data/confirm_tasks.jsonl (bug patch)", "rows": rows, "columns": cols,
+                   "levels": "easy: one file, at most 8 changed lines; medium: one file, more than 8; hard: two or more files",
+                   "tasks_per_level": {k: sum(v == k for v in LEV.values()) for k in LEVELS}}
 _pc = ROOT / "results" / "summary" / "pc_panel.json"                      # PlanCraft panels are drawn only from a complete, analysed panel
 PCJ = json.loads(_pc.read_text()) if _pc.exists() else {}
 PC = PCJ.get("verdict") == "complete"
-fig = plt.figure(figsize=(11.4, 11.6 if PC else 9.6))
-gs = fig.add_gridspec(4 if PC else 3, 2, height_ratios=[9, 9, 3.4, 3.4] if PC else [9, 9, 3.4], hspace=0.7, wspace=0.55)
+PCG = [("pc-g0-incremental", "Incremental"), ("pc-g1-plan-act", "Plan, then act"), ("pc-g2-gate-act", "Feasibility gate, then act")]
+# The nine-graph extension (scripts/ext_analysis.py): rows of the same family sit on the same line in all three panels.
+_ext = ROOT / "results" / "summary" / "ext_panel.json"
+EXT = json.loads(_ext.read_text()) if _ext.exists() else {}
+AW9 = ["aw-g0-incremental", "aw-g1-plan-execute", "aw-g2-program-rewrite", "aw-g3-compact", "aw-g4-review", "aw-g5-review-fresh",
+       "aw-g6-judge-retry", "aw-g7-judge-reflect", "aw-g8-judge-restart"]
+PC9 = ["pc-g0-incremental", "pc-g1-plan-act", "pc-g2-gate-act", "pc-g3-compact", "pc-g4-review", "pc-g5-review-fresh",
+       "pc-g6-judge-retry", "pc-g7-judge-reflect", "pc-g8-judge-restart"]
+NINE = EXT.get("verdict") == "complete"
+FAM = ["Plain loop", "Plan first", "Third graph (see caption)", "Summarize long context", "Self-review", "Self-review, fresh context",
+       "Check, retry", "Check, find cause, retry", "Check, find cause, restart"]
+
+
+def ext_matrix(bench, m, graphs, levels):
+    G = EXT[bench][m]["graphs"]
+    return np.array([[G[g]["by_level"][l] for l in levels] + [G[g]["success"]] if g in G else [np.nan] * (len(levels) + 1) for g in graphs])
+
+
+fig = plt.figure(figsize=(11.4, 9.0 if NINE else 9.4))
+outer = fig.add_gridspec(2, 1, hspace=0.42 if NINE else 0.36)
+NUM["fig7_aw"] = {"source": "results/raw/aw_challenge" + (", results/raw/aw_ext via results/summary/ext_panel.json" if NINE else ""), "rows": AW9 if NINE else [n for _, n in AWG],
+                  "columns": LEVELS + ["All"], "levels": "AppWorld difficulty 1, 2, 3"}
+NUM["fig7_plancraft"] = {"source": "results/raw/pc" + (", results/raw/pc_ext via results/summary/ext_panel.json" if NINE else ""), "rows": PC9 if NINE else [n for _, n in PCG],
+                         "columns": LEVELS + ["All"], "levels": "PlanCraft strata; All also counts the impossible tasks"}
 for mi, (m, mname) in enumerate(MODELS):
+    if NINE:
+        gs = outer[mi].subgridspec(1, 3, width_ratios=[8, 4, 4], wspace=0.1)
+    else:
+        gs = outer[mi].subgridspec(2, 2, width_ratios=[8, 4], wspace=0.62, hspace=0.75) if PC else outer[mi].subgridspec(1, 2, width_ratios=[8, 4], wspace=0.62)
     M = np.full((len(GRAPHS), len(cols)), np.nan)
     for ci, cond in enumerate(("confirm_visible", "confirm_hidden")):
         res, _, repo = SWE[(cond, m)]
         for gi, (g, _) in enumerate(GRAPHS):
-            for ri, rp in enumerate(REPOS):
-                M[gi, ci * 10 + ri] = cell(res, repo, g, rp)
-            M[gi, ci * 10 + 9] = cell(res, repo, g)
+            for li, lv in enumerate(LEVELS):
+                v = [np.mean(x) for t, x in res[g].items() if LEV[t] == lv]
+                M[gi, ci * 4 + li] = float(np.mean(v)) if v else np.nan
+            M[gi, ci * 4 + 3] = cell(res, repo, g)
     NUM["fig7_swe"][m] = [[None if np.isnan(v) else round(100 * v, 1) for v in row] for row in M]
-    ax = fig.add_subplot(gs[mi, :])
-    heat(ax, M, rows, cols, f"({'ab'[mi]}) SWE-smith bug repair, {mname}: share of tasks repaired (%)", sep=(9, 10, 19), bold_rows=check_rows, pad=22)
-    ax.text(4.5, -0.72, "tests visible to the agent", ha="center", fontsize=9.2)
-    ax.text(14.5, -0.72, "tests hidden from the agent", ha="center", fontsize=9.2)
-NUM["fig7_aw"] = {"source": "results/raw/aw_challenge", "rows": [n for _, n in AWG], "columns": ["Level 1", "Level 2", "Level 3", "All"]}
-for mi, (m, mname) in enumerate(MODELS):
+    ax = fig.add_subplot(gs[0, 0] if NINE else gs[:, 0])
+    if NINE:
+        heat(ax, M, FAM, cols, f"({'ad'[mi]}) SWE-smith, {('small', 'large')[mi]} model: repaired (%)", sep=(3, 4, 7), bold_rows=set(FAM[6:]), pad=22)
+        ax.text(1.5, -0.72, "tests visible", ha="center", fontsize=9.2)
+        ax.text(5.5, -0.72, "tests hidden", ha="center", fontsize=9.2)
+        for bi, (bench, graphs, levels, word, tag) in enumerate((("appworld", AW9, ["1", "2", "3"], "completed", "be"), ("plancraft", PC9, ["easy", "medium", "hard"], "solved", "cf"))):
+            M = ext_matrix(bench, m, graphs, levels)
+            NUM["fig7_aw" if bench == "appworld" else "fig7_plancraft"][m] = [[None if np.isnan(v) else round(100 * v, 1) for v in row] for row in M]
+            ax = fig.add_subplot(gs[0, 1 + bi])
+            heat(ax, M, FAM, LEVELS + ["All"], f"({tag[mi]}) {'AppWorld' if bench == 'appworld' else 'PlanCraft'}: {word} (%)", ylab=False, sep=(3,), pad=22)
+            ax.text(1.5, -0.72, "check = model judge", ha="center", fontsize=9.2)
+        continue
+    heat(ax, M, rows, cols, f"({'ad'[mi]}) SWE-smith bug repair, {mname}: repaired (%)", sep=(3, 4, 7), bold_rows=check_rows, pad=22)
+    ax.text(1.5, -0.72, "tests visible to the agent", ha="center", fontsize=9.2)
+    ax.text(5.5, -0.72, "tests hidden from the agent", ha="center", fontsize=9.2)
     y, _, _, diff = AW[m]
     M = np.array([[np.mean([v for (t, r), v in y[g].items() if d is None or diff[t] == d]) for d in (1, 2, 3, None)] for g, _ in AWG])
     NUM["fig7_aw"][m] = [[round(100 * v, 1) for v in row] for row in M]
-    ax = fig.add_subplot(gs[2, mi])
-    heat(ax, M, [n for _, n in AWG], ["Level 1", "Level 2", "Level 3", "All"], f"({'cd'[mi]}) AppWorld, {m}: completed (%)", sep=(3,))
-if PC:
-    PCG = [("pc-g0-incremental", "Incremental"), ("pc-g1-plan-act", "Plan, then act"), ("pc-g2-gate-act", "Feasibility gate, then act")]
-    PCS = ["easy", "medium", "hard", "impossible"]
-    NUM["fig7_plancraft"] = {"source": "results/raw/pc", "rows": [n for _, n in PCG], "columns": ["Easy", "Medium", "Hard", "Impossible", "All"]}
-    for mi, (m, mname) in enumerate(MODELS):
+    ax = fig.add_subplot(gs[0, 1])
+    heat(ax, M, [n for _, n in AWG], LEVELS + ["All"], f"({'be'[mi]}) AppWorld: completed", sep=(3,))
+    if PC:
         acc = defaultdict(list)
         for line in open(RAW / "pc" / f"{m}.jsonl"):
             r = json.loads(line)
             if r["status"] == "ok":
                 acc[(r["graph"], r["task"]["stratum"])].append(float(r["resolved"])); acc[(r["graph"], None)].append(float(r["resolved"]))
-        M = np.array([[np.mean(acc[(g, d)]) for d in PCS + [None]] for g, _ in PCG])
+        M = np.array([[np.mean(acc[(g, d)]) for d in ("easy", "medium", "hard", None)] for g, _ in PCG])
         NUM["fig7_plancraft"][m] = [[round(100 * v, 1) for v in row] for row in M]
-        ax = fig.add_subplot(gs[3, mi])
-        heat(ax, M, [n for _, n in PCG], ["Easy", "Medium", "Hard", "Impossible", "All"], f"({'ef'[mi]}) PlanCraft, {m}: solved (%)", sep=(4,))
-cax = fig.add_axes([0.92, 0.42 if PC else 0.36, 0.012, 0.45 if PC else 0.5])
+        ax = fig.add_subplot(gs[1, 1])
+        heat(ax, M, [n for _, n in PCG], LEVELS + ["All"], f"({'cf'[mi]}) PlanCraft: solved", sep=(3,))
+cax = fig.add_axes([0.925, 0.3, 0.012, 0.4])
 cb = fig.colorbar(plt.cm.ScalarMappable(cmap=CMAP, norm=plt.Normalize(0, 100)), cax=cax)
 cb.outline.set_visible(False)
 cb.ax.tick_params(length=0, labelsize=8.5)

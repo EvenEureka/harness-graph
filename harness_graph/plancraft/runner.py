@@ -25,6 +25,30 @@ PLAN_GO = "Now carry out the plan. Reply with one action per message."
 ASSESS_ASK = ("First decide whether the target can be crafted from this inventory. In this phase you may only use `think: <thought>` and "
               "`search: <recipe name>`. When you have decided, reply with exactly `verdict: FEASIBLE` or `verdict: IMPOSSIBLE`.")
 ASSESS_GO = "The target was judged feasible. Craft it now, one action per message. The `impossible` action is no longer available."
+# nine-graph extension (EXPERIMENT_PLAN.md, 2026-12-08)
+COMPACT = ("The conversation is getting long and will be replaced by your summary. Write that summary now, for yourself: (1) the recipes "
+           "you found, (2) what you crafted or moved and why, (3) what remains to be done. At most 12 lines. Do not output an action in this message.")
+COMPACTED = "Summary of your work so far:\n{summary}\n\nCurrent state:\n{obs}\n\nGo on, one action per message."
+REVIEW = ("Review phase: your `impossible` answer is not final yet. Re-read the target, look up its recipe with `search` if you have not, and "
+          "check each ingredient against the inventory, including ingredients you could craft or smelt first. Then either craft the target "
+          "or reply `impossible: <reason>` again.")
+JUDGE = """You are auditing a finished run of an agent in a crafting game. The agent had to craft the target from the inventory, or declare the task impossible when the target cannot be crafted from it.
+
+First observation given to the agent:
+{obs}
+
+Transcript of the run (the agent's messages and the environment's replies):
+{transcript}
+
+The agent ended the run by declaring the task impossible. Decide whether the transcript supports that: the agent looked up the recipe, and some required ingredient is missing from the inventory and cannot be crafted or smelted from it.
+
+Reply with one or two sentences of reasons and then a last line that is exactly `verdict: ACCEPT` or `verdict: REJECT`."""
+JUDGE_FAILED = "An automatic review of your answer did not accept it.\n\n{feedback}\n\nGo on: craft the target, or reply `impossible: <reason>` again if it really cannot be crafted."
+REFLECT = ("Before acting again, diagnose the failure in at most 6 sentences: what in your approach was wrong, and what you will do "
+           "differently. Do not output an action in this message.")
+REFLECT_GO = "Go on, one action per message."
+RESET = ("A previous attempt at this task was stopped and discarded. The inventory is back in its original state.\n\n"
+         "What went wrong in that attempt:\n{lesson}")
 
 
 @dataclass
@@ -70,22 +94,82 @@ def episode_id(model, graph, task, run):
 
 
 async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget, affinity: int = 0) -> dict:
-    env = PlancraftEnvironment(copy.deepcopy(example.slotted_inventory), resolution="high")     # the environment edits the dict it is given
-    obs = env.step()
-    msgs = [prompt["system"], *prompt["example"], {"role": "user", "content": target_and_inventory_to_text_obs(example.target, obs["inventory"])}]
+    W = {"env": PlancraftEnvironment(copy.deepcopy(example.slotted_inventory), resolution="high")}     # the environment edits the dict it is given
+    obs = W["env"].step()
+    first_obs = target_and_inventory_to_text_obs(example.target, obs["inventory"])
+    msgs = [prompt["system"], *prompt["example"], {"role": "user", "content": first_obs}]
     n0 = len(msgs)
-    S = {"calls": 0, "pt": 0, "ct": 0, "cached": 0, "reason": 0, "usd": 0.0, "fmt": 0, "crafted": False, "declared": False, "path": []}
+    S = {"calls": 0, "pt": 0, "ct": 0, "cached": 0, "reason": 0, "usd": 0.0, "fmt": 0, "crafted": False, "declared": False, "path": [],
+         "last_pt": 0, "obs": first_obs, "log": [], "compactions": 0, "judge": [], "resets": 0, "feedback": "", "lesson": ""}
     edges = {(s, o): t for s, t, o in graph["edges"]}
+
+    def count(c):
+        S["calls"] += 1; S["pt"] += c.prompt_tokens; S["ct"] += c.completion_tokens; S["cached"] += c.cached_tokens
+        S["reason"] += c.reasoning_tokens; S["usd"] += c.cost_usd
 
     async def ask():
         c = await llm.chat(msgs, max_tokens=budget.max_tokens, affinity=affinity)
-        S["calls"] += 1; S["pt"] += c.prompt_tokens; S["ct"] += c.completion_tokens; S["cached"] += c.cached_tokens
-        S["reason"] += c.reasoning_tokens; S["usd"] += c.cost_usd
+        count(c)
+        S["last_pt"] = c.prompt_tokens
         msgs.append({"role": "assistant", "content": c.text})
+        S["log"].append(msgs[-1])
         return c.text
 
     def say(text):
         msgs.append({"role": "user", "content": text})
+        S["log"].append(msgs[-1])
+
+    def capped():
+        return S["calls"] >= budget.model_calls
+
+    async def compact(spec):
+        if capped():
+            return "cap"
+        say(COMPACT)
+        summary = await ask()
+        S["last_pt"] = 0                                     # the size of the replaced conversation does not trigger again
+        msgs[:] = msgs[:n0 - 1]
+        say(COMPACTED.format(summary=summary, obs=S["obs"]))
+        S["compactions"] += 1
+        return "next"
+
+    async def review(spec):
+        S["declared"] = False                                # the declaration is withdrawn until the agent repeats it
+        say(REVIEW)
+        return "next"
+
+    async def judge(spec):
+        if capped():
+            return "cap"
+        body = "\n\n".join(("AGENT" if m["role"] == "assistant" else "ENVIRONMENT") + ":\n" + m["content"] for m in msgs[n0:])
+        c = await llm.chat([{"role": "user", "content": JUDGE.format(obs=first_obs, transcript=body[-24000:])}], max_tokens=budget.max_tokens, affinity=affinity)
+        count(c)
+        v = re.findall(r"verdict:\s*`?(ACCEPT|REJECT)", c.text)
+        S["judge"].append({"verdict": v[-1] if v else "UNPARSED", "text": c.text[:1500]})
+        if not v or v[-1] == "ACCEPT":
+            return "pass"
+        S["feedback"] = re.sub(r"\n?\s*verdict:.*$", "", c.text, flags=re.S).strip()[:1200]
+        S["declared"] = False
+        say(JUDGE_FAILED.format(feedback=S["feedback"]))
+        return "fail"
+
+    async def reflect(spec):
+        if capped():
+            return "cap"
+        say(REFLECT)
+        S["lesson"] = await ask()
+        if spec.get("go", True):
+            say(REFLECT_GO)
+        return "next"
+
+    async def reset(spec):
+        W["env"] = PlancraftEnvironment(copy.deepcopy(example.slotted_inventory), resolution="high")
+        W["env"].step()
+        S["obs"] = first_obs
+        msgs[:] = msgs[:n0]
+        say(RESET.format(lesson=S["lesson"] or S["feedback"]))
+        S["resets"] += 1
+        return "next"
 
     async def plan(spec):
         say(PLAN_ASK)
@@ -119,7 +203,11 @@ async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget,
 
     async def act(spec):
         allowed = [a for a in ACTIONS if a != "impossible" or spec.get("allow_impossible", True)]
+        threshold = spec.get("compact_at")
         while S["calls"] < budget.model_calls:
+            if threshold and S["last_pt"] > threshold:
+                S["last_pt"] = 0
+                return "context_high"
             text = await ask()
             a = first_action(text, allowed)
             if a is None:
@@ -142,19 +230,25 @@ async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget,
                 if parsed is None or isinstance(parsed, (str, StopAction)):
                     say(parsed if isinstance(parsed, str) else f"Format Error. Correct format: {(MOVE if name == 'move' else SMELT).prompt_format_example}")
                     continue
-                o = env.step(parsed)
+                o = W["env"].step(parsed)
                 if crafted(o["inventory"], example.target):
                     S["crafted"] = True
                     return "crafted"
-                say(target_and_inventory_to_text_obs(example.target, o["inventory"]))
+                S["obs"] = target_and_inventory_to_text_obs(example.target, o["inventory"])
+                say(S["obs"])
         return "cap"
 
-    run_node = {"pc_plan": plan, "pc_assess": assess, "pc_act": act}
-    node, outcome, status, error = graph["entry"], None, "ok", ""
+    run_node = {"pc_plan": plan, "pc_assess": assess, "pc_act": act, "pc_compact": compact, "pc_review": review, "pc_judge": judge,
+                "pc_reflect": reflect, "pc_reset": reset}
+    node, outcome, status, error, visits = graph["entry"], None, "ok", "", {}
     try:
         while node != "END":
-            S["path"].append(node)
             spec = graph["nodes"][node]
+            if visits.get(node, 0) >= spec.get("max_visits", 10 ** 6):
+                outcome = "visit_cap"
+                break
+            visits[node] = visits.get(node, 0) + 1
+            S["path"].append(node)
             outcome = await run_node[spec["type"]](spec)
             node = edges[(node, outcome)]
     except SpendCapReached as e:
@@ -167,4 +261,4 @@ async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget,
     return {"status": status, "error": error, "exit_reason": outcome, "resolved": resolved, "crafted": S["crafted"],
             "declared_impossible": S["declared"], "path": S["path"], "model_calls": S["calls"], "prompt_tokens": S["pt"],
             "completion_tokens": S["ct"], "cached_tokens": S["cached"], "reasoning_tokens": S["reason"], "cost_usd": round(S["usd"], 6),
-            "transcript": msgs[n0 - 1:]}
+            "compactions": S["compactions"], "judge": S["judge"], "resets": S["resets"], "transcript": [{"role": "user", "content": first_obs}, *S["log"]]}

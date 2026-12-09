@@ -55,6 +55,10 @@ def manifest_id(m: dict) -> str:
 
 
 async def main(a):
+    if bool(a.out_dir) != bool(a.name) or (a.out and a.out_dir) or not (a.out or a.out_dir):
+        raise SystemExit("give either --out, or --out-dir together with --name")
+    if a.out_dir:
+        a.out = str(Path(a.out_dir) / f"{a.name}.jsonl")
     asyncio.get_running_loop().set_default_executor(concurrent.futures.ThreadPoolExecutor(4 * a.workers + 8))
     graphs = [g for g in load_battery(a.graphs) if not a.only or g.name in a.only.split(":")]
     tasks = [l.strip() for l in open(a.tasks) if l.strip()]
@@ -145,7 +149,9 @@ if __name__ == "__main__":
     p.add_argument("--model-calls", type=int, default=50)
     p.add_argument("--total-tokens", type=int, default=None)
     p.add_argument("--workers", type=int, default=8)
-    p.add_argument("--out", required=True)
+    p.add_argument("--out", default="")
+    p.add_argument("--out-dir", default="", help="with --name: the records go to <out-dir>/<name>.jsonl (job files name no records file)")
+    p.add_argument("--name", default="")
     p.add_argument("--manifest", default="", help="frozen execution manifest that this run has to match")
     p.add_argument("--reconcile-usd", type=float, default=None,
                    help="after a start that was cut off: an upper bound of its unrecorded spending, booked before resuming")

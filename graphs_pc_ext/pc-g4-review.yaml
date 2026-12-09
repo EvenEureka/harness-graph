@@ -1,0 +1,46 @@
+name: pc-g4-review
+description: 'PlanCraft, self-review: an `impossible` answer is sent back once, in the same conversation, with a review instruction'
+entry: act
+nodes:
+  act:
+    type: pc_act
+    allow_impossible: true
+  review:
+    type: pc_review
+  act2:
+    type: pc_act
+    allow_impossible: true
+edges:
+- - act
+  - END
+  - crafted
+- - act
+  - END
+  - cap
+- - act
+  - END
+  - format
+- - act
+  - END
+  - context
+- - act
+  - review
+  - declared
+- - review
+  - act2
+  - next
+- - act2
+  - END
+  - crafted
+- - act2
+  - END
+  - declared
+- - act2
+  - END
+  - cap
+- - act2
+  - END
+  - format
+- - act2
+  - END
+  - context

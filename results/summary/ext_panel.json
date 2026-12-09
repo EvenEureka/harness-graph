@@ -1,0 +1,1225 @@
+{
+ "verdict": "complete",
+ "bootstrap_draws": 4000,
+ "note": "differences pair each new graph with the first panel's incremental graph on the same tasks and run indices; the two panels were collected on different dates",
+ "appworld": {
+  "gpt-6-luna": {
+   "tasks": 417,
+   "records_not_scored_in_new_file": 5,
+   "graphs": {
+    "aw-g0-incremental": {
+     "runs_per_task": 3,
+     "scored": 1251,
+     "missing": 0,
+     "success": 0.6163069544364509,
+     "by_level": {
+      "1": 0.8055555555555556,
+      "2": 0.6177777777777778,
+      "3": 0.5452991452991454
+     },
+     "calls": 8.392486011191048,
+     "tokens": 104966.54836131095,
+     "usd_per_run": 0.002820372501998402,
+     "usd_total": 3.5282860000000005,
+     "exit": {
+      "end": 1130,
+      "token_budget": 121
+     }
+    },
+    "aw-g1-plan-execute": {
+     "runs_per_task": 3,
+     "scored": 1251,
+     "missing": 0,
+     "success": 0.5787370103916866,
+     "by_level": {
+      "1": 0.8333333333333334,
+      "2": 0.6,
+      "3": 0.4683760683760684
+     },
+     "calls": 9.913669064748202,
+     "tokens": 124065.46602717826,
+     "usd_per_run": 0.0026680695443645082,
+     "usd_total": 3.337755,
+     "exit": {
+      "end": 1044,
+      "token_budget": 207
+     }
+    },
+    "aw-g2-program-rewrite": {
+     "runs_per_task": 3,
+     "scored": 1251,
+     "missing": 0,
+     "success": 0.19984012789768185,
+     "by_level": {
+      "1": 0.4351851851851851,
+      "2": 0.22222222222222218,
+      "3": 0.09572649572649572
+     },
+     "calls": 2.584332533972822,
+     "tokens": 26007.56274980016,
+     "usd_per_run": 0.001315250199840128,
+     "usd_total": 1.645378,
+     "exit": {
+      "end": 1239,
+      "visit_cap": 12
+     }
+    },
+    "aw-g3-compact": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.6151079136690647,
+     "by_level": {
+      "1": 0.8472222222222222,
+      "2": 0.62,
+      "3": 0.5256410256410257
+     },
+     "calls": 8.790167865707435,
+     "tokens": 106586.17505995205,
+     "usd_per_run": 0.003053804556354916,
+     "usd_total": 2.5468729999999997,
+     "exit": {
+      "end": 732,
+      "token_budget": 102
+     },
+     "runs_with_compaction": 0.28896882494004794,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.0,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": 0.0,
+      "ci": [
+       -0.03477218225419664,
+       0.03357314148681055
+      ],
+      "base_success_same_runs": 0.6151079136690647
+     }
+    },
+    "aw-g4-review": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.6438848920863309,
+     "by_level": {
+      "1": 0.8541666666666666,
+      "2": 0.6366666666666667,
+      "3": 0.5717948717948718
+     },
+     "calls": 10.525179856115107,
+     "tokens": 137665.91726618705,
+     "usd_per_run": 0.0028012889688249403,
+     "usd_total": 2.336275,
+     "exit": {
+      "end": 615,
+      "token_budget": 219
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.8992805755395683,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": 0.02877697841726619,
+      "ci": [
+       -0.001199040767386091,
+       0.05875299760191847
+      ],
+      "base_success_same_runs": 0.6151079136690647
+     }
+    },
+    "aw-g5-review-fresh": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.6366906474820144,
+     "by_level": {
+      "1": 0.8611111111111112,
+      "2": 0.6433333333333333,
+      "3": 0.5487179487179488
+     },
+     "calls": 11.586330935251798,
+     "tokens": 144118.35131894486,
+     "usd_per_run": 0.003132851318944844,
+     "usd_total": 2.6127979999999997,
+     "exit": {
+      "end": 544,
+      "token_budget": 290
+     },
+     "runs_with_compaction": 0.8585131894484412,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.8585131894484412,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": 0.02158273381294964,
+      "ci": [
+       -0.007194244604316547,
+       0.05155875299760192
+      ],
+      "base_success_same_runs": 0.6151079136690647
+     }
+    },
+    "aw-g6-judge-retry": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.6103117505995204,
+     "by_level": {
+      "1": 0.7152777777777778,
+      "2": 0.64,
+      "3": 0.5487179487179488
+     },
+     "calls": 11.529976019184652,
+     "tokens": 136721.9592326139,
+     "usd_per_run": 0.0031883477218225416,
+     "usd_total": 2.6590819999999997,
+     "exit": {
+      "end": 385,
+      "token_budget": 311,
+      "visit_cap": 138
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.8884892086330936,
+     "runs_with_rejection": 0.5731414868105515,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.5731414868105515,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.004796163069544364,
+      "ci": [
+       -0.05755395683453238,
+       0.04436450839328537
+      ],
+      "base_success_same_runs": 0.6151079136690647
+     }
+    },
+    "aw-g7-judge-reflect": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.6115107913669064,
+     "by_level": {
+      "1": 0.7152777777777778,
+      "2": 0.63,
+      "3": 0.558974358974359
+     },
+     "calls": 12.086330935251798,
+     "tokens": 145174.72182254196,
+     "usd_per_run": 0.0032998237410071943,
+     "usd_total": 2.752053,
+     "exit": {
+      "end": 370,
+      "token_budget": 387,
+      "visit_cap": 77
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.894484412470024,
+     "runs_with_rejection": 0.60431654676259,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.60431654676259,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.0035971223021582736,
+      "ci": [
+       -0.050359712230215826,
+       0.0407673860911271
+      ],
+      "base_success_same_runs": 0.6151079136690647
+     }
+    },
+    "aw-g8-judge-restart": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.4052757793764988,
+     "by_level": {
+      "1": 0.6180555555555556,
+      "2": 0.39666666666666667,
+      "3": 0.3333333333333333
+     },
+     "calls": 12.776978417266188,
+     "tokens": 147925.06714628296,
+     "usd_per_run": 0.0034633956834532378,
+     "usd_total": 2.888472,
+     "exit": {
+      "end": 330,
+      "token_budget": 473,
+      "visit_cap": 31
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.8752997601918465,
+     "runs_with_rejection": 0.5575539568345323,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.5407673860911271,
+     "runs_sent_back": 0.5575539568345323,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.20983213429256595,
+      "ci": [
+       -0.2577937649880096,
+       -0.1618705035971223
+      ],
+      "base_success_same_runs": 0.6151079136690647
+     }
+    }
+   },
+   "usd_scored_runs_new_file": 15.795553
+  },
+  "gpt-6.1-terra": {
+   "tasks": 417,
+   "records_not_scored_in_new_file": 0,
+   "graphs": {
+    "aw-g0-incremental": {
+     "runs_per_task": 3,
+     "scored": 1251,
+     "missing": 0,
+     "success": 0.8233413269384492,
+     "by_level": {
+      "1": 0.9166666666666666,
+      "2": 0.8,
+      "3": 0.8068376068376069
+     },
+     "calls": 6.908073541167067,
+     "tokens": 93049.38129496403,
+     "usd_per_run": 0.02328952278177458,
+     "usd_total": 29.135192999999997,
+     "exit": {
+      "end": 1191,
+      "token_budget": 60
+     }
+    },
+    "aw-g1-plan-execute": {
+     "runs_per_task": 3,
+     "scored": 1251,
+     "missing": 0,
+     "success": 0.7202238209432453,
+     "by_level": {
+      "1": 0.8888888888888888,
+      "2": 0.7066666666666667,
+      "3": 0.6683760683760683
+     },
+     "calls": 8.095123900879296,
+     "tokens": 107605.25819344525,
+     "usd_per_run": 0.019006413269384494,
+     "usd_total": 23.777023,
+     "exit": {
+      "end": 1156,
+      "token_budget": 95
+     }
+    },
+    "aw-g2-program-rewrite": {
+     "runs_per_task": 3,
+     "scored": 1251,
+     "missing": 0,
+     "success": 0.36131095123900886,
+     "by_level": {
+      "1": 0.7453703703703703,
+      "2": 0.33555555555555555,
+      "3": 0.23931623931623935
+     },
+     "calls": 2.3245403677058354,
+     "tokens": 23895.605115907274,
+     "usd_per_run": 0.011930323741007196,
+     "usd_total": 14.924835000000002,
+     "exit": {
+      "end": 1251
+     }
+    },
+    "aw-g3-compact": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.7673860911270983,
+     "by_level": {
+      "1": 0.9097222222222222,
+      "2": 0.7766666666666666,
+      "3": 0.7076923076923077
+     },
+     "calls": 7.329736211031175,
+     "tokens": 95180.23261390887,
+     "usd_per_run": 0.027694912470023984,
+     "usd_total": 23.097557000000002,
+     "exit": {
+      "end": 737,
+      "token_budget": 97
+     },
+     "runs_with_compaction": 0.38369304556354916,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.0,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.0539568345323741,
+      "ci": [
+       -0.08513189448441247,
+       -0.025179856115107913
+      ],
+      "base_success_same_runs": 0.8213429256594724
+     }
+    },
+    "aw-g4-review": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.8201438848920863,
+     "by_level": {
+      "1": 0.9097222222222222,
+      "2": 0.82,
+      "3": 0.7871794871794872
+     },
+     "calls": 9.09832134292566,
+     "tokens": 128502.97961630695,
+     "usd_per_run": 0.020217251798561153,
+     "usd_total": 16.861188000000002,
+     "exit": {
+      "end": 667,
+      "token_budget": 167
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.9544364508393285,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.001199040767386091,
+      "ci": [
+       -0.016786570743405275,
+       0.013189448441247002
+      ],
+      "base_success_same_runs": 0.8213429256594724
+     }
+    },
+    "aw-g5-review-fresh": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.802158273381295,
+     "by_level": {
+      "1": 0.9027777777777778,
+      "2": 0.7766666666666666,
+      "3": 0.7846153846153846
+     },
+     "calls": 10.218225419664268,
+     "tokens": 137483.78177458033,
+     "usd_per_run": 0.025525291366906476,
+     "usd_total": 21.288093,
+     "exit": {
+      "end": 591,
+      "token_budget": 243
+     },
+     "runs_with_compaction": 0.919664268585132,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.919664268585132,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.019184652278177457,
+      "ci": [
+       -0.039568345323741004,
+       0.0
+      ],
+      "base_success_same_runs": 0.8213429256594724
+     }
+    },
+    "aw-g6-judge-retry": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.802158273381295,
+     "by_level": {
+      "1": 0.8333333333333334,
+      "2": 0.8133333333333334,
+      "3": 0.782051282051282
+     },
+     "calls": 9.323741007194245,
+     "tokens": 115886.21822541967,
+     "usd_per_run": 0.021210255395683456,
+     "usd_total": 17.689353,
+     "exit": {
+      "end": 629,
+      "token_budget": 155,
+      "visit_cap": 50
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.9376498800959233,
+     "runs_with_rejection": 0.3908872901678657,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.3908872901678657,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.019184652278177457,
+      "ci": [
+       -0.049160671462829736,
+       0.008393285371702638
+      ],
+      "base_success_same_runs": 0.8213429256594724
+     }
+    },
+    "aw-g7-judge-reflect": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.7985611510791367,
+     "by_level": {
+      "1": 0.8194444444444444,
+      "2": 0.8266666666666667,
+      "3": 0.7692307692307693
+     },
+     "calls": 9.6378896882494,
+     "tokens": 120785.36330935251,
+     "usd_per_run": 0.021101922062350124,
+     "usd_total": 17.599003000000003,
+     "exit": {
+      "end": 613,
+      "token_budget": 195,
+      "visit_cap": 26
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.934052757793765,
+     "runs_with_rejection": 0.3980815347721823,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.3980815347721823,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.022781774580335732,
+      "ci": [
+       -0.05275779376498801,
+       0.008393285371702638
+      ],
+      "base_success_same_runs": 0.8213429256594724
+     }
+    },
+    "aw-g8-judge-restart": {
+     "runs_per_task": 2,
+     "scored": 834,
+     "missing": 0,
+     "success": 0.605515587529976,
+     "by_level": {
+      "1": 0.8055555555555556,
+      "2": 0.5766666666666667,
+      "3": 0.5538461538461539
+     },
+     "calls": 10.226618705035971,
+     "tokens": 125752.44364508393,
+     "usd_per_run": 0.02381102038369304,
+     "usd_total": 19.858390999999997,
+     "exit": {
+      "end": 530,
+      "token_budget": 287,
+      "visit_cap": 17
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.9388489208633094,
+     "runs_with_rejection": 0.4172661870503597,
+     "unparsed_verdicts": 1,
+     "runs_with_restart": 0.4064748201438849,
+     "runs_sent_back": 0.4172661870503597,
+     "minus_incremental": {
+      "tasks": 417,
+      "runs": [
+       0,
+       1
+      ],
+      "mean": -0.2158273381294964,
+      "ci": [
+       -0.2662170263788969,
+       -0.1666366906474819
+      ],
+      "base_success_same_runs": 0.8213429256594724
+     }
+    }
+   },
+   "usd_scored_runs_new_file": 116.39358500000002
+  }
+ },
+ "plancraft": {
+  "gpt-6-luna": {
+   "tasks": 117,
+   "records_not_scored_in_new_file": 2,
+   "graphs": {
+    "pc-g0-incremental": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.5840455840455842,
+     "by_level": {
+      "easy": 0.5666666666666667,
+      "medium": 0.6,
+      "hard": 0.36936936936936937,
+      "impossible": 1.0
+     },
+     "calls": 6.663817663817664,
+     "tokens": 14851.182336182335,
+     "usd_per_run": 0.000516965811965812,
+     "usd_total": 0.181455,
+     "exit": {
+      "cap": 5,
+      "crafted": 145,
+      "declared": 201
+     }
+    },
+    "pc-g1-plan-act": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.6210826210826211,
+     "by_level": {
+      "easy": 0.6666666666666666,
+      "medium": 0.5333333333333333,
+      "hard": 0.41441441441441446,
+      "impossible": 1.0
+     },
+     "calls": 7.7407407407407405,
+     "tokens": 17192.02849002849,
+     "usd_per_run": 0.000654982905982906,
+     "usd_total": 0.22989900000000002,
+     "exit": {
+      "cap": 3,
+      "crafted": 158,
+      "declared": 190
+     }
+    },
+    "pc-g2-gate-act": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.6039886039886039,
+     "by_level": {
+      "easy": 0.6166666666666667,
+      "medium": 0.5666666666666667,
+      "hard": 0.40540540540540543,
+      "impossible": 0.9833333333333332
+     },
+     "calls": 13.142450142450143,
+     "tokens": 34479.89458689459,
+     "usd_per_run": 0.0011572165242165241,
+     "usd_total": 0.40618299999999996,
+     "exit": {
+      "cap": 92,
+      "crafted": 153,
+      "impossible": 106
+     }
+    },
+    "pc-g3-compact": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.5868945868945868,
+     "by_level": {
+      "easy": 0.575,
+      "medium": 0.5166666666666666,
+      "hard": 0.41441441441441446,
+      "impossible": 1.0
+     },
+     "calls": 6.971509971509971,
+     "tokens": 13138.692307692309,
+     "usd_per_run": 0.0005577207977207977,
+     "usd_total": 0.19576,
+     "exit": {
+      "cap": 8,
+      "crafted": 146,
+      "declared": 197
+     },
+     "runs_with_compaction": 0.17094017094017094,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.0,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": 0.0028490028490028496,
+      "ci": [
+       -0.025641025641025637,
+       0.02849002849002849
+      ],
+      "base_success_same_runs": 0.5840455840455842
+     }
+    },
+    "pc-g4-review": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.5783475783475782,
+     "by_level": {
+      "easy": 0.5833333333333333,
+      "medium": 0.5,
+      "hard": 0.38738738738738737,
+      "impossible": 1.0
+     },
+     "calls": 7.54985754985755,
+     "tokens": 16895.039886039885,
+     "usd_per_run": 0.0005844558404558404,
+     "usd_total": 0.205144,
+     "exit": {
+      "cap": 8,
+      "crafted": 143,
+      "declared": 200
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.5925925925925926,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": -0.0056980056980056966,
+      "ci": [
+       -0.03988603988603988,
+       0.02564102564102564
+      ],
+      "base_success_same_runs": 0.5840455840455842
+     }
+    },
+    "pc-g5-review-fresh": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.5811965811965812,
+     "by_level": {
+      "easy": 0.5916666666666666,
+      "medium": 0.5,
+      "hard": 0.38738738738738737,
+      "impossible": 1.0
+     },
+     "calls": 8.304843304843304,
+     "tokens": 17729.760683760684,
+     "usd_per_run": 0.0007223219373219372,
+     "usd_total": 0.25353499999999995,
+     "exit": {
+      "cap": 9,
+      "crafted": 144,
+      "declared": 198
+     },
+     "runs_with_compaction": 0.5925925925925926,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.5925925925925926,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": -0.0028490028490028483,
+      "ci": [
+       -0.03418803418803419,
+       0.028490028490028487
+      ],
+      "base_success_same_runs": 0.5840455840455842
+     }
+    },
+    "pc-g6-judge-retry": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.5897435897435898,
+     "by_level": {
+      "easy": 0.5666666666666667,
+      "medium": 0.5166666666666666,
+      "hard": 0.43243243243243246,
+      "impossible": 1.0
+     },
+     "calls": 8.250712250712251,
+     "tokens": 18417.883190883193,
+     "usd_per_run": 0.0007309658119658121,
+     "usd_total": 0.25656900000000005,
+     "exit": {
+      "cap": 9,
+      "crafted": 147,
+      "pass": 154,
+      "visit_cap": 41
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.5783475783475783,
+     "runs_with_rejection": 0.15669515669515668,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.15669515669515668,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": 0.005698005698005698,
+      "ci": [
+       -0.028490028490028487,
+       0.037037037037037035
+      ],
+      "base_success_same_runs": 0.5840455840455842
+     }
+    },
+    "pc-g7-judge-reflect": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.5982905982905982,
+     "by_level": {
+      "easy": 0.6,
+      "medium": 0.55,
+      "hard": 0.41441441441441446,
+      "impossible": 0.9833333333333332
+     },
+     "calls": 8.854700854700855,
+     "tokens": 20437.088319088318,
+     "usd_per_run": 0.0008173105413105413,
+     "usd_total": 0.286876,
+     "exit": {
+      "cap": 11,
+      "crafted": 151,
+      "pass": 149,
+      "visit_cap": 40
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.584045584045584,
+     "runs_with_rejection": 0.21082621082621084,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.21082621082621084,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": 0.014245014245014245,
+      "ci": [
+       -0.025641025641025637,
+       0.05128205128205127
+      ],
+      "base_success_same_runs": 0.5840455840455842
+     }
+    },
+    "pc-g8-judge-restart": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.6381766381766381,
+     "by_level": {
+      "easy": 0.7083333333333333,
+      "medium": 0.55,
+      "hard": 0.42342342342342343,
+      "impossible": 0.9833333333333332
+     },
+     "calls": 9.863247863247864,
+     "tokens": 21622.299145299145,
+     "usd_per_run": 0.0008625897435897436,
+     "usd_total": 0.302769,
+     "exit": {
+      "cap": 20,
+      "crafted": 165,
+      "pass": 140,
+      "visit_cap": 26
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.5641025641025641,
+     "runs_with_rejection": 0.18233618233618235,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.18233618233618235,
+     "runs_sent_back": 0.18233618233618235,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": 0.05413105413105413,
+      "ci": [
+       0.011396011396011397,
+       0.0997150997150997
+      ],
+      "base_success_same_runs": 0.5840455840455842
+     }
+    }
+   },
+   "usd_scored_runs_new_file": 1.5006530000000002
+  },
+  "gpt-6.1-terra": {
+   "tasks": 117,
+   "records_not_scored_in_new_file": 0,
+   "graphs": {
+    "pc-g0-incremental": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9857549857549859,
+     "by_level": {
+      "easy": 0.9583333333333334,
+      "medium": 1.0,
+      "hard": 1.0,
+      "impossible": 1.0
+     },
+     "calls": 8.284900284900285,
+     "tokens": 17883.706552706553,
+     "usd_per_run": 0.003015034188034188,
+     "usd_total": 1.058277,
+     "exit": {
+      "crafted": 286,
+      "declared": 65
+     }
+    },
+    "pc-g1-plan-act": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9886039886039886,
+     "by_level": {
+      "easy": 0.9666666666666666,
+      "medium": 1.0,
+      "hard": 1.0,
+      "impossible": 1.0
+     },
+     "calls": 8.638176638176638,
+     "tokens": 18526.222222222223,
+     "usd_per_run": 0.0035053247863247863,
+     "usd_total": 1.230369,
+     "exit": {
+      "crafted": 287,
+      "declared": 64
+     }
+    },
+    "pc-g2-gate-act": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9686609686609686,
+     "by_level": {
+      "easy": 0.95,
+      "medium": 0.95,
+      "hard": 0.9819819819819818,
+      "impossible": 1.0
+     },
+     "calls": 9.179487179487179,
+     "tokens": 19878.34188034188,
+     "usd_per_run": 0.002855603988603989,
+     "usd_total": 1.0023170000000001,
+     "exit": {
+      "crafted": 280,
+      "impossible": 71
+     }
+    },
+    "pc-g3-compact": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9800569800569799,
+     "by_level": {
+      "easy": 0.95,
+      "medium": 1.0,
+      "hard": 0.990990990990991,
+      "impossible": 1.0
+     },
+     "calls": 8.484330484330485,
+     "tokens": 16086.811965811965,
+     "usd_per_run": 0.003400316239316239,
+     "usd_total": 1.193511,
+     "exit": {
+      "crafted": 284,
+      "declared": 67
+     },
+     "runs_with_compaction": 0.22792022792022792,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.0,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": -0.005698005698005697,
+      "ci": [
+       -0.014245014245014244,
+       0.0
+      ],
+      "base_success_same_runs": 0.9857549857549859
+     }
+    },
+    "pc-g4-review": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9857549857549859,
+     "by_level": {
+      "easy": 0.9583333333333334,
+      "medium": 1.0,
+      "hard": 1.0,
+      "impossible": 1.0
+     },
+     "calls": 8.621082621082621,
+     "tokens": 18338.17378917379,
+     "usd_per_run": 0.002367179487179487,
+     "usd_total": 0.83088,
+     "exit": {
+      "crafted": 286,
+      "declared": 65
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.1908831908831909,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "base_success_same_runs": 0.9857549857549859
+     }
+    },
+    "pc-g5-review-fresh": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9829059829059829,
+     "by_level": {
+      "easy": 0.95,
+      "medium": 1.0,
+      "hard": 1.0,
+      "impossible": 1.0
+     },
+     "calls": 8.809116809116809,
+     "tokens": 18667.25925925926,
+     "usd_per_run": 0.002555128205128205,
+     "usd_total": 0.89685,
+     "exit": {
+      "crafted": 285,
+      "declared": 66
+     },
+     "runs_with_compaction": 0.1908831908831909,
+     "runs_with_judge": 0.0,
+     "runs_with_rejection": 0.0,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.1908831908831909,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": -0.0028490028490028487,
+      "ci": [
+       -0.008547008547008548,
+       0.0
+      ],
+      "base_success_same_runs": 0.9857549857549859
+     }
+    },
+    "pc-g6-judge-retry": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9829059829059829,
+     "by_level": {
+      "easy": 0.95,
+      "medium": 1.0,
+      "hard": 1.0,
+      "impossible": 1.0
+     },
+     "calls": 8.623931623931623,
+     "tokens": 18148.960113960115,
+     "usd_per_run": 0.0022251908831908834,
+     "usd_total": 0.781042,
+     "exit": {
+      "crafted": 285,
+      "pass": 66
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.1908831908831909,
+     "runs_with_rejection": 0.045584045584045586,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.045584045584045586,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": -0.0028490028490028487,
+      "ci": [
+       -0.008547008547008548,
+       0.0
+      ],
+      "base_success_same_runs": 0.9857549857549859
+     }
+    },
+    "pc-g7-judge-reflect": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9829059829059829,
+     "by_level": {
+      "easy": 0.95,
+      "medium": 1.0,
+      "hard": 1.0,
+      "impossible": 1.0
+     },
+     "calls": 8.726495726495726,
+     "tokens": 18308.116809116807,
+     "usd_per_run": 0.0021773561253561253,
+     "usd_total": 0.7642519999999999,
+     "exit": {
+      "crafted": 285,
+      "pass": 66
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.18803418803418803,
+     "runs_with_rejection": 0.05698005698005698,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.0,
+     "runs_sent_back": 0.05698005698005698,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": -0.0028490028490028487,
+      "ci": [
+       -0.008547008547008548,
+       0.0
+      ],
+      "base_success_same_runs": 0.9857549857549859
+     }
+    },
+    "pc-g8-judge-restart": {
+     "runs_per_task": 3,
+     "scored": 351,
+     "missing": 0,
+     "success": 0.9886039886039886,
+     "by_level": {
+      "easy": 0.9666666666666666,
+      "medium": 1.0,
+      "hard": 1.0,
+      "impossible": 1.0
+     },
+     "calls": 8.78062678062678,
+     "tokens": 18409.36467236467,
+     "usd_per_run": 0.0022005555555555554,
+     "usd_total": 0.7723949999999999,
+     "exit": {
+      "crafted": 287,
+      "pass": 63,
+      "visit_cap": 1
+     },
+     "runs_with_compaction": 0.0,
+     "runs_with_judge": 0.18233618233618235,
+     "runs_with_rejection": 0.05698005698005698,
+     "unparsed_verdicts": 0,
+     "runs_with_restart": 0.05698005698005698,
+     "runs_sent_back": 0.05698005698005698,
+     "minus_incremental": {
+      "tasks": 117,
+      "runs": [
+       0,
+       1,
+       2
+      ],
+      "mean": 0.0028490028490028487,
+      "ci": [
+       0.0,
+       0.008547008547008548
+      ],
+      "base_success_same_runs": 0.9857549857549859
+     }
+    }
+   },
+   "usd_scored_runs_new_file": 5.23893
+  }
+ }
+}

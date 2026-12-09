@@ -27,6 +27,7 @@ def main():
     from appworld import AppWorld
     world = AppWorld(task_id=cfg["task_id"], experiment_name=cfg["experiment"], load_ground_truth=False)
     send({"ready": True})
+    saved = None
     for line in sys.stdin:
         msg = json.loads(line)
         op = msg["op"]
@@ -45,6 +46,22 @@ def main():
                     for a in apps}
             send({"instruction": world.task.instruction, "supervisor": dict(world.task.supervisor),
                   "datetime": str(world.task.datetime), "apps": apps, "apis": apis})
+        elif op == "reopen":
+            # a send-back: the task record goes back to "active" so that the world reports the next real completion;
+            # the earlier completion is kept and put back by "restore" when the run ends without a new one
+            from appworld.apps.supervisor import models
+            t = models.Task.all()[0]
+            saved = {"status": t.status, "answer": t.answer}
+            t.status = None
+            t.save()
+            send({"reopened": True, "task_completed": bool(world.task_completed())})
+        elif op == "restore":
+            from appworld.apps.supervisor import models
+            t = models.Task.all()[0]
+            if t.status is None and saved is not None:
+                t.status, t.answer = saved["status"], saved["answer"]
+                t.save()
+            send({"restored": True, "task_completed": bool(world.task_completed())})
         elif op == "close":
             world.close()
             send({"closed": True})

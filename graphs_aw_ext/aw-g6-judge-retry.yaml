@@ -1,0 +1,25 @@
+name: aw-g6-judge-retry
+description: 'AppWorld, judge check and retry: a model judge reads the run after the agent declares the task complete; a rejection goes back to the agent with the judge''s reasons (up to 2 times)'
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  execute:
+    type: aw_execute
+    max_visits: 3
+  judge:
+    type: aw_judge
+    max_visits: 2
+edges:
+- - docs
+  - execute
+  - next
+- - execute
+  - judge
+  - done
+- - judge
+  - END
+  - pass
+- - judge
+  - execute
+  - fail

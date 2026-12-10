@@ -1,0 +1,187 @@
+{
+ "bench": "aw",
+ "complete": true,
+ "exploratory": true,
+ "tasks": 210,
+ "base_runs": 420,
+ "flagged": 137,
+ "fixed_graph": "aw-g5-review-fresh",
+ "arms": {
+  "base run only": {
+   "success": 64.52,
+   "ci95": [
+    55.48,
+    73.33
+   ],
+   "usd_per_run": 0.00247
+  },
+  "second attempt: base graph again": {
+   "success": 68.81,
+   "ci95": [
+    60.24,
+    77.14
+   ],
+   "usd_per_run": 0.00369
+  },
+  "second attempt: router's graph": {
+   "success": 70.24,
+   "ci95": [
+    62.14,
+    78.1
+   ],
+   "usd_per_run": 0.00403
+  },
+  "second attempt: fixed graph aw-g5-review-fresh": {
+   "success": 69.29,
+   "ci95": [
+    61.19,
+    77.38
+   ],
+   "usd_per_run": 0.004
+  },
+  "hindsight: best measured small-model second attempt (not a policy)": {
+   "success": 75.71,
+   "ci95": [
+    68.1,
+    82.86
+   ]
+  },
+  "cascade: strong model on the router's flags": {
+   "success": 81.19,
+   "ci95": [
+    74.76,
+    87.38
+   ],
+   "usd_per_run": 0.01059
+  },
+  "strong model on every run (one attempt)": {
+   "success": 83.1,
+   "ci95": [
+    75.71,
+    89.76
+   ],
+   "usd_per_run": 0.02042
+  }
+ },
+ "second_attempt_success_on_flagged_runs": {
+  "second attempt: base graph again": 40.88,
+  "second attempt: router's graph": 45.26,
+  "second attempt: fixed graph aw-g5-review-fresh": 42.34,
+  "hindsight: best measured small-model second attempt (not a policy)": 62.04,
+  "cascade: strong model on the router's flags": 78.83
+ },
+ "small_model_alternatives_measured_per_flagged_run": 2.56,
+ "strong_model_on_kept_runs": {
+  "success": 85.16,
+  "base_success": 82.33
+ },
+ "detectors": {
+  "router flag": {
+   "flags": 137,
+   "share_of_runs": 0.3262,
+   "base_failed_given_flag": 0.7226,
+   "flag_given_base_failed": 0.6644,
+   "strong_success_given_flag": 0.7883,
+   "strong_success_given_no_flag": 0.8516
+  },
+  "end-state rule (aw: token-budget exit; pc: target not crafted)": {
+   "flags": 37,
+   "share_of_runs": 0.0881,
+   "base_failed_given_flag": 1.0,
+   "flag_given_base_failed": 0.2483,
+   "strong_success_given_flag": 0.6757,
+   "strong_success_given_no_flag": 0.846
+  }
+ },
+ "rule_cascade": {
+  "success": 70.48,
+  "ci95": [
+   62.38,
+   78.1
+  ],
+  "usd_per_run": 0.00523
+ },
+ "contrasts": {
+  "second attempt: router's graph MINUS second attempt: fixed graph aw-g5-review-fresh": {
+   "points": 0.95,
+   "ci95": [
+    -1.43,
+    3.1
+   ],
+   "what": "F1: router's choice beyond one fixed alternative graph",
+   "usd_per_run_difference": 3e-05,
+   "usd_ci95": [
+    1e-05,
+    5e-05
+   ]
+  },
+  "second attempt: fixed graph aw-g5-review-fresh MINUS second attempt: base graph again": {
+   "points": 0.48,
+   "ci95": [
+    -1.9,
+    2.86
+   ],
+   "what": "F1: the fixed alternative graph beyond the base graph again",
+   "usd_per_run_difference": 0.0003,
+   "usd_ci95": [
+    0.00022,
+    0.0004
+   ]
+  },
+  "hindsight: best measured small-model second attempt (not a policy) MINUS second attempt: router's graph": {
+   "points": 5.48,
+   "ci95": [
+    3.1,
+    8.33
+   ],
+   "what": "headroom in hindsight over the measured small-model second attempts"
+  },
+  "cascade: strong model on the router's flags MINUS strong model on every run (one attempt)": {
+   "points": -1.9,
+   "ci95": [
+    -6.19,
+    2.62
+   ],
+   "what": "F2: cascade against the strong model on every run",
+   "usd_per_run_difference": -0.00982,
+   "usd_ci95": [
+    -0.01116,
+    -0.00848
+   ]
+  },
+  "cascade: strong model on the router's flags MINUS base run only": {
+   "points": 16.67,
+   "ci95": [
+    10.71,
+    23.1
+   ],
+   "what": "F2: cascade against the small model alone",
+   "usd_per_run_difference": 0.00812,
+   "usd_ci95": [
+    0.00635,
+    0.00999
+   ]
+  },
+  "strong model on every run (one attempt) MINUS base run only": {
+   "points": 18.57,
+   "ci95": [
+    10.24,
+    26.9
+   ],
+   "what": "model effect on the base graph",
+   "usd_per_run_difference": 0.01795,
+   "usd_ci95": [
+    0.01652,
+    0.01937
+   ]
+  },
+  "cascade on router flags MINUS cascade on the end-state rule": {
+   "points": 10.71,
+   "ci95": [
+    5.48,
+    16.67
+   ],
+   "usd_per_run_difference": 0.00536
+  }
+ }
+}

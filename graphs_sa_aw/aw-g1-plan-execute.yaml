@@ -1,0 +1,20 @@
+name: aw-g1-plan-execute
+description: AppWorld, plan then execute; one call writes the operations and their dependencies, then incremental execution
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  plan:
+    type: aw_plan
+  execute:
+    type: aw_execute
+edges:
+- - docs
+  - plan
+  - next
+- - plan
+  - execute
+  - next
+- - execute
+  - END
+  - done

@@ -1,0 +1,35 @@
+name: pc-g6-judge-retry
+description: 'PlanCraft, judge check and retry: a model judge reads the run after an `impossible` answer; a rejection goes back to the agent with the judge''s reasons (up to 2 times)'
+entry: act
+nodes:
+  act:
+    type: pc_act
+    allow_impossible: true
+  judge:
+    type: pc_judge
+    max_visits: 2
+edges:
+- - act
+  - END
+  - crafted
+- - act
+  - END
+  - cap
+- - act
+  - END
+  - format
+- - act
+  - END
+  - context
+- - act
+  - judge
+  - declared
+- - judge
+  - END
+  - pass
+- - judge
+  - act
+  - fail
+- - judge
+  - END
+  - cap

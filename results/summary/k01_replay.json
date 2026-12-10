@@ -1,0 +1,349 @@
+{
+ "note": "exploratory stored-run replay; second attempts are independent fresh runs; graphs of the first and second panels were collected on different dates",
+ "appworld": {
+  "tasks": 417,
+  "graphs": [
+   "aw-g0-incremental",
+   "aw-g1-plan-execute",
+   "aw-g2-program-rewrite",
+   "aw-g3-compact",
+   "aw-g4-review",
+   "aw-g5-review-fresh",
+   "aw-g6-judge-retry",
+   "aw-g7-judge-reflect",
+   "aw-g8-judge-restart"
+  ],
+  "flag_rate": 0.5755395683453237,
+  "flag_precision_base_failed_given_flag": 0.5770833333333333,
+  "flag_recall_flag_given_base_failed": 0.8629283489096573,
+  "selected_specialist_by_fold": {
+   "0": "aw-g4-review",
+   "1": "aw-g5-review-fresh"
+  },
+  "second_attempt_success_on_flagged_tasks": {
+   "aw-g0-incremental": 0.47278260869565214,
+   "aw-g1-plan-execute": 0.4230434782608695,
+   "aw-g2-program-rewrite": 0.1542608695652174,
+   "aw-g3-compact": 0.4806086956521739,
+   "aw-g4-review": 0.511304347826087,
+   "aw-g5-review-fresh": 0.5071304347826087,
+   "aw-g6-judge-retry": 0.45539130434782604,
+   "aw-g7-judge-reflect": 0.44173913043478263,
+   "aw-g8-judge-restart": 0.23504347826086958
+  },
+  "strong_model_on_flagged_tasks": 0.7564347826086957,
+  "arms": {
+   "base only": {
+    "success": 0.6151079136690647,
+    "success_95": [
+     0.552757793764988,
+     0.6774580335731415
+    ],
+    "usd_per_task": 0.002806270983213429
+   },
+   "flagged: base graph again": {
+    "success": 0.6438848920863309,
+    "success_95": [
+     0.5815347721822542,
+     0.7062350119904077
+    ],
+    "usd_per_task": 0.004908006714628297
+   },
+   "flagged: selected specialist": {
+    "success": 0.658273381294964,
+    "success_95": [
+     0.5959232613908872,
+     0.7182254196642686
+    ],
+    "usd_per_task": 0.004980480335731415
+   },
+   "flagged: random specialist": {
+    "success": 0.6028177458033573,
+    "success_95": [
+     0.5473621103117506,
+     0.6575239808153477
+    ],
+    "usd_per_task": 0.004966779196642686
+   },
+   "flagged: strong model, base graph": {
+    "success": 0.8069544364508393,
+    "success_95": [
+     0.7553956834532374,
+     0.854916067146283
+    ],
+    "usd_per_task": 0.017391859232613906
+   },
+   "random flag, same rate: base graph again": {
+    "success": 0.6151079136690647,
+    "success_95": [
+     0.552757793764988,
+     0.6774580335731415
+    ],
+    "usd_per_task": 0.004421390973552094
+   },
+   "oracle flag: base graph again": {
+    "success": 0.7002398081534772,
+    "success_95": [
+     0.6402877697841727,
+     0.7601918465227818
+    ],
+    "usd_per_task": 0.004453276498800959
+   },
+   "oracle flag: selected specialist": {
+    "success": 0.7170263788968825,
+    "success_95": [
+     0.6594724220623501,
+     0.7721822541966427
+    ],
+    "usd_per_task": 0.004490751318944844
+   },
+   "oracle flag: strong model": {
+    "success": 0.8573141486810552,
+    "success_95": [
+     0.8105515587529976,
+     0.9016786570743405
+    ],
+    "usd_per_task": 0.01352785323741007
+   },
+   "flagged: best specialist per task in hindsight": {
+    "success": 0.8057553956834532,
+    "success_95": [
+     0.7565947242206235,
+     0.8537170263788969
+    ],
+    "usd_per_task": 0.004966779196642686
+   }
+  },
+  "contrasts": {
+   "flagged: selected specialist MINUS flagged: base graph again": {
+    "mean": 0.014388489208633094,
+    "ci": [
+     -0.011990407673860911,
+     0.0407673860911271
+    ],
+    "usd_difference": 7.24736211031177e-05
+   },
+   "flagged: random specialist MINUS flagged: base graph again": {
+    "mean": -0.04106714628297362,
+    "ci": [
+     -0.06535146882494004,
+     -0.017835731414868106
+    ],
+    "usd_difference": 5.877248201438881e-05
+   },
+   "flagged: base graph again MINUS base only": {
+    "mean": 0.02877697841726619,
+    "ci": [
+     0.016786570743405275,
+     0.04079736211031186
+    ],
+    "usd_difference": 0.002101735731414868
+   },
+   "flagged: base graph again MINUS random flag, same rate: base graph again": {
+    "mean": 0.02877697841726619,
+    "ci": [
+     0.016786570743405275,
+     0.04079736211031186
+    ],
+    "usd_difference": 0.00048661574107620315
+   },
+   "flagged: strong model, base graph MINUS flagged: base graph again": {
+    "mean": 0.1630695443645084,
+    "ci": [
+     0.11870503597122302,
+     0.20983213429256595
+    ],
+    "usd_difference": 0.01248385251798561
+   },
+   "flagged: selected specialist MINUS base only": {
+    "mean": 0.04316546762589928,
+    "ci": [
+     0.017985611510791366,
+     0.0683453237410072
+    ],
+    "usd_difference": 0.0021742093525179856
+   },
+   "flagged: best specialist per task in hindsight MINUS flagged: base graph again": {
+    "mean": 0.1618705035971223,
+    "ci": [
+     0.12709832134292565,
+     0.19664268585131894
+    ],
+    "usd_difference": 5.877248201438881e-05
+   }
+  }
+ },
+ "plancraft": {
+  "tasks": 117,
+  "graphs": [
+   "pc-g0-incremental",
+   "pc-g1-plan-act",
+   "pc-g2-gate-act",
+   "pc-g3-compact",
+   "pc-g4-review",
+   "pc-g5-review-fresh",
+   "pc-g6-judge-retry",
+   "pc-g7-judge-reflect",
+   "pc-g8-judge-restart"
+  ],
+  "flag_rate": 0.5982905982905983,
+  "flag_precision_base_failed_given_flag": 0.7142857142857143,
+  "flag_recall_flag_given_base_failed": 1.0,
+  "selected_specialist_by_fold": {
+   "0": "pc-g1-plan-act",
+   "1": "pc-g7-judge-reflect"
+  },
+  "second_attempt_success_on_flagged_tasks": {
+   "pc-g0-incremental": 0.3709150326797386,
+   "pc-g1-plan-act": 0.443218954248366,
+   "pc-g2-gate-act": 0.3929738562091503,
+   "pc-g3-compact": 0.3713235294117647,
+   "pc-g4-review": 0.3643790849673203,
+   "pc-g5-review-fresh": 0.3574346405228758,
+   "pc-g6-judge-retry": 0.3856209150326797,
+   "pc-g7-judge-reflect": 0.4133986928104575,
+   "pc-g8-judge-restart": 0.443218954248366
+  },
+  "strong_model_on_flagged_tasks": 0.9787581699346406,
+  "arms": {
+   "base only": {
+    "success": 0.5726495726495726,
+    "success_95": [
+     0.48717948717948717,
+     0.6538461538461539
+    ],
+    "usd_per_task": 0.000519102564102564
+   },
+   "flagged: base graph again": {
+    "success": 0.6239316239316239,
+    "success_95": [
+     0.5384615384615384,
+     0.7094017094017094
+    ],
+    "usd_per_task": 0.0008047948717948719
+   },
+   "flagged: selected specialist": {
+    "success": 0.6452991452991453,
+    "success_95": [
+     0.5641025641025641,
+     0.7264957264957265
+    ],
+    "usd_per_task": 0.0009607008547008548
+   },
+   "flagged: random specialist": {
+    "success": 0.6388888888888888,
+    "success_95": [
+     0.5603498931623931,
+     0.7174145299145299
+    ],
+    "usd_per_task": 0.0010005486111111111
+   },
+   "flagged: strong model, base graph": {
+    "success": 0.9871794871794872,
+    "success_95": [
+     0.9658119658119658,
+     1.0
+    ],
+    "usd_per_task": 0.0024547350427350434
+   },
+   "random flag, same rate: base graph again": {
+    "success": 0.5726495726495726,
+    "success_95": [
+     0.48717948717948717,
+     0.6538461538461539
+    ],
+    "usd_per_task": 0.0008296767477536707
+   },
+   "oracle flag: base graph again": {
+    "success": 0.6239316239316239,
+    "success_95": [
+     0.5384615384615384,
+     0.7094017094017094
+    ],
+    "usd_per_task": 0.0007712820512820513
+   },
+   "oracle flag: selected specialist": {
+    "success": 0.6452991452991453,
+    "success_95": [
+     0.5641025641025641,
+     0.7264957264957265
+    ],
+    "usd_per_task": 0.0009221025641025641
+   },
+   "oracle flag: strong model": {
+    "success": 0.9871794871794872,
+    "success_95": [
+     0.9658119658119658,
+     1.0
+    ],
+    "usd_per_task": 0.002278970085470086
+   },
+   "flagged: best specialist per task in hindsight": {
+    "success": 0.7649572649572649,
+    "success_95": [
+     0.6965811965811965,
+     0.8333333333333334
+    ],
+    "usd_per_task": 0.0010005486111111111
+   }
+  },
+  "contrasts": {
+   "flagged: selected specialist MINUS flagged: base graph again": {
+    "mean": 0.021367521367521368,
+    "ci": [
+     -0.017094017094017096,
+     0.0641025641025641
+    ],
+    "usd_difference": 0.00015590598290598286
+   },
+   "flagged: random specialist MINUS flagged: base graph again": {
+    "mean": 0.014957264957264958,
+    "ci": [
+     -0.010683760683760684,
+     0.042200854700854704
+    ],
+    "usd_difference": 0.0001957537393162392
+   },
+   "flagged: base graph again MINUS base only": {
+    "mean": 0.05128205128205128,
+    "ci": [
+     0.02564102564102564,
+     0.0811965811965812
+    ],
+    "usd_difference": 0.00028569230769230787
+   },
+   "flagged: base graph again MINUS random flag, same rate: base graph again": {
+    "mean": 0.05128205128205128,
+    "ci": [
+     0.02564102564102564,
+     0.0811965811965812
+    ],
+    "usd_difference": -2.4881875958798804e-05
+   },
+   "flagged: strong model, base graph MINUS flagged: base graph again": {
+    "mean": 0.36324786324786323,
+    "ci": [
+     0.2777777777777778,
+     0.452991452991453
+    ],
+    "usd_difference": 0.0016499401709401714
+   },
+   "flagged: selected specialist MINUS base only": {
+    "mean": 0.07264957264957266,
+    "ci": [
+     0.03418803418803419,
+     0.11538461538461539
+    ],
+    "usd_difference": 0.00044159829059829073
+   },
+   "flagged: best specialist per task in hindsight MINUS flagged: base graph again": {
+    "mean": 0.14102564102564102,
+    "ci": [
+     0.08547008547008547,
+     0.20085470085470086
+    ],
+    "usd_difference": 0.0001957537393162392
+   }
+  }
+ }
+}

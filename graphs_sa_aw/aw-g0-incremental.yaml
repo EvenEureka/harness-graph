@@ -1,0 +1,15 @@
+name: aw-g0-incremental
+description: AppWorld, incremental execution; the model writes a piece of code, sees its output, and goes on until it declares the task complete
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  execute:
+    type: aw_execute
+edges:
+- - docs
+  - execute
+  - next
+- - execute
+  - END
+  - done

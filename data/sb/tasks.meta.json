@@ -1,0 +1,46 @@
+{
+ "multi_file_tasks": 421,
+ "with_hosted_runs": 94,
+ "without": 327,
+ "picked": 300,
+ "quota": {
+  "cantools__cantools.0c6a7871": 8,
+  "life4__textdistance.c3aca916": 19,
+  "rsalmei__alive-progress.35853799": 26,
+  "python-openxml__python-docx.0cf6d71f": 15,
+  "lepture__mistune.bf54ef67": 21,
+  "django-money__django-money.835c1ab8": 26,
+  "theskumar__python-dotenv.2b8635b7": 26,
+  "scanny__python-pptx.278b47b1": 14,
+  "tobymao__sqlglot.036601ba": 26,
+  "Mimino666__langdetect.a1598f1a": 26,
+  "pygments__pygments.27649ebb": 7,
+  "lincolnloop__python-qrcode.456b01d4": 25,
+  "pylint-dev__astroid.b114f6b5": 12,
+  "marshmallow-code__apispec.8b421526": 25,
+  "gweis__isodate.17cb25eb": 24
+ },
+ "available": {
+  "Mimino666__langdetect.a1598f1a": 27,
+  "cantools__cantools.0c6a7871": 8,
+  "django-money__django-money.835c1ab8": 33,
+  "gweis__isodate.17cb25eb": 24,
+  "lepture__mistune.bf54ef67": 21,
+  "life4__textdistance.c3aca916": 19,
+  "lincolnloop__python-qrcode.456b01d4": 25,
+  "marshmallow-code__apispec.8b421526": 25,
+  "pygments__pygments.27649ebb": 7,
+  "pylint-dev__astroid.b114f6b5": 12,
+  "python-openxml__python-docx.0cf6d71f": 15,
+  "rsalmei__alive-progress.35853799": 33,
+  "scanny__python-pptx.278b47b1": 14,
+  "theskumar__python-dotenv.2b8635b7": 33,
+  "tobymao__sqlglot.036601ba": 31
+ },
+ "files_per_task": {
+  "2": 286,
+  "3": 14
+ },
+ "tasks_sha256": "070cbcbe12c67862ea737058e17729597cbe09bf5b9eda7196424286fd7b516f",
+ "seed": 20261208
+}

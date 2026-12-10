@@ -1,0 +1,40 @@
+{
+ "split": "88dd4152d7fed5d92b9f8436bdb65c20eb0a66c25fff146496c8a34621a46b67",
+ "heldout_tasks": "15ce77a280af32ae31313044f4c21d00543c0600828f3aff9159b266a756258f",
+ "lessons": "0e3ab33405d1e42260e05e54d4596e1f3989dd4bd96d6df07058cd2fcc661e1a",
+ "router_prompt": "a66c7d867855bd6ce6a0461a6de6d7245d055b1a1e048aea0e117ab7fb423343",
+ "sa_router.py": "55e0cb990293e8d5a28944ce3d624108dafef487888edfe3a87b23361c8c240b",
+ "graphs": {
+  "pc-g0-incremental.yaml": "7b17e646dd6115592bc237b457648ce4bd2e75d66a7a3ac1df9abaebcb8c87c3",
+  "pc-g1-plan-act.yaml": "4e216d2cd8c0b96c8099fa7e98631d43a704f1e5760471a2d32d3d591e8edf5c",
+  "pc-g2-gate-act.yaml": "07779d5659b629bc8f6e26e528f634404eb59ea4261a48000af172425a9a3e70",
+  "pc-g3-compact.yaml": "95cb691cf8d8cc970a5f28b20f69585daa0f26c45711d4c6b2a7060b7bd2db5f",
+  "pc-g4-review.yaml": "ac1d66785d0880e9d8835ccbc5075bc1cbc96b2cf3779a121a38db20e0beaad5",
+  "pc-g5-review-fresh.yaml": "129a08b039cdb853dee03abcb9137f66d9cc7d8df2ada7513e8d6371e5542c8c",
+  "pc-g6-judge-retry.yaml": "57433a1af97606f31daa074d29b99d68e782cb23a20929d74c4ac663ab8e1cd3",
+  "pc-g7-judge-reflect.yaml": "57d8bfde158913f522910d66fdaa54d156bc769eb9f82cd9af463367e2787f45",
+  "pc-g8-judge-restart.yaml": "cb79093295b4f471611b2cc9a0e4853709c1211a9823e44b59147e39a6a560dd",
+  "prompt.json": "21f8399074e253a24d850a4bf07b9a094447b795fa90b0378c9863c495fa906b"
+ },
+ "router_call": {
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "visible_output_tokens": 400,
+  "added_for_hidden_reasoning": 2048,
+  "sampling": "provider default temperature and top_p",
+  "seed": "sha256('router/<bench>/<task>/<run>')[:7]"
+ },
+ "transcript": {
+  "piece_chars": 1500,
+  "head_chars": 6000,
+  "tail_chars": 20000
+ },
+ "fresh_runs": [
+  10,
+  11,
+  12,
+  13
+ ],
+ "second_run_offset": 10,
+ "fallback": "a reply without a readable decision line is UNPARSED and treated as KEEP"
+}

@@ -1,0 +1,37 @@
+name: aw-g8-judge-restart
+description: 'AppWorld, like aw-g7, but after the diagnosis the attempt is discarded: a fresh task world and a fresh conversation that holds only the diagnosis'
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  execute:
+    type: aw_execute
+    max_visits: 3
+  judge:
+    type: aw_judge
+    max_visits: 2
+  reflect:
+    type: aw_reflect
+    max_visits: 2
+  reset:
+    type: aw_reset
+    max_visits: 2
+edges:
+- - docs
+  - execute
+  - next
+- - execute
+  - judge
+  - done
+- - judge
+  - END
+  - pass
+- - judge
+  - reflect
+  - fail
+- - reflect
+  - reset
+  - next
+- - reset
+  - execute
+  - next

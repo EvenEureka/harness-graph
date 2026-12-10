@@ -1,0 +1,43 @@
+name: pc-g7-judge-reflect
+description: PlanCraft, like pc-g6, but the agent must diagnose the rejection before it continues
+entry: act
+nodes:
+  act:
+    type: pc_act
+    allow_impossible: true
+  judge:
+    type: pc_judge
+    max_visits: 2
+  reflect:
+    type: pc_reflect
+edges:
+- - act
+  - END
+  - crafted
+- - act
+  - END
+  - cap
+- - act
+  - END
+  - format
+- - act
+  - END
+  - context
+- - act
+  - judge
+  - declared
+- - judge
+  - END
+  - pass
+- - judge
+  - reflect
+  - fail
+- - judge
+  - END
+  - cap
+- - reflect
+  - act
+  - next
+- - reflect
+  - END
+  - cap

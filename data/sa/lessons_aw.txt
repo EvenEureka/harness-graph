@@ -1,0 +1,19 @@
+1. Keep a result when the transcript shows every requirement fulfilled, successful API responses, and, where needed, verification of recipients, quantities, dates and final state. A completion call alone is not proof.
+
+2. Retry when the assistant explicitly reports failure, stops after an unresolved error, or leaves a requested action undone. An inability to authenticate or a refusal to proceed is a failure signal, though a fresh attempt may face the same obstacle.
+
+3. Look for subtler omissions: wrong date range, incomplete pagination, unmatched names, missing attachments, incorrect shares or quantities, and drafts created without evidence they were actually scheduled. A confident completion message can still mask these errors.
+
+4. When failure is likely but its cause is unclear, prefer **aw-g7-judge-reflect** or **aw-g5-review-fresh**: they have the strongest aggregate fresh-run results on failed first attempts, though success remains uncertain.
+
+5. For multi-step work with overlooked requirements, use **aw-g4-review** or **aw-g5-review-fresh**; for a concrete error or incomplete action that a judge might diagnose, consider **aw-g6-judge-retry** or **aw-g7-judge-reflect**. The examples are too small to establish a reliable winner for each subtype.
+
+6. For straightforward lookups, scheduling, or purchases stopped by a questionable cart or payment assumption, **aw-g0-incremental**, **aw-g4-review**, and **aw-g5-review-fresh** sometimes succeed on retry. Verify the transcript rather than assuming the obstacle is real or safely removable.
+
+7. Consider **aw-g1-plan-execute** for dependency-heavy work or difficult information lookup, but not as a general default: its aggregate retry success is below incremental and review harnesses.
+
+8. Reserve **aw-g2-program-rewrite** for code or operation-sequence failures where rewriting a whole program may help; it helped in a few cases but performed poorly overall. **aw-g3-compact** has no clear general advantage over **aw-g0-incremental**.
+
+9. Use **aw-g8-judge-restart** selectively when a fresh world informed by a diagnosis may escape a specific dead end; its aggregate retry performance is low, and the evidence does not show a broad advantage.
+
+10. If the first run visibly satisfies the task, keep it: even the best fresh harness can fail. For tasks where all harnesses repeatedly failed, no reliable harness difference is established; a retry is a gamble, not a guaranteed fix.

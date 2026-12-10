@@ -1,0 +1,375 @@
+{
+ "tasks": 300,
+ "seeds": [
+  0,
+  1
+ ],
+ "repositories": 15,
+ "arms_left_out_incomplete": {},
+ "collection_overhead_usd_outside_arm_costs": 0.8503,
+ "arms": {
+  "B1": {
+   "what": "single loop, small model",
+   "repaired": 76.67,
+   "ci95": [
+    66.73,
+    85.47
+   ],
+   "usd_per_task": 0.00752
+  },
+  "B2": {
+   "what": "orchestrator + workers + integrator, small model",
+   "repaired": 90.0,
+   "ci95": [
+    81.13,
+    97.27
+   ],
+   "usd_per_task": 0.00807
+  },
+  "B3": {
+   "what": "B2 with the strong model as orchestrator",
+   "repaired": 90.17,
+   "ci95": [
+    81.8,
+    96.95
+   ],
+   "usd_per_task": 0.01021
+  },
+  "B4": {
+   "what": "B1, then small model continues",
+   "repaired": 85.67,
+   "ci95": [
+    77.01,
+    92.78
+   ],
+   "usd_per_task": 0.01173
+  },
+  "B5": {
+   "what": "B1, then strong model continues, patch kept",
+   "repaired": 99.67,
+   "ci95": [
+    99.15,
+    100.0
+   ],
+   "usd_per_task": 0.02059
+  },
+  "B6": {
+   "what": "B1, then strong model continues, repository restored",
+   "repaired": 99.83,
+   "ci95": [
+    99.42,
+    100.0
+   ],
+   "usd_per_task": 0.02131
+  },
+  "B7": {
+   "what": "single loop, strong model",
+   "repaired": 99.0,
+   "ci95": [
+    97.67,
+    100.0
+   ],
+   "usd_per_task": 0.02552
+  },
+  "B8": {
+   "what": "control: single loop, small model, the orchestrator's evidence up front, four visits",
+   "repaired": 85.83,
+   "ci95": [
+    77.02,
+    93.45
+   ],
+   "usd_per_task": 0.00693
+  },
+  "B9": {
+   "what": "control: B2's stored plan, one worker for every part, same integrator (a one-part B2 run is its own B9 unit)",
+   "repaired": 90.5,
+   "ci95": [
+    82.72,
+    97.08
+   ],
+   "usd_per_task": 0.00738
+  }
+ },
+ "contrasts": {
+  "B2 - B1": {
+   "what": "organizational package at an equal call cap",
+   "points": 13.33,
+   "ci95": [
+    8.36,
+    19.22
+   ],
+   "usd_per_task_difference": 0.00055
+  },
+  "B3 - B2": {
+   "what": "orchestrator model",
+   "points": 0.17,
+   "ci95": [
+    -2.15,
+    2.27
+   ],
+   "usd_per_task_difference": 0.00214
+  },
+  "B5 - B4": {
+   "what": "second-stage model",
+   "points": 14.0,
+   "ci95": [
+    7.12,
+    22.38
+   ],
+   "usd_per_task_difference": 0.00885
+  },
+  "B5 - B6": {
+   "what": "keeping the first stage's patch",
+   "points": -0.17,
+   "ci95": [
+    -0.76,
+    0.37
+   ],
+   "usd_per_task_difference": -0.00072
+  },
+  "B4 - B1": {
+   "what": "50 more calls of the same model",
+   "points": 9.0,
+   "ci95": [
+    5.87,
+    12.05
+   ],
+   "usd_per_task_difference": 0.00421
+  },
+  "B5 - B1": {
+   "what": "strong second stage after the check",
+   "points": 23.0,
+   "ci95": [
+    14.35,
+    32.73
+   ],
+   "usd_per_task_difference": 0.01307
+  },
+  "B8 - B1": {
+   "what": "evidence up front and a fourth visit, one conversation",
+   "points": 9.17,
+   "ci95": [
+    5.8,
+    12.97
+   ],
+   "usd_per_task_difference": -0.00059
+  },
+  "B2 - B8": {
+   "what": "the team against the stronger single loop",
+   "points": 4.17,
+   "ci95": [
+    0.77,
+    8.4
+   ],
+   "usd_per_task_difference": 0.00114
+  },
+  "B2 - B9": {
+   "what": "giving the plan's parts to separate workers",
+   "points": -0.5,
+   "ci95": [
+    -1.99,
+    0.96
+   ],
+   "usd_per_task_difference": 0.00069
+  },
+  "B9 - B8": {
+   "what": "plan, worker and fresh integrator against one conversation",
+   "points": 4.67,
+   "ci95": [
+    1.35,
+    8.88
+   ],
+   "usd_per_task_difference": 0.00045
+  },
+  "B5 - B7": {
+   "what": "cascade against the strong model alone",
+   "points": 0.67,
+   "ci95": [
+    -0.19,
+    1.77
+   ],
+   "usd_per_task_difference": -0.00494
+  },
+  "B7 - B1": {
+   "what": "model",
+   "points": 22.33,
+   "ci95": [
+    14.12,
+    31.49
+   ],
+   "usd_per_task_difference": 0.01801
+  }
+ },
+ "activation": {
+  "B1": {
+   "runs": 600,
+   "terminal_check": {
+    "pass": 458,
+    "new_test_failures": 137,
+    "empty_diff": 3,
+    "tests_did_not_finish": 2
+   },
+   "exit": {
+    "end": 456,
+    "model_call_budget": 39,
+    "format_errors": 1,
+    "visit_cap": 104
+   },
+   "check_visits_mean": 1.78,
+   "runs_sent_back_by_the_check": 0.595,
+   "mean_calls": 18.9
+  },
+  "B7": {
+   "runs": 600,
+   "terminal_check": {
+    "pass": 594,
+    "new_test_failures": 6
+   },
+   "exit": {
+    "end": 594,
+    "visit_cap": 5,
+    "model_call_budget": 1
+   },
+   "check_visits_mean": 1.44,
+   "runs_sent_back_by_the_check": 0.425,
+   "mean_calls": 10.5
+  },
+  "B8": {
+   "runs": 600,
+   "terminal_check": {
+    "pass": 516,
+    "new_test_failures": 79,
+    "empty_diff": 5
+   },
+   "exit": {
+    "end": 515,
+    "model_call_budget": 28,
+    "visit_cap": 56,
+    "format_errors": 1
+   },
+   "check_visits_mean": 1.72,
+   "runs_sent_back_by_the_check": 0.45,
+   "mean_calls": 15.5
+  },
+  "second_stage": {
+   "b1_runs": 600,
+   "entered": 142,
+   "share": 0.237,
+   "entered_but_grader_accepts_b1": 2,
+   "not_entered_but_grader_rejects_b1": 0
+  },
+  "B4": {
+   "runs": 142,
+   "repaired_of_entered": 39.44,
+   "mean_calls": 17.5,
+   "exit": {
+    "model_call_budget": 26,
+    "end": 56,
+    "visit_cap": 60
+   },
+   "usd_per_entered_run": 0.01781
+  },
+  "B5": {
+   "runs": 142,
+   "repaired_of_entered": 98.59,
+   "mean_calls": 7.1,
+   "exit": {
+    "end": 140,
+    "visit_cap": 2
+   },
+   "usd_per_entered_run": 0.05522
+  },
+  "B6": {
+   "runs": 142,
+   "repaired_of_entered": 99.3,
+   "mean_calls": 7.5,
+   "exit": {
+    "end": 141,
+    "visit_cap": 1
+   },
+   "usd_per_entered_run": 0.05827
+  },
+  "B2": {
+   "runs": 600,
+   "subgoals": {
+    "2": 240,
+    "1": 295,
+    "3": 65
+   },
+   "orchestrator_unparsed": 0,
+   "merged_check_passed_without_integrator": 0.27,
+   "worker_diffs_empty": 0.044,
+   "worker_diffs_merged": 0.955,
+   "workers_stopped_by_their_cap": 0.068,
+   "mean_integrator_calls": 10.1,
+   "mean_calls": 24.2,
+   "usd_by_role_per_run": {
+    "orchestrator": 0.00035,
+    "workers": 0.00362,
+    "integrator": 0.0041
+   }
+  },
+  "B3": {
+   "runs": 600,
+   "subgoals": {
+    "2": 322,
+    "1": 181,
+    "3": 97
+   },
+   "orchestrator_unparsed": 0,
+   "merged_check_passed_without_integrator": 0.37,
+   "worker_diffs_empty": 0.042,
+   "worker_diffs_merged": 0.957,
+   "workers_stopped_by_their_cap": 0.058,
+   "mean_integrator_calls": 8.5,
+   "mean_calls": 24.4,
+   "usd_by_role_per_run": {
+    "orchestrator": 0.00258,
+    "workers": 0.00421,
+    "integrator": 0.00343
+   }
+  },
+  "B9": {
+   "runs": 305,
+   "note": "the units run anew (plans with two or three parts) only",
+   "subgoals": {
+    "2": 240,
+    "3": 65
+   },
+   "orchestrator_unparsed": 0,
+   "merged_check_passed_without_integrator": 0.702,
+   "worker_diffs_empty": 0.007,
+   "worker_diffs_merged": 0.993,
+   "workers_stopped_by_their_cap": 0.013,
+   "mean_integrator_calls": 4.3,
+   "mean_calls": 16.6,
+   "usd_by_role_per_run": {
+    "orchestrator": 0.00036,
+    "workers": 0.00396,
+    "integrator": 0.00163
+   }
+  }
+ },
+ "multi_part_plans": {
+  "weighting": "eligible task-seed units",
+  "units": 305,
+  "B1": 91.8,
+  "B2": 94.43,
+  "B9": 95.41,
+  "B2 - B9": {
+   "points": -0.98,
+   "ci95": [
+    -4.33,
+    1.84
+   ]
+  },
+  "merged_check_passed_without_integrator": {
+   "B2": 0.472,
+   "B9": 0.702
+  },
+  "mean_calls": {
+   "B2": 24.8,
+   "B9": 16.6
+  }
+ }
+}

@@ -7,7 +7,7 @@ import pytest
 
 from harness_graph import END, Budget, Graph, MockLLM, load_battery, run_episode
 from harness_graph import prompts as P
-from harness_graph.check import parse_failures
+from harness_graph.check import parse_failures, parse_suite, suite_reply
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK = {"instance_id": "repo.bug1", "problem_statement": "add() returns the wrong sum."}
@@ -31,10 +31,10 @@ class FakeWS:
         elif command.startswith("[ -f /tmp/repro.py ]"):
             out = "" if self.repro_rc is None else f"RC={self.repro_rc}\nAssertionError"
         elif "pytest" in command and "-rfE" in command and self.hangs_after_edit and self.changed:
-            out = "collecting ...\n"                      # no summary line: the suite did not finish
+            out = "__HG_TAIL\ncollecting ...\n\n__HG_PYTEST_RC=137\n"      # no summary line: the suite did not finish
         elif "pytest" in command and "-rfE" in command:
             failing = self.failures | (self.breaks_tests if self.changed else set())
-            out = "".join(f"FAILED {t} - assert\n" for t in sorted(failing)) + "3 passed in 0.10s\n"
+            out = suite_reply(failing)
         elif command.startswith("EDIT"):
             self.changed, out = True, "edited"
             if "FIXREPRO" in command:
@@ -242,10 +242,27 @@ def test_every_battery_graph_finishes_with_a_competent_model(g):
 
 
 def test_parse_failures_and_observation_truncation():
-    log = "FAILED tests/a.py::t1 - assert 1\nERROR tests/b.py - ImportError\n2 failed, 1 error, 5 passed in 1.2s\n"
-    assert parse_failures(log) == {"tests/a.py::t1", "tests/b.py"}
+    log = suite_reply(["tests/a.py::t1", "tests/c.py::t[a b]"], passed=5, errors=["tests/b.py"])
+    assert parse_failures(log) == {"tests/a.py::t1", "tests/c.py::t[a b]", "tests/b.py"}      # an id keeps its spaces
     assert parse_failures("Traceback (most recent call last): boom") is None
-    assert parse_failures("7 passed in 0.3s\n") == set()
+    assert parse_failures("7 passed in 0.3s\n") is None                    # a summary without pytest's exit status
+    assert parse_failures(suite_reply([], passed=7)) == set()
+    # the exit status decides, and rows and summary have to agree
+    assert parse_suite(suite_reply([], passed=7, rc=1)) == (None, "summary counts 0 failures, the log lists 0")
+    assert parse_suite(suite_reply(["t::a"], rc=0))[0] is None
+    assert parse_suite(suite_reply([], passed=0, rc=5))[0] is None          # no test was collected
+    assert parse_suite("FAILED t::a - x\n__HG_TAIL\nprint('3 passed')\n\n__HG_PYTEST_RC=1\n")[0] is None
+    cut = "FAILED t::a - x\n__HG_TAIL\n2 failed, 1 passed in 0.2s\n\n__HG_PYTEST_RC=1\n"
+    assert parse_suite(cut) == (None, "summary counts 2 failures, the log lists 1")
+    assert parse_suite(suite_reply([], passed=0, errors=["tests/b.py"], rc=2))[0] == {"tests/b.py"}    # collection error
+    assert parse_suite(suite_reply([], passed=4, rc=2))[0] is None          # interrupted
+    runtime = "ERROR tests/a.py::t - KeyboardInterrupt\n__HG_TAIL\n!!! KeyboardInterrupt !!!\n1 error in 0.2s\n\n__HG_PYTEST_RC=2\n"
+    assert parse_suite(runtime) == (None, "interrupted (exit status 2 without a collection error)")
+    from harness_graph.check import row_id
+    assert row_id("tests/a.py::t[a - b] - assert 1 == 2") == "tests/a.py::t[a - b]" and row_id("tests/a.py::t - x[0] - y") == "tests/a.py::t"
+    assert row_id("tests/a.py::t[p]") == "tests/a.py::t[p]" and row_id("tests/b.py") == "tests/b.py"
+    late = "FAILED t::a - x\n__HG_TAIL\n1 failed, 2 passed, 3 warnings in 0.2s\nplugin: report written\n\n__HG_PYTEST_RC=1\n"
+    assert parse_suite(late) == ({"t::a"}, "")                              # a plugin line after the summary
     obs = P.observation({"output": "a" * 30000, "returncode": 0, "timed_out": False})
     assert len(obs) < 11000 and "<elided_chars>20000</elided_chars>" in obs
     assert "timed out" in P.observation({"output": "", "returncode": 137, "timed_out": True})

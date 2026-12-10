@@ -1,0 +1,37 @@
+{
+ "split": "88dd4152d7fed5d92b9f8436bdb65c20eb0a66c25fff146496c8a34621a46b67",
+ "heldout_tasks": "8c323eff42be3539c6dd7b0602704d88d576f2001c0e2995b696cb9a76d63f07",
+ "lessons": "d4a70c7adf114f28d40c4c08444b9f9d8c3563e5f1c7dfd37f882870f69e80b2",
+ "router_prompt": "b6e2c0a74f13a6e9b5a7a82fb181e86fcb6630ac8072f57807432394cb3e1ebd",
+ "sa_router.py": "55e0cb990293e8d5a28944ce3d624108dafef487888edfe3a87b23361c8c240b",
+ "graphs": {
+  "aw-g0-incremental.yaml": "4be24be2e527f6bf558d333969bb40a15c7a1855dd7644d95e7b2e93eda0b570",
+  "aw-g1-plan-execute.yaml": "805e30db155a9ae4f9f342a69b45b604c97bf409420d048459ad855ca4facc35",
+  "aw-g2-program-rewrite.yaml": "4f343bd015e97578e55db0265b9f9bbd3de49c931b4af3e57391f6d4df66d4a3",
+  "aw-g3-compact.yaml": "e5dc79a2896eae67cefe048dd20ef51b364a0a2323a73c41f17dd1e5d0d45c52",
+  "aw-g4-review.yaml": "6bd11bb39e4b1f8e998c2d95a1c5030be7e8c6876dbde6bb4516d0c3b62753e4",
+  "aw-g5-review-fresh.yaml": "d9f2c75e1d93c7ff4cadf71d04e2e8c4bc6b88a9f60b390c256e6b4d77447464",
+  "aw-g6-judge-retry.yaml": "4a28cf65836d0e50bc11986338978e09c114eb7c61c580a7763f3d76251243c4",
+  "aw-g7-judge-reflect.yaml": "c1e32861cb633aab0cf121efc42783431c7bf61c7ed12829c107cec252cc5d34",
+  "aw-g8-judge-restart.yaml": "523a0024ee87fba6001290dd747d84bc96896d12e61ddeb8e2e1086df67f92a9"
+ },
+ "router_call": {
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "visible_output_tokens": 400,
+  "added_for_hidden_reasoning": 2048,
+  "sampling": "provider default temperature and top_p",
+  "seed": "sha256('router/<bench>/<task>/<run>')[:7]"
+ },
+ "transcript": {
+  "piece_chars": 1500,
+  "head_chars": 6000,
+  "tail_chars": 20000
+ },
+ "fresh_runs": [
+  10,
+  11
+ ],
+ "second_run_offset": 10,
+ "fallback": "a reply without a readable decision line is UNPARSED and treated as KEEP"
+}

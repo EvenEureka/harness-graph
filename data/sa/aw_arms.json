@@ -1,0 +1,1107 @@
+{
+ "base_runs": 420,
+ "flagged": 137,
+ "router_frequencies": {
+  "aw-g7-judge-reflect": 43,
+  "aw-g5-review-fresh": 91,
+  "aw-g6-judge-retry": 3
+ },
+ "arms": [
+  {
+   "task_id": "099174d_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "099174d_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "099174d_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "099174d_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "099174d_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "099174d_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "16be9ce_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "16be9ce_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "1b988ac_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "1b988ac_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "1b988ac_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "20c1328_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "20c1328_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "20c1328_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "20c1328_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "20c1328_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "20c1328_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "23d431c_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "23d431c_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g6-judge-retry",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "23d431c_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "23d431c_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "23d431c_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "245cb43_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "245cb43_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "245cb43_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "245cb43_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "245cb43_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "321ec38_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "321ec38_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "321ec38_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "365e0a3_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "383a053_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "383a053_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "383a053_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "4242c97_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g6-judge-retry",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "4ac4a8d_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "4ac4a8d_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "59bcfc8_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "59bcfc8_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "6474048_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "6474048_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "6d59d90_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7238049_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7238049_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7238049_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7238049_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7238049_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7264edc_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7264edc_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7b97e6d_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7b97e6d_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7e1be84_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7e1be84_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7e1be84_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7e1be84_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7e1be84_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "7e1be84_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "80acbaf_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "80acbaf_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "80acbaf_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "80acbaf_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "81be677_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "81be677_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "81be677_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "8a13317_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "92fe421_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "92fe421_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "92fe421_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "92fe421_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "953b296_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "953b296_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "96bf160_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "96bf160_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "98d2608_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "98d2608_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9a16324_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9aae7da_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9aae7da_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9aae7da_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9b2dc64_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9b2dc64_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9bf2c8a_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9ef034e_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9ef034e_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "9ef034e_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a1d3dfd_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a1d3dfd_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a1d3dfd_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a3ba388_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a3ba388_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a3ba388_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a3ba388_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a676f2a_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "a676f2a_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "ac62177_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "ac62177_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "ac62177_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "ac62177_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "adb1060_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "adb1060_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g6-judge-retry",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "adb1060_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g6-judge-retry",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "adb1060_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "adb1060_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "adb1060_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "af84964_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "af84964_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g6-judge-retry",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "b0934aa_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "b0934aa_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "b0934aa_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "b0934aa_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "ba46d91_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "ba46d91_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "c9458ed_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "c9458ed_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "c9458ed_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "c9458ed_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "cdaaea5_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g6-judge-retry",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "cdaaea5_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "e0fe09c_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "e0fe09c_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "efc3cea_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "efc3cea_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "efc3cea_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "efc3cea_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f6f2e67_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f6f2e67_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f6f2e67_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f6f2e67_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f86d850_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f86d850_1",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f86d850_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f86d850_3",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f99d726_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "f99d726_3",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "fa327a6_1",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g7-judge-reflect",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "fa327a6_2",
+   "run": 10,
+   "second_run": 20,
+   "router": "aw-g7-judge-reflect",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  },
+  {
+   "task_id": "fa327a6_2",
+   "run": 11,
+   "second_run": 21,
+   "router": "aw-g5-review-fresh",
+   "random": "aw-g5-review-fresh",
+   "base_again": "aw-g0-incremental"
+  }
+ ]
+}

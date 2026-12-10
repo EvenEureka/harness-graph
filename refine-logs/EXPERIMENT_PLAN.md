@@ -1228,3 +1228,325 @@ Deviations and corrections:
 4. Exploratory addition after the results (proposed in the claim audit, refine-logs/REVIEW_TOPOLOGY_CLAIMS_20261208.md):
    `scripts/pc_ext_selector.py`, per-task choice over all nine PlanCraft graphs on stored runs. Luna: hindsight 72.6% vs
    best fixed 63.8%; choice on a new run -1.4 [-4.3, 4.6] with two labelled runs, +1.0 [-1.1, 2.7] with one.
+
+## Round 2 (2026-12-08): engine fixes, Study A, Study B
+
+Source: `idea-stage/IDEA_REPORT.md` (design), `refine-logs/REVIEW_SYSTEM_AUDIT_20261208.md` (defects). The published
+report is not changed by this round. Spend: Study A cap $20, Study B cap $105, reserve $25, ledger ceiling $400.
+
+### Engine fixes made before any new run (no API)
+| Defect | Fix | Test |
+|---|---|---|
+| D2 AppWorld restart discarded the world, then could not afford a call | `_reset` asks `Ctx.cannot_afford` for the first call of the new attempt before the new world is built and again when it stands; only then is the earlier world discarded; otherwise the run stops, the earlier world stays and its completion is restored; the record carries `reset_declined` | `tests/test_engine_fixes.py` |
+| D10 judge reply without a verdict passed silently (AppWorld, PlanCraft) | the record keeps `verdict: UNPARSED` with `fallback: pass`; the rule is a node parameter `on_unparsed` (default `pass`) | same file |
+| D3 check read a loose summary line, lost pytest's exit status, cut the log at 300 lines | `check.TEST_CMD` returns every failure row, the last lines and pytest's exit status; `parse_suite` accepts status 0 and 1 (2 only with pytest's collection-error banner) and requires the summary's failure count to equal the rows; an id ends before ` - message`, after its parameter bracket if it has one. A check without a measured baseline still passes untested unless the graph sets `baseline: required` (Study B does) | `tests/test_executor.py::test_parse_failures...` |
+| D7 a failed diff read as an empty patch; files the agent created were left out | `Workspace.diff` raises on failure; with `new_files` the diff is every tracked change plus the Python files the agent created, built in a throw-away index from the initial commit (what the agent staged plays no part); the check then counts created Python files as changes and removes created test and test-configuration files; `inventory()` lists changed and untracked files | `tests/test_container.py` (real image) |
+| D6 a failed restore went unnoticed | `Workspace.restore` (tracked files back to the initial commit, untracked files that are not ignored removed) raises unless `git status` is clean; the SWE `reset` node also checks that the diff is empty | same |
+| PlanCraft runs had no seed | `pc_run.py --seeded` sends seed = sha256(episode id) + call number; recorded in the manifest | - |
+Open for Study B: terminal capture at the end of a run with a genuine continuation, worker branches and the shared budget ledger.
+
+### Study A protocol (frozen before the held-out runs)
+Question: after a finished base run, is a second attempt with a router-chosen graph better than a second attempt with
+the base graph on the same flagged runs?
+- System (nodes and edges). Base B = incremental graph, gpt-6-luna, run to its end. Edge B -> Router D, always, carries
+  the task text and B's transcript. Router D = one gpt-6-luna call (reasoning effort low, 400 visible output tokens plus 2,048 for hidden reasoning), prompt in
+  `scripts/sa_router.py` (`ROUTER`), nine graph descriptions, lessons file. Edge D -> END on `decision: KEEP`: B's
+  result stands. Edge D -> second attempt on `decision: <graph>`: carries the task only; the graph starts in a fresh
+  environment; its result replaces B's. No grader signal reaches D.
+- Split (frozen, `data/sa/split.json`, seed 20261208, made before any lesson was written). AppWorld Test-Challenge:
+  70 held-out scenarios (210 tasks), 69 discovery scenarios (207 tasks). PlanCraft test.small: 58 held-out, 59 discovery
+  tasks, split within (stratum, impossible).
+- Lessons: one gpt-6.1-terra call per benchmark on stored runs of discovery tasks only (45 first attempts with
+  transcript ends, grader outcomes and per-graph fresh-run success, plus the table of fresh-run success by graph);
+  frozen in `data/sa/lessons_<bench>.txt` with the case list and the prompt hash.
+- Development: the router is run on stored discovery base runs (run 0 and 1) and scored with stored fresh runs of the
+  other run index (`sa_analysis.py --mode stored`). These outcomes also informed the lessons and come from the engine
+  before the fixes: development evidence only. The prompt may change here. `sa_router.py freeze` then records the
+  hashes of split, lessons, prompt, graph files, this script and the call settings; held-out routing refuses any other state.
+- Completeness: arms are frozen and estimates are produced only on the complete panel (420 AppWorld and 232 PlanCraft
+  base runs with decisions, every flagged run with all its second attempts). Dollars per task use scored attempts;
+  the cost of attempts that did not end in a scored record is reported separately.
+- Transcript shown to D: AppWorld = model replies and outputs after the documentation step, each piece cut at 1,500
+  characters; PlanCraft = the conversation after the task message plus the environment's end status; both are cut to
+  6,000 head + 20,000 tail characters when longer. Parsing: the last line that starts with `decision:`; anything else is UNPARSED and treated
+  as KEEP; both are recorded.
+- Fresh held-out runs. Base: AppWorld runs 10 and 11 on 210 tasks, PlanCraft runs 10-13 on 58 tasks (seeded). Second
+  attempt of base run k = run k + 10 of the arm's graph on the same task (a fresh, independent run). Budgets as in the
+  nine-graph extension (AppWorld 50 calls and the token cap of that panel, PlanCraft 30 calls).
+- Arms (differ only in the second attempt of flagged runs): base graph again; router's graph; random = the router's
+  choices reassigned to the flagged runs by one seeded permutation (a run can draw its own; frozen in
+  `data/sa/<bench>_arms.json`; exact frequency match; one assignment, not an average over assignments); strong = gpt-6.1-terra with the base graph. Arms that name the
+  same graph for a run share that run.
+- Endpoints. Primary: router's graph minus base graph again, success on all held-out base runs, paired, 10,000 draws of
+  scenarios (AppWorld) or of tasks within strata (PlanCraft). Secondary: router minus random (individual assignment);
+  base again minus base only; strong minus base again; dollars per task with base run, router call and second attempt.
+  Reported next to every contrast: flag rate, share of flagged runs that had failed, router decision counts, unparsed count.
+- Engine: fixed engine above (the restart graph differs from the stored panel in the declined-restart case).
+- Spend: lessons $0.2, development router calls $0.5, base runs about $1.5, router $0.5, small-model second attempts
+  about $3, strong-model second attempts about $6; hard caps per file, total cap $20.
+
+### Study B protocol (frozen before the first hosted Study B run)
+Questions: on bugs that span several files, does an orchestrator with workers beat one loop at the same call cap, and
+what does a second stage add after a failed first stage, by model and by whether the first stage's patch is kept?
+- Tasks (frozen, `data/sb/tasks.jsonl`, sha256 070cbcbe..., `scripts/sb_tasks.py`, seed 20261208): 300 of the 327
+  tasks of `data/c1/confirm.jsonl` with two or more gold files and no hosted-model run in `results/raw`; equal
+  repository quotas lowered to what a repository has (7 to 26 per repository, 15 repositories; 286 tasks with two files,
+  14 with three). Two runs (seeds 0, 1). Tests visible. `data/sb/rehearsal.jsonl`: 40 other multi-file tasks for the
+  local rehearsal, never analysed.
+- Common to every arm: workspace = the task repository with the failing tests in place; check node =
+  `check.run_check` (diff not empty, changed files compile, reproduction script if any, visible suite against the
+  baseline measured on the healthy repository; baseline required); final diff = tracked changes plus Python files the
+  agent created; grading in a clean copy. After every arm ends, the same check is run once more on its workspace and
+  recorded (`terminal_check`). Code: `harness_graph/teamb.py`, `scripts/sb_run.py`, graph `graphs_sb/sb-check-retry.yaml`.
+- B1 single loop. Node `solve` (agent loop, gpt-6-luna) -> on the finish command -> node `check` -> pass: END; fail:
+  back to `solve` with the test output (3 visits each). 50 model calls.
+- B7 the same graph with gpt-6.1-terra.
+- Second stage (B4, B5, B6). Edge B1 -> second stage when B1's terminal check failed (never the grader): carries B1's
+  whole conversation, a copy of its workspace directory (repository and scratch files) and the check's feedback. The
+  conversation receives one message: the check's feedback, one sentence on the repository, "You have 50 more
+  responses". The same graph starts again at `solve` with fresh visit counts and 50 more calls.
+  B4: gpt-6-luna continues, patch kept. B5: gpt-6.1-terra continues, patch kept. B6: gpt-6.1-terra continues, repository
+  restored to the initial commit (the sentence says so; scratch files stay). A B1 run whose terminal check passed keeps
+  its outcome and cost in B4, B5 and B6. An engine error in a branch is retried once on a new copy.
+- B2 orchestrator with workers, all gpt-6-luna. Orchestrator O (one call): receives the task, the failing visible
+  tests (ids, the output of the first three) and the list of Python source files; writes up to three lines
+  `SUBGOAL <file>: <what>`. A reply without a readable line falls back to one worker with the whole task (recorded).
+  Edge O -> worker i for every subgoal: the task plus the worker's part and the names of the other parts. Worker i: an
+  agent loop in its own conversation on its own copy of the initial repository; ends on the finish command or its cap.
+  Edge worker i -> integrator, always: the worker's diff. Integrator I: `git apply` of every diff in order, all or
+  nothing per diff; the common check. pass: END. fail: I's own conversation (task, parts, what merged, the diffs that
+  did not, the check's feedback) walks the B1 graph from `solve`. Calls: O 1; workers 30 shared equally (30, 15 or 10
+  each); I may use what is left of 50 after the calls O and the workers actually made (at least 19).
+- B3 = B2 with gpt-6.1-terra as O; the code path is the same. Every arm has its own seeds (the episode id names the
+  arm), so B3 and B2, and B4, B5 and B6, are independent realizations, not common random streams.
+- Named differences inside B2 - B1 beyond those in the idea report: the orchestrator receives the failing tests' output
+  and a file list up front; the merged result is checked before any integrator call; every conversation has its own
+  wall-time allowance; a worker's file assignment is an instruction, not a write restriction.
+- Resume: the end state of a B1 run that needs a second stage (conversation, check verdict, workspace directory) is
+  written to disk before its record; a later start runs missing branches from it and never repeats a scored B1.
+  Analysis (`scripts/sb_analysis.py`): B4, B5 and B6 carry B1's outcome and cost when B1's terminal check passed, add
+  B1's cost otherwise, and an arm with a missing unit is left out of the estimates.
+- Contrasts (paired on task and seed; 10,000 draws of repositories with their tasks; runs of a task stay together):
+  B2 - B1 (organizational package at an equal call cap), B3 - B2 (orchestrator model), B5 - B4 (second-stage model),
+  B5 - B6 (keeping the first stage's patch), B5 against B7 (two policies; success and dollars side by side), B4 - B1
+  (50 more calls of the same model). Dollars per task for every arm; the B1 prefix is part of B4, B5 and B6.
+- Reported with every arm: how often its distinguishing part acted. B2/B3: number of subgoals, share of runs where the
+  merged check passed without the integrator, share of diffs that merged, integrator calls. Second stage: share of B1
+  runs that entered it, calls used. Check: verdict counts and reasons.
+- Order and gates. (1) Unit tests. (2) Local rehearsal with Qwen3.8-27B on rehearsal tasks: every arm's code path runs,
+  engine-error rate under 5%. (3) Codex reads the code. (4) Hosted smoke: 20 rehearsal tasks, one seed, all seven arms,
+  cap $6: measures dollars per run of every arm; the panel sizes below are confirmed or cut from those numbers.
+  (5) Panels under file-level caps, total $105. If the projection from the smoke exceeds the cap: B3 is cut first, then
+  the second stage is run on seed 0 only.
+
+### Study A held-out results and follow-ups (2026-12-09)
+Held-out read-out (registered): `results/summary/sa_aw_fresh.json`, `results/summary/sa_pc_fresh.json`; both reproduced
+by Codex from the raw records (thread 01a25889). Router's graph minus base graph again: AppWorld +1.4 [-1.2, 3.8],
+PlanCraft +2.2 [0.0, 5.2]. Base graph again minus base run only: +4.3 [1.7, 7.4], +3.0 [0.9, 5.6]. Strong model minus
+base graph again: +12.4 [7.4, 17.9], +25.4 [16.8, 34.5].
+Correction after the read-out: `sa_analysis.py` charged the second attempt's cost a second time in place of the
+router call's cost (AppWorld policy dollars overstated by $0.00067 per run, PlanCraft understated by $0.00006); the
+call's cost now has its own field and is charged on every unit of every two-attempt arm. Success numbers are unchanged.
+
+Follow-ups, written after the held-out results were seen (exploratory), proposed in the result discussion with Codex:
+- F1 fixed alternative graph. Question: does the router beat one fixed graph on its own flags? Arm: every flagged run
+  gets the graph the router chose most often on discovery data (AppWorld `aw-g5-review-fresh`, PlanCraft
+  `pc-g1-plan-act`). Missing cells: 17 + 6 (`data/sa/<bench>_cells_fixed_luna.txt`). Contrast: router - fixed.
+- F2 strong model on every run. Question: where does the cascade (base run, router flag, strong second attempt on
+  flags) sit against the strong model alone, in success and dollars? New cells: gpt-6.1-terra with the base graph on
+  the 283 + 165 runs the router kept (`data/sa/<bench>_cells_keep_terra.txt`); with the stored strong second attempts
+  on flagged runs this gives one strong attempt for every unit. Arms: small only, cascade, strong only; the strong-only
+  arm pays one strong attempt, the cascade pays base run, router call and the flagged strong attempts.
+- F3 (no new runs) the router's flags against rules read from the base run's end state (AppWorld: token-budget exit;
+  PlanCraft: target not crafted), and a hindsight bound over the measured second attempts.
+Caps: F1 $0.3, F2 AppWorld $9, PlanCraft $1.2; all inside the Study A allowance of $20. Script: `scripts/sa_followup.py`.
+- F4 which signal says where the strong model is worth its price (added 12-09 after F1-F3 were read with Codex;
+  exploratory). One gpt-6-luna call per held-out base run returns `score: N` (0-100, probability that the grader
+  rejects the attempt), once with the transcript and once from the task text alone (no lessons, no graph list).
+  Policy family: small model first, runs ranked by a signal, the top of the ranking gets one strong attempt until the
+  mean dollars per run reach the router cascade's dollars; nothing is fitted. Signals compared at that budget: score
+  with transcript, score from the task alone, tokens and model calls of the first attempt, the router's flag, random
+  order. A model-based signal pays its call on every run. Outcomes: the stored held-out records (every unit has a
+  small and a strong result). Script `scripts/sa_scorer.py`, cap $0.9.
+
+### Study A, F5: prospective test of the allocation finding (frozen 2026-12-09 before any F5 run)
+F4 read-out (exploratory, `results/summary/sa_<bench>_scorer.json`, reproduced by Codex): at the router cascade's
+dollars, escalation ranked by the transcript score reaches 81.5% on AppWorld against 71.7% for the task-only score
+(+9.9 [6.4, 14.3]) and 74.8% for first-attempt tokens (+6.8 [3.3, 11.4]); PlanCraft 92.7% against 73.7%.
+F5 design (proposed by Codex in the result discussion, thread 01a25889; checked by me):
+- Tasks: AppWorld `test_normal` (168 tasks, 56 scenarios; no record of any use in this project). 40 scenarios in
+  ascending SHA-256 of `sa-f5/20261209/<scenario id>`, all three tasks each: 120 tasks (`data/sa/f5_tasks.txt`),
+  two runs: 240 units.
+- Collection for every unit: small base run (gpt-6-luna, `aw-g0-incremental`, runs 30 and 31); one gpt-6-luna score
+  call with the transcript and one from the task text alone (the F4 prompts and settings, unchanged); one independent
+  gpt-6.1-terra attempt with the base graph from the original state (runs 40 and 41). Same episode caps as before
+  (50 calls, 200,000 tokens), reasoning effort low.
+- Estimand: the cost-standardized allocation curve of F4 (runs ranked by a signal, escalated from the top until the
+  mean dollars per run reach the budget, last run fractional; a retrospective curve, not an admission rule).
+  Budget, fixed as a rule: 52% of the panel's mean strong-only dollars per run. Ties: ascending SHA-256 of
+  `f5-tie/<task>/<run>`. Random escalation: its expected value, every run escalated with probability
+  q = clip((budget - mean base dollars) / mean strong dollars, 0, 1). A budget below a signal's fixed dollars, or above
+  what escalating every run costs, is reported as infeasible or saturated.
+- Primary contrast: transcript-score allocation minus task-only-score allocation at that budget, both paying their
+  score calls. Confirmed only if the two-sided 95% interval (10,000 paired draws of scenarios with their three tasks
+  and both runs; budget and allocations recomputed in every draw) has its lower bound above zero; otherwise "not
+  confirmed", saying whether the interval includes zero or lies below it.
+- Secondary: transcript score against tokens of the first attempt, against random escalation, against small only;
+  the strong model on every run as the accuracy and dollar reference. No non-inferiority claim.
+- An incomplete panel produces no estimate; no unit is dropped to meet the allowance.
+- Allowance: base $0.9, strong $5.1, scores $0.25 (total $6.25, inside what is left of Study A's $20).
+  Script: `scripts/sa_f5.py`.
+
+### Study A, F5 result (2026-12-09; `results/summary/sa_f5.json`, reproduced by Codex, thread 01a25889)
+240 units complete, $4.54. Budget $0.00852 per run. Success at that budget: transcript score 87.7%, task-only score
+85.0%, tokens of the first attempt 85.4%, random escalation 83.8%, small only 78.3% ($0.0020); strong on every run
+92.1% ($0.0164).
+- PRIMARY, transcript score minus task-only score: +2.7 [-0.4, 7.5]. Not confirmed; the interval includes zero.
+- Secondary: minus tokens +2.3 [-0.8, 5.8]; minus random escalation +3.9 [0.4, 7.6]; minus small only +9.3
+  [3.8, 15.6]; minus strong on every run -4.4 [-9.6, -1.3].
+- The transcript score still ranks failed first attempts better than the task-only score (AUC 0.825 against 0.577).
+  Codex's reading of why the dollar-matched gap shrank from F4: the small model fails less often on these tasks
+  (headroom to the strong model 14.2 points against 23.3 in F4), so less of the budget's benefit depends on the order.
+  Power: about 186 scenarios for 80% power at a 2.7-point gap; 16 unused `test_normal` scenarios remain.
+- Study A statement agreed with Codex: (1) the registered comparisons do not show the router's individual graph choice
+  beating fixed second attempts; (2) a second attempt helps, and the strong model is the largest lever; (3) allocation
+  by the transcript score had a large exploratory gain; the prospective test supports it over random escalation only,
+  not over the task-only score or tokens, and it stays below the strong model on every run.
+- Study A spending stops here (about $18.3 of $20). A replication on about 150 new scenarios (about $17) is the PI's
+  decision.
+Later edits to the exploratory scripts (no new model calls): `sa_analysis.py` cost correction applied to the stored
+summaries; `sa_scorer.py` reports random escalation as the mean of 200 orders and a status per signal (AppWorld
+transcript minus random +9.6 [6.7, 13.9]; task-only minus random -0.2 [-3.6, 3.6]; PlanCraft +12.4 [7.2, 15.6] and
+-6.6 [-12.2, -1.7]).
+
+### Study B collection record (2026-12-08/09)
+- Smoke (20 rehearsal tasks, one seed, seven arms): 92 records, no engine error, $1.09; projection for the panels
+  about $35, so no arm was cut.
+- Deviation 1, checkpoint crash. The cascade file stopped (exit 1) when the end state of a python-dotenv run could
+  not be archived: the repository's tests leave a file without read permission. Repair: `container.save` and
+  `online.clone_workspace` make the tree readable before copying; a failed checkpoint is recorded as an engine error
+  and the unit runs again. `sb_run.py --after-patch <manifest id>` accepts the records written before the repair. One
+  B1 unit was run again for this reason.
+- Deviation 2, team file. The team job was already running with the old code: 112 units (python-dotenv, and runs whose
+  baseline suite timed out) ended as engine errors, unscored, and were run again with the repaired code.
+- Deviation 3, strong file: two engine errors (one a model-side output-limit error) run again once.
+- Deviation 4, file allowances. The cascade file reached its strong-model allowance ($15) with second-stage units
+  missing. Running counts per file had been looked at during collection; no contrast was computed. The allowance was raised to $30 (small model $8 to $10; team small $10 to $12),
+  inside Study B's $105. No unit was dropped and no arm's definition changed.
+
+### Study B result (2026-12-09; `results/summary/sb.json`, reproduced by Codex, thread 01a25889)
+600 units per arm, complete. Repaired: B1 76.7%, B2 90.0%, B3 90.2%, B4 85.7%, B5 99.7%, B6 99.8%, B7 99.0%. Dollars per
+task: 0.0075, 0.0081, 0.0102, 0.0117, 0.0206, 0.0213, 0.0255.
+Contrasts: B2 - B1 +13.3 [8.4, 19.2]; B3 - B2 +0.2 [-2.2, 2.3] (merged check passes 37% against 27%, +10.0 [6.8, 13.9]);
+B5 - B4 +14.0 [7.1, 22.4]; B5 - B6 -0.2 [-0.8, 0.4]; B4 - B1 +9.0 [5.9, 12.1]; B5 - B7 +0.7 [-0.2, 1.8], dollars
+-0.0049 [-0.0113, +0.0030]; B2 - B4 +4.3 [-0.8, 9.6], dollars -0.0037 [-0.0070, -0.0008].
+What B2 - B1 does not identify (Codex's diagnostics): B1 uses 18.9 of 50 calls and 104 runs stop on the check's
+three-visit cap (102 not repaired); B2 repairs 82 of those 102, which is 82 of its 94 rescues. By B2's own number of
+parts: one part (295 units) +24.4 [15.3, 35.5], two (240) +3.8 [0.5, 7.4], three (65) -1.5 [-8.3, 3.4]; the strata are
+chosen by the orchestrator and differ in difficulty (B1 61%, 91%, 95%). B2 differs from B1 in evidence up front, a
+fresh integrator conversation, more allowed check rounds, the plan, and separate workers, all at once.
+The strong model is near ceiling on this task set, so B5, B6 and B7 separate on dollars only, and the B5 - B7 dollar
+interval includes zero.
+
+### Study B controls B8 and B9 (frozen 2026-12-09 before any control run; mechanism tests on a panel already read)
+Question: how much of B2 - B1 is left once the single loop gets B2's evidence and check rounds (B8), and does giving
+the plan's parts to separate workers matter (B9)? Same 300 tasks, seeds 0 and 1, gpt-6-luna, 50 model calls, same
+check, same grading. Proposed in the result discussion with Codex; follow-up tests, not an independent confirmation.
+- B8, single loop with the team's evidence and four visits. Node `solve` (agent loop) -> on the finish command -> node
+  `check` -> pass: END; fail: back to `solve` with the test output. Both nodes allow 4 visits (B1: 3); four is the
+  number of check rounds B2 allows (one merged check, three in the integrator's walk). Before `solve` starts, the first
+  user message also carries the text the orchestrator receives: the failing visible tests (ids, at most 20), the output
+  of the first three, the list of Python source files (`teamb.EVIDENCE`, the same construction `_evidence`). One
+  conversation, one workspace. B8 changes two things against B1 together (evidence, fourth visit).
+- B9, B2's plan with one worker. Edge stored B2 record -> B9: the parts (`team.subgoals`) of the latest scored B2 record
+  of the same task and seed; no orchestrator call is made, the stored call's tokens and dollars are carried in B9's
+  record (and are not charged to the spend ledger again). One worker, in its own conversation on its own copy of the
+  initial repository, receives every part (`teamb.WORKER_ALL`) and the whole worker allowance of 30 calls. Edge worker
+  -> integrator, always: the worker's diff. The integrator is B2's: `git apply`, the common check, on failure its own
+  conversation (same `INTEGRATE` text; the line on what merged reads "The changes of all parts are in the repository")
+  walks the B1 graph with what is left of 50 calls. For one-part plans, B9 is defined to retain B2's original
+  execution unchanged: the B2 record is the B9 unit (295 units); B9 is run on the 305 units with two or three parts.
+  B9 against B2 on those units is separate against combined execution of a fixed plan, with the differences in
+  context, per-worker allowance and merging that come with it. B8's evidence collection runs inside its wall-time
+  allowance (3,600 s; the suite and three tests take about a minute).
+- Contrasts (paired on task and seed, 10,000 draws of repositories): B8 - B1; B2 - B8 (what is left of the team's
+  advantage); B2 - B9 on all units and on the 305 multi-part units (separate workers for a fixed plan); B9 - B8.
+  No threshold decides anything; every contrast is reported with its interval. Reported with the arms: B8's exits,
+  check visits and calls; B9's merged-check pass share, integrator calls, worker exits.
+- Reading agreed in advance: the remaining gaps are reported with their intervals; a near-zero estimate alone does not
+  establish equivalence or sufficiency. B8 changes evidence and the fourth round together; B9 inherits the plan, the
+  worker-then-integrator handoff and the fresh context from B2. The multi-part estimate is weighted by eligible
+  task-seed units.
+- Order: unit tests; Codex reads the code and this section; hosted smoke on the 20 rehearsal tasks, seed 0 (B8 on all,
+  B9 on the multi-part plans stored in `results/raw/sb_smoke`), cap $0.6; panel file `results/raw/sb/controls.jsonl`,
+  allowance $10 (projection B8 about $5.5, B9 about $2.5), inside Study B's $105 (about $51 spent).
+
+### Study B controls, result (2026-12-09; `results/summary/sb.json`, reproduced by Codex, thread 01a25889)
+Smoke: 30 records, no engine error, $0.16. Panel: 600 B8 and 305 B9 units, complete, $5.86; two B9 units were refused
+by the provider (HTTP 400) and scored on a second start. Exploratory: controls chosen after the panel was read.
+Repaired: B1 76.7%, B8 85.8% ($0.0069 per task), B2 90.0% ($0.0081), B9 90.5% ($0.0074).
+- B8 - B1 +9.2 [5.8, 13.0]; B2 - B8 +4.2 [0.8, 8.4]; B9 - B8 +4.7 [1.4, 8.9].
+- B2 - B9 -0.5 [-2.0, 1.0]; on the 305 multi-part units B2 94.4%, B9 95.4%, -1.0 [-4.3, 1.8]. On those units the merged
+  check passes in 47.2% of B2 runs and 70.2% of B9 runs (+23.0 [13.5, 30.0]); calls 24.8 against 16.6; B9 costs
+  $0.00069 less per task [0.00041, 0.00096].
+- By B2's part count (strata chosen by the orchestrator): one part, B8 - B1 +15.3 [9.5, 22.4], B2 - B8 +9.2
+  [3.0, 17.1]; two or three parts, +3.3 [0.9, 5.6] and -0.7 [-3.2, 1.8].
+- B8 reached the fourth check in 70 runs and first passed there in 14; 501 of its 515 repairs did not enter a fourth
+  solve visit. B8 repairs 52 of B1's 102 unrepaired visit-cap runs (B2: 82).
+Statement agreed with Codex: on this inspected panel, a single loop with the failing-test evidence up front and one
+more retry round reproduced most of the team's advantage (descriptive arithmetic, not a causal partition). A
+planning-and-handoff package kept a smaller advantage, concentrated in one-part plans. Distributing a fixed plan across
+separate workers showed no detected accuracy benefit and cost more. The contribution of a fresh context is not
+identified. Not run: evidence-only and fourth-visit-only arms (about $7-9), a context-reset arm (about $4-5).
+Study B spending stops at about $57 of $105.
+
+### Study A, F6: replication of the allocation test on every remaining AppWorld scenario (frozen 2026-12-10 before any F6 run)
+The PI approved a replication of F5 (about $17) on 2026-12-10. F5's primary contrast was +2.7 [-0.4, 7.5] on 40
+scenarios. No source holds 150 scenarios that this project never ran; F6 takes every AppWorld scenario on which no
+score call (transcript or task-only) was ever made.
+- Tasks (`data/sa/f6_tasks.txt`, `data/sa/f6_scenarios.json`, built by `scripts/sa_f5.py tasks`): the 16 `test_normal`
+  scenarios F5 left; the 69 discovery scenarios of `test_challenge` (the router's lessons were written from stored runs
+  of these; the score prompts have no lessons and no fitted part, and were written from the held-out half); the 43
+  `train` and `dev` scenarios outside the six debugging scenarios (40 of them had runs with other graphs and models in
+  the first premise tests). 128 scenarios, three tasks each: 384 tasks, two runs: 768 units. The three sources differ in
+  difficulty; this is a replication on a mixed population, not on F5's population.
+- Collection, estimand, budget rule (52% of the panel's mean strong-only dollars per run), tie rule (salt `f6-tie`),
+  random escalation as its expected value, score prompts, models, episode caps: F5's, unchanged (`scripts/sa_f5.py
+  --panel f6`). Base runs 50 and 51, strong attempts 60 and 61: fresh runs, independent of every stored run.
+- Primary: transcript-score allocation minus task-only-score allocation at the budget; confirmed only if the two-sided
+  95% interval (10,000 paired draws of scenarios) has its lower bound above zero. Secondary: against tokens of the
+  first attempt, random escalation, small only; strong on every run as reference. Descriptive: the policies by source
+  split.
+- Pooled read-out, declared now: F5 and F6 together (168 scenarios), the same estimand with the budget rule applied to
+  the pooled panel, scenarios drawn within study. It is reported as a pooled estimate after one look at F5, not as a
+  confirmation; F6 alone carries the confirmatory label.
+- Power, under a normal approximation with F5's spread (bootstrap SE 2.06 points on 40 scenarios): 128 scenarios give
+  80% power at about 3.2 points and about 65% at 2.7 points; F6's mixture can change that spread.
+- Bootstrap, fixed mixture: scenarios are drawn within the four source splits (16 / 69 / 24 / 19); one budget and one
+  allocation on the whole draw. Pooled read-out: drawn within study and source split; tie order SHA-256 of
+  `pool/<panel>-tie/<task>/<run>`. The by-source table treats each source as its own panel (own budget and ranking)
+  and is descriptive. F6 is a prospective evaluation on scenarios partly studied before with other graphs and runs,
+  not on untouched tasks.
+- Freeze: `data/sa/f6_freeze.json` (hashes of panel, source mapping, instructions, cells, scripts, base graph,
+  settings), written before the first F6 run. A refused score call is recorded and made again once.
+- An incomplete panel produces no estimate; no unit is dropped to meet the allowance. An attempt refused by the
+  provider is started again once.
+- Allowance: base $2.2, strong $14.3, scores $0.5 (total $17). Projection from F5 and the held-out panel: about $15.4.
+  Smoke gate: the runner's manifest covers the cell list, so the gate is read on the panel jobs themselves: after the
+  first 36 records of each file the engine-error count is read (no outcome); above 5% the jobs are stopped.
+
+### Study A, F6 result (2026-12-10; `results/summary/sa_f6.json`, `sa_f5f6_pooled.json`)
+768 units complete, no engine error, $15.81 (base $1.70, strong $13.71, scores $0.40). Deviation: the strong file
+reached its allowance with three units unfinished (one not started, one stopped before a model call, one stopped
+after four calls, $0.015, kept as collection overhead); the allowance was raised from $14.3 to $14.9 and the three
+units were run before any read-out. After the read-out `sa_f5.py` changed in one place: the pooled file no longer
+carries a "confirmed" label (it is a secondary estimate). Six task-only scores were unparsed (scored 50, as frozen).
+Budget $0.00927 per run. Success: transcript score 81.5%, task-only score 77.6%, tokens 76.1%, random escalation 76.2%,
+small only 69.4% ($0.0022), strong on every run 86.6% ($0.0178).
+- PRIMARY, transcript score minus task-only score: +3.9 [0.7, 6.9]. Confirmed.
+- Secondary: minus tokens +5.4 [2.5, 8.5]; minus random +5.3 [2.6, 7.7]; minus small only +12.1 [8.1, 15.9]; minus strong
+  on every run -5.1 [-8.3, -2.3]. Task-only minus random +1.4 [-0.5, 3.4].
+- By source as separate panels (descriptive): test_challenge 74.2 against 69.8; dev 89.5 / 86.0; train 91.7 / 89.6;
+  test_normal (16 scenarios) 84.4 / 88.0.
+- Pooled F5 + F6 (168 scenarios, declared before F6, after one look at F5): +4.2 [1.4, 6.6]; minus random +5.1
+  [2.7, 7.1]; minus strong on every run -4.8 [-7.5, -2.6].

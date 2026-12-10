@@ -1,0 +1,32 @@
+{
+ "data/sa/f6_tasks.txt": "f5d1dcec7ab3bbfcdd809a572e81d47faa8f6b52db2a30651540795c287275bf",
+ "data/sa/f6_scenarios.json": "f19be3ef2165f7608a69434207a26280064cc9924cc3540bbde72de8c1e0999f",
+ "data/sa/f6_instructions.json": "f19b0a84aff4780afd2ff24b6c0863256b2661949b0a45e5b3d7d15fbab63153",
+ "data/sa/f6_cells_luna.txt": "0d8dc71bc513e041c1925e0f98a6f750e29173517a96b787e5785c1ca4192ed6",
+ "data/sa/f6_cells_terra.txt": "ef482de4a8f5453762b93b7683d7e11c6276f4df628e358998d3f97ae33baade",
+ "data/sa/f5_tasks.txt": "026662f94de6909e5f56e48761a5973469341ad880450d790311e81e56370ef9",
+ "scripts/sa_f5.py": "b1d9a260e2ca84691120d251582ff97a5ca32c4352d2b88973a8111ac64e98f0",
+ "scripts/sa_scorer.py": "41d9d51beb384f3785d367f114b2968ca1376bf13f32ef5f105b33b72d16615e",
+ "scripts/sa_router.py": "55e0cb990293e8d5a28944ce3d624108dafef487888edfe3a87b23361c8c240b",
+ "scripts/aw_run.py": "f12a414394ec3a70a08ee7a080329fd09c28c930552f6cbe7915dc170cb9b4e3",
+ "graphs_sa_aw/aw-g0-incremental.yaml": "4be24be2e527f6bf558d333969bb40a15c7a1855dd7644d95e7b2e93eda0b570",
+ "settings": {
+  "runs": {
+   "f5": [
+    30,
+    31
+   ],
+   "f6": [
+    50,
+    51
+   ]
+  },
+  "strong_offset": 10,
+  "budget_share": 0.52,
+  "draws": 10000,
+  "score_max_tokens": 300,
+  "score_retries": "a refused score call is made again once",
+  "tie": "sha256('<panel>-tie/<task>/<run>'), pooled: 'pool/' prefix",
+  "bootstrap": "scenarios within study and source split"
+ }
+}

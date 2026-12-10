@@ -45,7 +45,7 @@ def manifest(a, graphs) -> dict:
     b = AWBudget(model_calls=a.model_calls, total_tokens=a.total_tokens)
     return {"tasks_file_sha256": sha(a.tasks), "graphs": {g.name: sha(Path(a.graphs) / f"{g.name}.yaml") for g in graphs},
             "code": {f: sha(ROOT / f) for f in CODE_FILES}, "appworld": ver, "appworld_data": data_version, "model": a.model,
-            "reasoning_effort": a.reasoning_effort, "prices": list(a.prices),
+            "reasoning_effort": a.reasoning_effort, "prices": list(a.prices), **({"cells_sha256": sha(a.cells)} if a.cells else {}),
             "caps": {"model_calls": b.model_calls, "total_tokens": b.total_tokens, "max_tokens": b.max_tokens, "token_headroom": b.token_headroom,
                      "max_format_errors": b.max_format_errors, "wall_s": b.wall_s, "observation_chars": R.OBS_CHARS, "max_docs": R.MAX_DOCS}}
 
@@ -98,6 +98,12 @@ async def main(a):
     remaining = a.max_usd - spent_before
     have = {r["episode_id"] for r in past if r["status"] == "ok"}
     todo = [(g, t, r) for r in runs for t in tasks for g in graphs if episode_id(g.name, t, r, a.model) not in have]
+    if a.cells:                                            # an explicit list of (graph, task, run) cells instead of the full grid
+        by = {g.name: g for g in graphs}
+        cells = [l.split() for l in open(a.cells) if l.strip()]
+        if any(len(c) != 3 or c[0] not in by or c[1] not in tasks for c in cells) or len({tuple(c) for c in cells}) != len(cells):
+            raise SystemExit("--cells: every line is `graph task run`, graphs and tasks come from --graphs and --tasks, no cell twice")
+        todo = [(by[g], t, int(r)) for g, t, r in cells if episode_id(g, t, int(r), a.model) not in have]
     print(f"manifest {mid}; {len(graphs)} graphs x {len(tasks)} tasks x {len(runs)} runs; {len(have)} scored, {len(todo)} to run; "
           f"calls<={a.model_calls} tokens<={a.total_tokens}; allowance ${a.max_usd} of which ${spent_before:.2f} is spent", flush=True)
     if remaining <= 0 and todo:
@@ -152,6 +158,7 @@ if __name__ == "__main__":
     p.add_argument("--out", default="")
     p.add_argument("--out-dir", default="", help="with --name: the records go to <out-dir>/<name>.jsonl (job files name no records file)")
     p.add_argument("--name", default="")
+    p.add_argument("--cells", default="", help="file with one `graph task run` per line: these cells are run instead of the full grid")
     p.add_argument("--manifest", default="", help="frozen execution manifest that this run has to match")
     p.add_argument("--reconcile-usd", type=float, default=None,
                    help="after a start that was cut off: an upper bound of its unrecorded spending, booked before resuming")

@@ -175,6 +175,65 @@
    "files": [
     "results/raw/aw_ext/gpt-6.1-terra.jsonl"
    ]
+  },
+  {
+   "name": "Round 2, Study A: router and second attempts (AppWorld, PlanCraft)",
+   "allowance": 20.0,
+   "state": "closed",
+   "booked": 0.07,
+   "note": "booked = the two lessons calls (gpt-6.1-terra); closed 2026-12-09 after F5 (follow-ups F1-F5 included)",
+   "files": [
+    "results/raw/sa_router/aw_dev.jsonl",
+    "results/raw/sa_router/pc_dev.jsonl",
+    "results/raw/sa_router/aw_heldout.jsonl",
+    "results/raw/sa_router/pc_heldout.jsonl",
+    "results/raw/sa_aw_base/gpt-6-luna.jsonl",
+    "results/raw/sa_pc_base/gpt-6-luna.jsonl",
+    "results/raw/sa_aw_second/gpt-6-luna.jsonl",
+    "results/raw/sa_aw_second/gpt-6.1-terra.jsonl",
+    "results/raw/sa_pc_second/gpt-6-luna.jsonl",
+    "results/raw/sa_pc_second/gpt-6.1-terra.jsonl",
+    "results/raw/sa_aw_follow/gpt-6-luna.jsonl",
+    "results/raw/sa_aw_follow/gpt-6.1-terra.jsonl",
+    "results/raw/sa_f5/gpt-6-luna.jsonl",
+    "results/raw/sa_f5/gpt-6.1-terra.jsonl",
+    "results/raw/sa_f5/score_task.jsonl",
+    "results/raw/sa_f5/score_transcript.jsonl",
+    "results/raw/sa_pc_follow/gpt-6-luna.jsonl",
+    "results/raw/sa_pc_follow/gpt-6.1-terra.jsonl",
+    "results/raw/sa_scorer/aw_task.jsonl",
+    "results/raw/sa_scorer/aw_transcript.jsonl",
+    "results/raw/sa_scorer/pc_task.jsonl",
+    "results/raw/sa_scorer/pc_transcript.jsonl"
+   ]
+  },
+  {
+   "name": "Round 2, Study B: workers and second stage on multi-file SWE-smith tasks",
+   "allowance": 105.0,
+   "state": "closed",
+   "files": [
+    "results/raw/sb_smoke/cascade.jsonl",
+    "results/raw/sb_smoke/team.jsonl",
+    "results/raw/sb_smoke/strong.jsonl",
+    "results/raw/sb/cascade.jsonl",
+    "results/raw/sb/team.jsonl",
+    "results/raw/sb/strong.jsonl",
+    "results/raw/sb_smoke/controls.jsonl",
+    "results/raw/sb/controls.jsonl"
+   ],
+   "note": "closed 2026-12-09 after the controls B8 and B9"
+  },
+  {
+   "name": "Round 2, Study A F6: replication of the allocation test (PI approved 2026-12-10, about $17)",
+   "allowance": 17.0,
+   "state": "closed",
+   "files": [
+    "results/raw/sa_f6/gpt-6-luna.jsonl",
+    "results/raw/sa_f6/gpt-6.1-terra.jsonl",
+    "results/raw/sa_f6/score_transcript.jsonl",
+    "results/raw/sa_f6/score_task.jsonl"
+   ],
+   "note": "closed 2026-12-10; about $15.8"
   }
  ],
  "notes": [

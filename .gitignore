@@ -17,3 +17,6 @@ report/main.bbl
 report/main.blg
 report/main.log
 report/main.out
+data/sa/aw_instructions.json
+data/sa/f5_instructions.json
+data/sa/f6_instructions.json

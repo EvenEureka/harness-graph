@@ -50,12 +50,18 @@ async def main(a):
     if a.limit:                                              # an even spread over the file, the same for every start
         step = len(examples) / a.limit
         examples = [examples[int(i * step)] for i in range(a.limit)]
+    if a.tasks_file:                                         # a frozen subset of the split
+        keep = [l.strip() for l in open(a.tasks_file) if l.strip()]
+        by_id = {ex.id: ex for ex in examples}
+        examples = [by_id[t] for t in keep]
     runs = [int(x) for x in a.runs.split(":")]
     pristine = {ex.id: json.dumps(ex.slotted_inventory, sort_keys=True) for ex in examples}
     b = PCBudget()
     man = {"graphs": {k: sha(folder / f"{k}.yaml") for k in graphs}, "prompt": sha(folder / "prompt.json"), "code": {f: sha(ROOT / f) for f in CODE_FILES},
            "plancraft": importlib.metadata.version("plancraft"), "split": a.split, "model": a.model, "reasoning_effort": a.reasoning_effort,
-           "prices": list(a.prices), "caps": vars(b)}
+           "prices": list(a.prices), "caps": vars(b),
+           **({"tasks_file": sha(a.tasks_file)} if a.tasks_file else {}), **({"cells": sha(a.cells)} if a.cells else {}),
+           **({"sampling": "provider default temperature and top_p; call k of an episode is sent with seed sha256(episode id) + k"} if a.seeded else {})}
     mid = hashlib.sha256(json.dumps(man, sort_keys=True).encode()).hexdigest()[:16]
     out = Path(a.out_dir) / f"{a.name}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -70,6 +76,12 @@ async def main(a):
             if r["status"] == "ok":
                 done.add(r["episode_id"])
     todo = [(g, ex, r) for ex in examples for g in graphs for r in runs if episode_id(a.model, g, ex.id, r) not in done]
+    if a.cells:                                              # an explicit list of (graph, task, run) cells instead of the full grid
+        by_id = {ex.id: ex for ex in examples}
+        cells = [l.split() for l in open(a.cells) if l.strip()]
+        if any(len(c) != 3 or c[0] not in graphs or c[1] not in by_id for c in cells) or len({tuple(c) for c in cells}) != len(cells):
+            raise SystemExit("--cells: every line is `graph task run`, graphs and tasks come from --graphs and the task set, no cell twice")
+        todo = [(g, by_id[t], int(r)) for g, t, r in cells if episode_id(a.model, g, t, int(r)) not in done]
     remaining = a.max_usd - spent_before
     print(f"manifest {mid}; {len(todo)} episodes to run, {len(done)} scored; spent ${spent_before:.2f} of ${a.max_usd}", flush=True)
     if not todo:
@@ -85,7 +97,8 @@ async def main(a):
             async with gate:
                 if llm.capped:
                     return
-                rec = await run_episode(llm, graphs[g], ex, prompt, b, affinity=i)
+                seed = int(hashlib.sha256(episode_id(a.model, g, ex.id, r).encode()).hexdigest()[:7], 16) if a.seeded else None
+                rec = await run_episode(llm, graphs[g], ex, prompt, b, affinity=i, seed=seed)
             rec = {"episode_id": episode_id(a.model, g, ex.id, r), "graph": g, "task_id": ex.id, "run": r, "model": a.model, **rec,
                    "task": {"stratum": ex.complexity_split, "impossible": ex.impossible, "target": ex.target}, "manifest": mid}
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -118,6 +131,9 @@ if __name__ == "__main__":
     p.add_argument("--prices", type=float, nargs=3, required=True, metavar=("IN", "CACHED_IN", "OUT"))
     p.add_argument("--max-usd", type=float, required=True)
     p.add_argument("--workers", type=int, default=16)
+    p.add_argument("--tasks-file", default="", help="file with one task id per line: only these tasks of the split")
+    p.add_argument("--cells", default="", help="file with one `graph task run` per line: these cells are run instead of the full grid")
+    p.add_argument("--seeded", action="store_true", help="send a per-call seed derived from the episode id (recorded in the manifest)")
     p.add_argument("--out-dir", required=True)
     p.add_argument("--name", required=True)
     asyncio.run(main(p.parse_args()))

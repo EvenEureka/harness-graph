@@ -1,0 +1,3086 @@
+{
+ "confirm_visible/gpt-6-luna/h01_react": {
+  "scored": 243,
+  "success": 0.6337448559670782,
+  "calls_mean": 14.551440329218106,
+  "calls_max": 50,
+  "tokens_mean": 186554.68724279836,
+  "tokens_max": 2096049,
+  "exit": {
+   "end": {
+    "share": 0.9629629629629629,
+    "success": 0.6581196581196581
+   },
+   "model_call_budget": {
+    "share": 0.037037037037037035,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 1.0,
+    "success": 0.6337448559670782
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 10,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h02_plan": {
+  "scored": 81,
+  "success": 0.6049382716049383,
+  "calls_mean": 14.617283950617283,
+  "calls_max": 50,
+  "tokens_mean": 207199.4814814815,
+  "tokens_max": 1854283,
+  "exit": {
+   "end": {
+    "share": 0.9753086419753086,
+    "success": 0.620253164556962
+   },
+   "model_call_budget": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "plan > solve": {
+    "share": 1.0,
+    "success": 0.6049382716049383
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 2,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h03_reproduce_first": {
+  "scored": 81,
+  "success": 0.6172839506172839,
+  "calls_mean": 16.185185185185187,
+  "calls_max": 50,
+  "tokens_mean": 164743.65432098764,
+  "tokens_max": 1200130,
+  "exit": {
+   "end": {
+    "share": 0.9753086419753086,
+    "success": 0.6329113924050633
+   },
+   "model_call_budget": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "reproduce > fix": {
+    "share": 1.0,
+    "success": 0.6172839506172839
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 3,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h04_check_retry": {
+  "scored": 243,
+  "success": 0.7695473251028807,
+  "calls_mean": 18.48971193415638,
+  "calls_max": 50,
+  "tokens_mean": 298702.50205761316,
+  "tokens_max": 1975770,
+  "exit": {
+   "end": {
+    "share": 0.7654320987654321,
+    "success": 1.0
+   },
+   "visit_cap": {
+    "share": 0.12757201646090535,
+    "success": 0.0
+   },
+   "model_call_budget": {
+    "share": 0.10699588477366255,
+    "success": 0.038461538461538464
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.6255144032921811,
+    "success": 1.0
+   },
+   "solve > check > solve > check > solve > check": {
+    "share": 0.1522633744855967,
+    "success": 0.16216216216216217
+   },
+   "solve > check > solve > check": {
+    "share": 0.11522633744855967,
+    "success": 1.0
+   },
+   "solve > check > solve": {
+    "share": 0.053497942386831275,
+    "success": 0.0
+   },
+   "solve": {
+    "share": 0.02880658436213992,
+    "success": 0.0
+   },
+   "solve > check > solve > check > solve": {
+    "share": 0.024691358024691357,
+    "success": 0.16666666666666666
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 4,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h05_check_reflect": {
+  "scored": 81,
+  "success": 0.7160493827160493,
+  "calls_mean": 19.71604938271605,
+  "calls_max": 50,
+  "tokens_mean": 355977.64197530865,
+  "tokens_max": 1745958,
+  "exit": {
+   "end": {
+    "share": 0.7160493827160493,
+    "success": 1.0
+   },
+   "model_call_budget": {
+    "share": 0.16049382716049382,
+    "success": 0.0
+   },
+   "visit_cap": {
+    "share": 0.12345679012345678,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.5925925925925926,
+    "success": 1.0
+   },
+   "solve > check > reflect > solve > check > reflect > solve > check": {
+    "share": 0.14814814814814814,
+    "success": 0.16666666666666666
+   },
+   "solve > check > reflect > solve > check": {
+    "share": 0.09876543209876543,
+    "success": 1.0
+   },
+   "solve > check > reflect > solve": {
+    "share": 0.07407407407407407,
+    "success": 0.0
+   },
+   "solve > check > reflect > solve > check > reflect > solve": {
+    "share": 0.04938271604938271,
+    "success": 0.0
+   },
+   "solve": {
+    "share": 0.037037037037037035,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 1,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h06_check_reset": {
+  "scored": 81,
+  "success": 0.6790123456790124,
+  "calls_mean": 22.37037037037037,
+  "calls_max": 50,
+  "tokens_mean": 253688.92592592593,
+  "tokens_max": 1717509,
+  "exit": {
+   "end": {
+    "share": 0.6790123456790124,
+    "success": 1.0
+   },
+   "model_call_budget": {
+    "share": 0.20987654320987653,
+    "success": 0.0
+   },
+   "visit_cap": {
+    "share": 0.1111111111111111,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.6172839506172839,
+    "success": 1.0
+   },
+   "solve > check > reflect > reset > solve > check > reflect > reset > solve > check": {
+    "share": 0.12345679012345678,
+    "success": 0.1
+   },
+   "solve > check > reflect > reset > solve": {
+    "share": 0.12345679012345678,
+    "success": 0.0
+   },
+   "solve > check > reflect > reset > solve > check > reflect > reset > solve": {
+    "share": 0.06172839506172839,
+    "success": 0.0
+   },
+   "solve > check > reflect > reset > solve > check": {
+    "share": 0.04938271604938271,
+    "success": 1.0
+   },
+   "solve": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 2,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h07_compact": {
+  "scored": 81,
+  "success": 0.6419753086419753,
+  "calls_mean": 16.308641975308642,
+  "calls_max": 50,
+  "tokens_mean": 121836.77777777778,
+  "tokens_max": 511900,
+  "exit": {
+   "end": {
+    "share": 0.9259259259259259,
+    "success": 0.6933333333333334
+   },
+   "model_call_budget": {
+    "share": 0.07407407407407407,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 0.7654320987654321,
+    "success": 0.7419354838709677
+   },
+   "solve > compact > solve": {
+    "share": 0.08641975308641975,
+    "success": 0.2857142857142857
+   },
+   "solve > compact > solve > compact > solve > compact > solve": {
+    "share": 0.07407407407407407,
+    "success": 0.3333333333333333
+   },
+   "solve > compact > solve > compact > solve": {
+    "share": 0.037037037037037035,
+    "success": 0.6666666666666666
+   },
+   "solve > compact > solve > compact > solve > compact > solve > compact > solve": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   },
+   "solve > compact > solve > compact > solve > compact": {
+    "share": 0.012345679012345678,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 1,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h14_verify": {
+  "scored": 81,
+  "success": 0.6790123456790124,
+  "calls_mean": 22.0,
+  "calls_max": 50,
+  "tokens_mean": 358807.22222222225,
+  "tokens_max": 2264413,
+  "exit": {
+   "end": {
+    "share": 0.8518518518518519,
+    "success": 0.7681159420289855
+   },
+   "model_call_budget": {
+    "share": 0.14814814814814814,
+    "success": 0.16666666666666666
+   }
+  },
+  "paths": {
+   "solve > verify": {
+    "share": 0.9753086419753086,
+    "success": 0.6962025316455697
+   },
+   "solve": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h15_fresh_verify": {
+  "scored": 81,
+  "success": 0.654320987654321,
+  "calls_mean": 22.938271604938272,
+  "calls_max": 50,
+  "tokens_mean": 227615.32098765433,
+  "tokens_max": 1775924,
+  "exit": {
+   "end": {
+    "share": 0.8765432098765432,
+    "success": 0.7183098591549296
+   },
+   "model_call_budget": {
+    "share": 0.1111111111111111,
+    "success": 0.1111111111111111
+   },
+   "format_errors": {
+    "share": 0.012345679012345678,
+    "success": 1.0
+   }
+  },
+  "paths": {
+   "solve > compact > verify": {
+    "share": 0.9876543209876543,
+    "success": 0.6625
+   },
+   "solve": {
+    "share": 0.012345679012345678,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 1,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h16_checker_tool": {
+  "scored": 162,
+  "success": 0.6851851851851852,
+  "calls_mean": 17.320987654320987,
+  "calls_max": 50,
+  "tokens_mean": 241327.88888888888,
+  "tokens_max": 1803563,
+  "exit": {
+   "end": {
+    "share": 0.9320987654320988,
+    "success": 0.7350993377483444
+   },
+   "model_call_budget": {
+    "share": 0.06790123456790123,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 1.0,
+    "success": 0.6851851851851852
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 2,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/h17_checker_tool_gate": {
+  "scored": 162,
+  "success": 0.7592592592592593,
+  "calls_mean": 19.61111111111111,
+  "calls_max": 50,
+  "tokens_mean": 304950.83950617287,
+  "tokens_max": 1899690,
+  "exit": {
+   "end": {
+    "share": 0.7592592592592593,
+    "success": 0.991869918699187
+   },
+   "visit_cap": {
+    "share": 0.12962962962962962,
+    "success": 0.0
+   },
+   "model_call_budget": {
+    "share": 0.1111111111111111,
+    "success": 0.05555555555555555
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.7098765432098766,
+    "success": 0.991304347826087
+   },
+   "solve > check > solve > check > solve > check": {
+    "share": 0.14814814814814814,
+    "success": 0.125
+   },
+   "solve > check > solve": {
+    "share": 0.043209876543209874,
+    "success": 0.14285714285714285
+   },
+   "solve": {
+    "share": 0.043209876543209874,
+    "success": 0.0
+   },
+   "solve > check > solve > check": {
+    "share": 0.030864197530864196,
+    "success": 1.0
+   },
+   "solve > check > solve > check > solve": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 2,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6-luna/_status": {
+  "ok": 1377,
+  "engine_error": 8
+ },
+ "confirm_visible/gpt-6.1-terra/h01_react": {
+  "scored": 243,
+  "success": 0.7489711934156379,
+  "calls_mean": 8.925925925925926,
+  "calls_max": 20,
+  "tokens_mean": 52136.02469135803,
+  "tokens_max": 267115,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.7489711934156379
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 1.0,
+    "success": 0.7489711934156379
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h02_plan": {
+  "scored": 81,
+  "success": 0.7654320987654321,
+  "calls_mean": 9.395061728395062,
+  "calls_max": 19,
+  "tokens_mean": 66160.6049382716,
+  "tokens_max": 275723,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.7654320987654321
+   }
+  },
+  "paths": {
+   "plan > solve": {
+    "share": 1.0,
+    "success": 0.7654320987654321
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h03_reproduce_first": {
+  "scored": 81,
+  "success": 0.7530864197530864,
+  "calls_mean": 11.345679012345679,
+  "calls_max": 26,
+  "tokens_mean": 68454.5925925926,
+  "tokens_max": 360450,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.7530864197530864
+   }
+  },
+  "paths": {
+   "reproduce > fix": {
+    "share": 1.0,
+    "success": 0.7530864197530864
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h04_check_retry": {
+  "scored": 243,
+  "success": 0.9835390946502057,
+  "calls_mean": 10.0,
+  "calls_max": 32,
+  "tokens_mean": 70286.77366255144,
+  "tokens_max": 472114,
+  "exit": {
+   "end": {
+    "share": 0.9917695473251029,
+    "success": 0.991701244813278
+   },
+   "visit_cap": {
+    "share": 0.00823045267489712,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.757201646090535,
+    "success": 0.9891304347826086
+   },
+   "solve > check > solve > check": {
+    "share": 0.20164609053497942,
+    "success": 1.0
+   },
+   "solve > check > solve > check > solve > check": {
+    "share": 0.0411522633744856,
+    "success": 0.8
+   }
+  },
+  "distinct_paths": 3,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h05_check_reflect": {
+  "scored": 81,
+  "success": 0.9753086419753086,
+  "calls_mean": 10.62962962962963,
+  "calls_max": 41,
+  "tokens_mean": 79816.25925925926,
+  "tokens_max": 743875,
+  "exit": {
+   "end": {
+    "share": 0.9753086419753086,
+    "success": 1.0
+   },
+   "visit_cap": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.7777777777777778,
+    "success": 1.0
+   },
+   "solve > check > reflect > solve > check": {
+    "share": 0.16049382716049382,
+    "success": 1.0
+   },
+   "solve > check > reflect > solve > check > reflect > solve > check": {
+    "share": 0.06172839506172839,
+    "success": 0.6
+   }
+  },
+  "distinct_paths": 3,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h06_check_reset": {
+  "scored": 81,
+  "success": 0.9382716049382716,
+  "calls_mean": 13.222222222222221,
+  "calls_max": 50,
+  "tokens_mean": 86668.65432098765,
+  "tokens_max": 479783,
+  "exit": {
+   "end": {
+    "share": 0.9382716049382716,
+    "success": 1.0
+   },
+   "visit_cap": {
+    "share": 0.04938271604938271,
+    "success": 0.0
+   },
+   "model_call_budget": {
+    "share": 0.012345679012345678,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.7777777777777778,
+    "success": 1.0
+   },
+   "solve > check > reflect > reset > solve > check > reflect > reset > solve > check": {
+    "share": 0.1111111111111111,
+    "success": 0.5555555555555556
+   },
+   "solve > check > reflect > reset > solve > check": {
+    "share": 0.09876543209876543,
+    "success": 1.0
+   },
+   "solve > check > reflect > reset > solve > check > reflect > reset > solve": {
+    "share": 0.012345679012345678,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 4,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h07_compact": {
+  "scored": 81,
+  "success": 0.7530864197530864,
+  "calls_mean": 8.962962962962964,
+  "calls_max": 26,
+  "tokens_mean": 48161.08641975309,
+  "tokens_max": 233915,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.7530864197530864
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 0.9506172839506173,
+    "success": 0.7662337662337663
+   },
+   "solve > compact > solve": {
+    "share": 0.04938271604938271,
+    "success": 0.5
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h14_verify": {
+  "scored": 81,
+  "success": 0.7777777777777778,
+  "calls_mean": 14.098765432098766,
+  "calls_max": 26,
+  "tokens_mean": 107570.44444444444,
+  "tokens_max": 328462,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.7777777777777778
+   }
+  },
+  "paths": {
+   "solve > verify": {
+    "share": 1.0,
+    "success": 0.7777777777777778
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h15_fresh_verify": {
+  "scored": 81,
+  "success": 0.7777777777777778,
+  "calls_mean": 16.419753086419753,
+  "calls_max": 38,
+  "tokens_mean": 93007.22222222222,
+  "tokens_max": 482306,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.7777777777777778
+   }
+  },
+  "paths": {
+   "solve > compact > verify": {
+    "share": 1.0,
+    "success": 0.7777777777777778
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h16_checker_tool": {
+  "scored": 161,
+  "success": 0.9006211180124224,
+  "calls_mean": 10.53416149068323,
+  "calls_max": 27,
+  "tokens_mean": 67176.50310559006,
+  "tokens_max": 410774,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.9006211180124224
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 1.0,
+    "success": 0.9006211180124224
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/h17_checker_tool_gate": {
+  "scored": 162,
+  "success": 0.9753086419753086,
+  "calls_mean": 11.283950617283951,
+  "calls_max": 34,
+  "tokens_mean": 78802.19135802469,
+  "tokens_max": 514367,
+  "exit": {
+   "end": {
+    "share": 0.9876543209876543,
+    "success": 0.9875
+   },
+   "visit_cap": {
+    "share": 0.012345679012345678,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.8888888888888888,
+    "success": 0.9861111111111112
+   },
+   "solve > check > solve > check": {
+    "share": 0.08641975308641975,
+    "success": 1.0
+   },
+   "solve > check > solve > check > solve > check": {
+    "share": 0.024691358024691357,
+    "success": 0.5
+   }
+  },
+  "distinct_paths": 3,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_visible/gpt-6.1-terra/_status": {
+  "ok": 1376,
+  "engine_error": 9
+ },
+ "confirm_hidden/gpt-6-luna/h01_react": {
+  "scored": 80,
+  "success": 0.3875,
+  "calls_mean": 10.525,
+  "calls_max": 50,
+  "tokens_mean": 82091.625,
+  "tokens_max": 2166633,
+  "exit": {
+   "end": {
+    "share": 0.9875,
+    "success": 0.3924050632911392
+   },
+   "model_call_budget": {
+    "share": 0.0125,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 1.0,
+    "success": 0.3875
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 1,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h02_plan": {
+  "scored": 80,
+  "success": 0.4125,
+  "calls_mean": 10.5875,
+  "calls_max": 33,
+  "tokens_mean": 77669.125,
+  "tokens_max": 836919,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.4125
+   }
+  },
+  "paths": {
+   "plan > solve": {
+    "share": 1.0,
+    "success": 0.4125
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h03_reproduce_first": {
+  "scored": 81,
+  "success": 0.4074074074074074,
+  "calls_mean": 12.012345679012345,
+  "calls_max": 38,
+  "tokens_mean": 67626.01234567902,
+  "tokens_max": 629563,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.4074074074074074
+   }
+  },
+  "paths": {
+   "reproduce > fix": {
+    "share": 1.0,
+    "success": 0.4074074074074074
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h04_check_retry": {
+  "scored": 81,
+  "success": 0.4074074074074074,
+  "calls_mean": 10.481481481481481,
+  "calls_max": 39,
+  "tokens_mean": 63694.753086419754,
+  "tokens_max": 654753,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.4074074074074074
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 1.0,
+    "success": 0.4074074074074074
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h05_check_reflect": {
+  "scored": 81,
+  "success": 0.38271604938271603,
+  "calls_mean": 10.62962962962963,
+  "calls_max": 38,
+  "tokens_mean": 62654.654320987655,
+  "tokens_max": 697557,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.38271604938271603
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.9876543209876543,
+    "success": 0.375
+   },
+   "solve > check > reflect > solve > check": {
+    "share": 0.012345679012345678,
+    "success": 1.0
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h06_check_reset": {
+  "scored": 81,
+  "success": 0.41975308641975306,
+  "calls_mean": 11.148148148148149,
+  "calls_max": 45,
+  "tokens_mean": 83128.85185185185,
+  "tokens_max": 1586616,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.41975308641975306
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 0.9876543209876543,
+    "success": 0.425
+   },
+   "solve > check > reflect > reset > solve > check": {
+    "share": 0.012345679012345678,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h07_compact": {
+  "scored": 81,
+  "success": 0.38271604938271603,
+  "calls_mean": 11.481481481481481,
+  "calls_max": 50,
+  "tokens_mean": 65343.28395061728,
+  "tokens_max": 482166,
+  "exit": {
+   "end": {
+    "share": 0.9629629629629629,
+    "success": 0.3974358974358974
+   },
+   "model_call_budget": {
+    "share": 0.037037037037037035,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 0.9382716049382716,
+    "success": 0.40789473684210525
+   },
+   "solve > compact > solve": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   },
+   "solve > compact > solve > compact > solve": {
+    "share": 0.024691358024691357,
+    "success": 0.0
+   },
+   "solve > compact > solve > compact > solve > compact > solve > compact > solve": {
+    "share": 0.012345679012345678,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 4,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h14_verify": {
+  "scored": 81,
+  "success": 0.35802469135802467,
+  "calls_mean": 17.17283950617284,
+  "calls_max": 50,
+  "tokens_mean": 151651.24691358025,
+  "tokens_max": 2029623,
+  "exit": {
+   "end": {
+    "share": 0.9629629629629629,
+    "success": 0.3717948717948718
+   },
+   "model_call_budget": {
+    "share": 0.037037037037037035,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > verify": {
+    "share": 1.0,
+    "success": 0.35802469135802467
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 1,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/h15_fresh_verify": {
+  "scored": 80,
+  "success": 0.4,
+  "calls_mean": 19.6375,
+  "calls_max": 50,
+  "tokens_mean": 122920.15,
+  "tokens_max": 1136670,
+  "exit": {
+   "end": {
+    "share": 0.9875,
+    "success": 0.4050632911392405
+   },
+   "model_call_budget": {
+    "share": 0.0125,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "solve > compact > verify": {
+    "share": 1.0,
+    "success": 0.4
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6-luna/_status": {
+  "ok": 726,
+  "engine_error": 3
+ },
+ "confirm_hidden/gpt-6.1-terra/h01_react": {
+  "scored": 81,
+  "success": 0.48148148148148145,
+  "calls_mean": 8.765432098765432,
+  "calls_max": 16,
+  "tokens_mean": 40937.49382716049,
+  "tokens_max": 124418,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.48148148148148145
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 1.0,
+    "success": 0.48148148148148145
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h02_plan": {
+  "scored": 81,
+  "success": 0.4691358024691358,
+  "calls_mean": 8.62962962962963,
+  "calls_max": 17,
+  "tokens_mean": 48338.82716049383,
+  "tokens_max": 192939,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.4691358024691358
+   }
+  },
+  "paths": {
+   "plan > solve": {
+    "share": 1.0,
+    "success": 0.4691358024691358
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h03_reproduce_first": {
+  "scored": 81,
+  "success": 0.48148148148148145,
+  "calls_mean": 11.432098765432098,
+  "calls_max": 25,
+  "tokens_mean": 61194.03703703704,
+  "tokens_max": 271300,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.48148148148148145
+   }
+  },
+  "paths": {
+   "reproduce > fix": {
+    "share": 1.0,
+    "success": 0.48148148148148145
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h04_check_retry": {
+  "scored": 80,
+  "success": 0.45,
+  "calls_mean": 8.725,
+  "calls_max": 17,
+  "tokens_mean": 40414.4625,
+  "tokens_max": 165312,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.45
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 1.0,
+    "success": 0.45
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h05_check_reflect": {
+  "scored": 81,
+  "success": 0.4567901234567901,
+  "calls_mean": 8.975308641975309,
+  "calls_max": 18,
+  "tokens_mean": 42303.07407407407,
+  "tokens_max": 141199,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.4567901234567901
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 1.0,
+    "success": 0.4567901234567901
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h06_check_reset": {
+  "scored": 80,
+  "success": 0.45,
+  "calls_mean": 8.825,
+  "calls_max": 18,
+  "tokens_mean": 41367.95,
+  "tokens_max": 165572,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.45
+   }
+  },
+  "paths": {
+   "solve > check": {
+    "share": 1.0,
+    "success": 0.45
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h07_compact": {
+  "scored": 81,
+  "success": 0.48148148148148145,
+  "calls_mean": 8.790123456790123,
+  "calls_max": 17,
+  "tokens_mean": 43284.135802469136,
+  "tokens_max": 147638,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.48148148148148145
+   }
+  },
+  "paths": {
+   "solve": {
+    "share": 1.0,
+    "success": 0.48148148148148145
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h14_verify": {
+  "scored": 79,
+  "success": 0.5189873417721519,
+  "calls_mean": 14.708860759493671,
+  "calls_max": 35,
+  "tokens_mean": 98307.53164556962,
+  "tokens_max": 525270,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.5189873417721519
+   }
+  },
+  "paths": {
+   "solve > verify": {
+    "share": 1.0,
+    "success": 0.5189873417721519
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/h15_fresh_verify": {
+  "scored": 81,
+  "success": 0.4567901234567901,
+  "calls_mean": 15.641975308641975,
+  "calls_max": 26,
+  "tokens_mean": 73507.61728395062,
+  "tokens_max": 194886,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.4567901234567901
+   }
+  },
+  "paths": {
+   "solve > compact > verify": {
+    "share": 1.0,
+    "success": 0.4567901234567901
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_agent_not_done": 0,
+   "empty_diff": 0,
+   "empty_diff_resolved": 0
+  }
+ },
+ "confirm_hidden/gpt-6.1-terra/_status": {
+  "ok": 725,
+  "engine_error": 4
+ },
+ "aw_challenge/gpt-6-luna/aw-g0-incremental": {
+  "scored": 1251,
+  "success": 0.6163069544364509,
+  "calls_mean": 8.392486011191048,
+  "calls_max": 17,
+  "tokens_mean": 104966.54836131095,
+  "tokens_max": 191751,
+  "exit": {
+   "end": {
+    "share": 0.903277378097522,
+    "success": 0.6823008849557523
+   },
+   "token_budget": {
+    "share": 0.09672262190247802,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "docs > execute": {
+    "share": 1.0,
+    "success": 0.6163069544364509
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 0.903277378097522
+  }
+ },
+ "aw_challenge/gpt-6-luna/aw-g1-plan-execute": {
+  "scored": 1251,
+  "success": 0.5787370103916867,
+  "calls_mean": 9.913669064748202,
+  "calls_max": 17,
+  "tokens_mean": 124065.46602717826,
+  "tokens_max": 191540,
+  "exit": {
+   "end": {
+    "share": 0.8345323741007195,
+    "success": 0.6934865900383141
+   },
+   "token_budget": {
+    "share": 0.16546762589928057,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "docs > plan > execute": {
+    "share": 1.0,
+    "success": 0.5787370103916867
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 0.8345323741007195
+  }
+ },
+ "aw_challenge/gpt-6-luna/aw-g2-program-rewrite": {
+  "scored": 1251,
+  "success": 0.19984012789768185,
+  "calls_mean": 2.584332533972822,
+  "calls_max": 10,
+  "tokens_mean": 26007.56274980016,
+  "tokens_max": 140620,
+  "exit": {
+   "end": {
+    "share": 0.9904076738609112,
+    "success": 0.20177562550443906
+   },
+   "visit_cap": {
+    "share": 0.009592326139088728,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "docs > write > run": {
+    "share": 0.7665867306155076,
+    "success": 0.1897810218978102
+   },
+   "docs > write > run > rewrite > run": {
+    "share": 0.14228617106314947,
+    "success": 0.21348314606741572
+   },
+   "docs > write > run > rewrite > run > rewrite > run": {
+    "share": 0.0407673860911271,
+    "success": 0.3137254901960784
+   },
+   "docs > write > run > rewrite > run > rewrite > run > rewrite > run": {
+    "share": 0.02158273381294964,
+    "success": 0.25925925925925924
+   },
+   "docs > write > run > rewrite > run > rewrite > run > rewrite > run > rewrite > run > rewrite > run": {
+    "share": 0.017585931254996003,
+    "success": 0.22727272727272727
+   },
+   "docs > write > run > rewrite > run > rewrite > run > rewrite > run > rewrite > run": {
+    "share": 0.011191047162270184,
+    "success": 0.14285714285714285
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 0.8609112709832134
+  }
+ },
+ "aw_challenge/gpt-6-luna/_status": {
+  "ok": 3753
+ },
+ "aw_challenge/gpt-6.1-terra/aw-g0-incremental": {
+  "scored": 1251,
+  "success": 0.8233413269384492,
+  "calls_mean": 6.908073541167067,
+  "calls_max": 13,
+  "tokens_mean": 93049.38129496403,
+  "tokens_max": 190994,
+  "exit": {
+   "end": {
+    "share": 0.9520383693045563,
+    "success": 0.8648194794290512
+   },
+   "token_budget": {
+    "share": 0.047961630695443645,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "docs > execute": {
+    "share": 1.0,
+    "success": 0.8233413269384492
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 0.9520383693045563
+  }
+ },
+ "aw_challenge/gpt-6.1-terra/aw-g1-plan-execute": {
+  "scored": 1251,
+  "success": 0.7202238209432454,
+  "calls_mean": 8.095123900879296,
+  "calls_max": 15,
+  "tokens_mean": 107605.25819344525,
+  "tokens_max": 191442,
+  "exit": {
+   "end": {
+    "share": 0.9240607513988809,
+    "success": 0.7794117647058824
+   },
+   "token_budget": {
+    "share": 0.0759392486011191,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "docs > plan > execute": {
+    "share": 1.0,
+    "success": 0.7202238209432454
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 0.9240607513988809
+  }
+ },
+ "aw_challenge/gpt-6.1-terra/aw-g2-program-rewrite": {
+  "scored": 1251,
+  "success": 0.3613109512390088,
+  "calls_mean": 2.3245403677058354,
+  "calls_max": 5,
+  "tokens_mean": 23895.605115907274,
+  "tokens_max": 68103,
+  "exit": {
+   "end": {
+    "share": 1.0,
+    "success": 0.3613109512390088
+   }
+  },
+  "paths": {
+   "docs > write > run": {
+    "share": 0.7969624300559552,
+    "success": 0.35005015045135407
+   },
+   "docs > write > run > rewrite > run": {
+    "share": 0.17905675459632295,
+    "success": 0.42410714285714285
+   },
+   "docs > write > run > rewrite > run > rewrite > run": {
+    "share": 0.023181454836131096,
+    "success": 0.27586206896551724
+   },
+   "docs > write > run > rewrite > run > rewrite > run > rewrite > run": {
+    "share": 0.0007993605115907274,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 4,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 1.0
+  }
+ },
+ "aw_challenge/gpt-6.1-terra/_status": {
+  "ok": 3753
+ },
+ "aw_ext/gpt-6-luna/aw-g3-compact": {
+  "scored": 834,
+  "success": 0.6151079136690647,
+  "calls_mean": 8.790167865707435,
+  "calls_max": 17,
+  "tokens_mean": 106586.17505995205,
+  "tokens_max": 192942,
+  "exit": {
+   "end": {
+    "share": 0.8776978417266187,
+    "success": 0.7008196721311475
+   },
+   "token_budget": {
+    "share": 0.1223021582733813,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "docs > execute": {
+    "share": 0.7086330935251799,
+    "success": 0.7123519458544839
+   },
+   "docs > execute > compact > execute": {
+    "share": 0.2434052757793765,
+    "success": 0.45320197044334976
+   },
+   "docs > execute > compact > execute > compact > execute": {
+    "share": 0.03357314148681055,
+    "success": 0.0
+   },
+   "docs > execute > compact > execute > compact": {
+    "share": 0.009592326139088728,
+    "success": 0.0
+   },
+   "docs > execute > compact": {
+    "share": 0.002398081534772182,
+    "success": 0.0
+   },
+   "docs > execute > compact > execute > compact > execute > compact": {
+    "share": 0.002398081534772182,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 0.8776978417266187
+  }
+ },
+ "aw_ext/gpt-6-luna/aw-g4-review": {
+  "scored": 834,
+  "success": 0.6438848920863309,
+  "calls_mean": 10.525179856115107,
+  "calls_max": 17,
+  "tokens_mean": 137665.91726618705,
+  "tokens_max": 191108,
+  "exit": {
+   "end": {
+    "share": 0.737410071942446,
+    "success": 0.7430894308943089
+   },
+   "token_budget": {
+    "share": 0.26258992805755393,
+    "success": 0.365296803652968
+   }
+  },
+  "paths": {
+   "docs > execute > review > execute2": {
+    "share": 0.8992805755395683,
+    "success": 0.716
+   },
+   "docs > execute": {
+    "share": 0.10071942446043165,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 80,
+   "completed_share": 0.737410071942446
+  }
+ },
+ "aw_ext/gpt-6-luna/aw-g5-review-fresh": {
+  "scored": 834,
+  "success": 0.6366906474820144,
+  "calls_mean": 11.586330935251798,
+  "calls_max": 19,
+  "tokens_mean": 144118.35131894486,
+  "tokens_max": 194417,
+  "exit": {
+   "end": {
+    "share": 0.6522781774580336,
+    "success": 0.7665441176470589
+   },
+   "token_budget": {
+    "share": 0.34772182254196643,
+    "success": 0.3931034482758621
+   }
+  },
+  "paths": {
+   "docs > execute > compact > review > execute2": {
+    "share": 0.8585131894484412,
+    "success": 0.7192737430167597
+   },
+   "docs > execute": {
+    "share": 0.11151079136690648,
+    "success": 0.0
+   },
+   "docs > execute > compact": {
+    "share": 0.02997601918465228,
+    "success": 0.64
+   }
+  },
+  "distinct_paths": 3,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 98,
+   "completed_share": 0.6822541966426858
+  }
+ },
+ "aw_ext/gpt-6-luna/aw-g6-judge-retry": {
+  "scored": 834,
+  "success": 0.6103117505995204,
+  "calls_mean": 11.529976019184652,
+  "calls_max": 18,
+  "tokens_mean": 136721.9592326139,
+  "tokens_max": 191163,
+  "exit": {
+   "end": {
+    "share": 0.4616306954436451,
+    "success": 0.8285714285714286
+   },
+   "token_budget": {
+    "share": 0.37290167865707435,
+    "success": 0.3440514469453376
+   },
+   "visit_cap": {
+    "share": 0.16546762589928057,
+    "success": 0.6014492753623188
+   }
+  },
+  "paths": {
+   "docs > execute > judge": {
+    "share": 0.3249400479616307,
+    "success": 0.8892988929889298
+   },
+   "docs > execute > judge > execute > judge > execute": {
+    "share": 0.23980815347721823,
+    "success": 0.595
+   },
+   "docs > execute > judge > execute > judge": {
+    "share": 0.17026378896882494,
+    "success": 0.6549295774647887
+   },
+   "docs > execute > judge > execute": {
+    "share": 0.1630695443645084,
+    "success": 0.4117647058823529
+   },
+   "docs > execute": {
+    "share": 0.10191846522781775,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 5,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 92,
+   "completed_share": 0.6606714628297362
+  }
+ },
+ "aw_ext/gpt-6-luna/aw-g7-judge-reflect": {
+  "scored": 834,
+  "success": 0.6115107913669064,
+  "calls_mean": 12.086330935251798,
+  "calls_max": 19,
+  "tokens_mean": 145174.72182254196,
+  "tokens_max": 194444,
+  "exit": {
+   "token_budget": {
+    "share": 0.46402877697841727,
+    "success": 0.40310077519379844
+   },
+   "end": {
+    "share": 0.44364508393285373,
+    "success": 0.8054054054054054
+   },
+   "visit_cap": {
+    "share": 0.09232613908872901,
+    "success": 0.7272727272727273
+   }
+  },
+  "paths": {
+   "docs > execute > judge": {
+    "share": 0.3057553956834532,
+    "success": 0.8862745098039215
+   },
+   "docs > execute > judge > reflect > execute": {
+    "share": 0.2146282973621103,
+    "success": 0.4692737430167598
+   },
+   "docs > execute > judge > reflect > execute > judge": {
+    "share": 0.18345323741007194,
+    "success": 0.6013071895424836
+   },
+   "docs > execute > judge > reflect > execute > judge > reflect > execute": {
+    "share": 0.17266187050359713,
+    "success": 0.6388888888888888
+   },
+   "docs > execute": {
+    "share": 0.08992805755395683,
+    "success": 0.0
+   },
+   "docs > execute > judge > reflect > execute > judge > reflect": {
+    "share": 0.023980815347721823,
+    "success": 0.55
+   }
+  },
+  "distinct_paths": 7,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 136,
+   "completed_share": 0.5815347721822542
+  }
+ },
+ "aw_ext/gpt-6-luna/aw-g8-judge-restart": {
+  "scored": 834,
+  "success": 0.4052757793764988,
+  "calls_mean": 12.776978417266188,
+  "calls_max": 21,
+  "tokens_mean": 147925.06714628296,
+  "tokens_max": 194408,
+  "exit": {
+   "token_budget": {
+    "share": 0.5671462829736211,
+    "success": 0.0613107822410148
+   },
+   "end": {
+    "share": 0.39568345323741005,
+    "success": 0.8666666666666667
+   },
+   "visit_cap": {
+    "share": 0.03717026378896882,
+    "success": 0.7419354838709677
+   }
+  },
+  "paths": {
+   "docs > execute > judge": {
+    "share": 0.3405275779376499,
+    "success": 0.9049295774647887
+   },
+   "docs > execute > judge > reflect > reset > execute": {
+    "share": 0.30815347721822545,
+    "success": 0.0
+   },
+   "docs > execute > judge > reflect > reset > execute > judge > reflect > reset > execute": {
+    "share": 0.13069544364508393,
+    "success": 0.21100917431192662
+   },
+   "docs > execute": {
+    "share": 0.10191846522781775,
+    "success": 0.0
+   },
+   "docs > execute > judge > reflect > reset > execute > judge": {
+    "share": 0.08752997601918465,
+    "success": 0.6301369863013698
+   },
+   "docs > execute > judge > reflect": {
+    "share": 0.016786570743405275,
+    "success": 0.5714285714285714
+   }
+  },
+  "distinct_paths": 7,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 12,
+   "completed_share": 0.46522781774580335
+  }
+ },
+ "aw_ext/gpt-6-luna/_status": {
+  "ok": 5004,
+  "engine_error": 5
+ },
+ "aw_ext/gpt-6.1-terra/aw-g3-compact": {
+  "scored": 834,
+  "success": 0.7673860911270983,
+  "calls_mean": 7.329736211031175,
+  "calls_max": 15,
+  "tokens_mean": 95180.23261390887,
+  "tokens_max": 194276,
+  "exit": {
+   "end": {
+    "share": 0.8836930455635491,
+    "success": 0.8683853459972863
+   },
+   "token_budget": {
+    "share": 0.11630695443645084,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "docs > execute": {
+    "share": 0.6163069544364509,
+    "success": 0.8949416342412452
+   },
+   "docs > execute > compact > execute": {
+    "share": 0.2673860911270983,
+    "success": 0.7488789237668162
+   },
+   "docs > execute > compact > execute > compact > execute": {
+    "share": 0.08513189448441247,
+    "success": 0.18309859154929578
+   },
+   "docs > execute > compact > execute > compact > execute > compact > execute": {
+    "share": 0.02158273381294964,
+    "success": 0.0
+   },
+   "docs > execute > compact > execute > compact": {
+    "share": 0.005995203836930456,
+    "success": 0.0
+   },
+   "docs > execute > compact > execute > compact > execute > compact": {
+    "share": 0.0035971223021582736,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 6,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 0,
+   "completed_share": 0.8836930455635491
+  }
+ },
+ "aw_ext/gpt-6.1-terra/aw-g4-review": {
+  "scored": 834,
+  "success": 0.8201438848920863,
+  "calls_mean": 9.09832134292566,
+  "calls_max": 14,
+  "tokens_mean": 128502.97961630695,
+  "tokens_max": 191474,
+  "exit": {
+   "end": {
+    "share": 0.7997601918465228,
+    "success": 0.8695652173913043
+   },
+   "token_budget": {
+    "share": 0.20023980815347722,
+    "success": 0.6227544910179641
+   }
+  },
+  "paths": {
+   "docs > execute > review > execute2": {
+    "share": 0.9544364508393285,
+    "success": 0.8592964824120602
+   },
+   "docs > execute": {
+    "share": 0.045563549160671464,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 104,
+   "completed_share": 0.7997601918465228
+  }
+ },
+ "aw_ext/gpt-6.1-terra/aw-g5-review-fresh": {
+  "scored": 834,
+  "success": 0.802158273381295,
+  "calls_mean": 10.218225419664268,
+  "calls_max": 15,
+  "tokens_mean": 137483.78177458033,
+  "tokens_max": 192732,
+  "exit": {
+   "end": {
+    "share": 0.7086330935251799,
+    "success": 0.8612521150592216
+   },
+   "token_budget": {
+    "share": 0.29136690647482016,
+    "success": 0.6584362139917695
+   }
+  },
+  "paths": {
+   "docs > execute > compact > review > execute2": {
+    "share": 0.919664268585132,
+    "success": 0.8552803129074316
+   },
+   "docs > execute": {
+    "share": 0.06235011990407674,
+    "success": 0.0
+   },
+   "docs > execute > compact": {
+    "share": 0.017985611510791366,
+    "success": 0.8666666666666667
+   }
+  },
+  "distinct_paths": 3,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 147,
+   "completed_share": 0.7266187050359713
+  }
+ },
+ "aw_ext/gpt-6.1-terra/aw-g6-judge-retry": {
+  "scored": 834,
+  "success": 0.802158273381295,
+  "calls_mean": 9.323741007194245,
+  "calls_max": 16,
+  "tokens_mean": 115886.21822541967,
+  "tokens_max": 190874,
+  "exit": {
+   "end": {
+    "share": 0.7541966426858513,
+    "success": 0.8775834658187599
+   },
+   "token_budget": {
+    "share": 0.18585131894484413,
+    "success": 0.5548387096774193
+   },
+   "visit_cap": {
+    "share": 0.05995203836930456,
+    "success": 0.62
+   }
+  },
+  "paths": {
+   "docs > execute > judge": {
+    "share": 0.5575539568345323,
+    "success": 0.8924731182795699
+   },
+   "docs > execute > judge > execute > judge": {
+    "share": 0.22062350119904076,
+    "success": 0.8369565217391305
+   },
+   "docs > execute > judge > execute": {
+    "share": 0.08992805755395683,
+    "success": 0.7466666666666667
+   },
+   "docs > execute > judge > execute > judge > execute": {
+    "share": 0.0803357314148681,
+    "success": 0.6567164179104478
+   },
+   "docs > execute": {
+    "share": 0.05155875299760192,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 5,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 69,
+   "completed_share": 0.8381294964028777
+  }
+ },
+ "aw_ext/gpt-6.1-terra/aw-g7-judge-reflect": {
+  "scored": 834,
+  "success": 0.7985611510791367,
+  "calls_mean": 9.6378896882494,
+  "calls_max": 16,
+  "tokens_mean": 120785.36330935251,
+  "tokens_max": 192853,
+  "exit": {
+   "end": {
+    "share": 0.7350119904076738,
+    "success": 0.866231647634584
+   },
+   "token_budget": {
+    "share": 0.23381294964028776,
+    "success": 0.6
+   },
+   "visit_cap": {
+    "share": 0.03117505995203837,
+    "success": 0.6923076923076923
+   }
+  },
+  "paths": {
+   "docs > execute > judge": {
+    "share": 0.5539568345323741,
+    "success": 0.8722943722943723
+   },
+   "docs > execute > judge > reflect > execute > judge": {
+    "share": 0.20743405275779375,
+    "success": 0.8323699421965318
+   },
+   "docs > execute > judge > reflect > execute": {
+    "share": 0.11390887290167866,
+    "success": 0.8105263157894737
+   },
+   "docs > execute > judge > reflect > execute > judge > reflect > execute": {
+    "share": 0.06235011990407674,
+    "success": 0.6538461538461539
+   },
+   "docs > execute": {
+    "share": 0.047961630695443645,
+    "success": 0.0
+   },
+   "docs > execute > judge > reflect": {
+    "share": 0.008393285371702638,
+    "success": 0.7142857142857143
+   }
+  },
+  "distinct_paths": 7,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 101,
+   "completed_share": 0.7925659472422062
+  }
+ },
+ "aw_ext/gpt-6.1-terra/aw-g8-judge-restart": {
+  "scored": 834,
+  "success": 0.605515587529976,
+  "calls_mean": 10.226618705035971,
+  "calls_max": 19,
+  "tokens_mean": 125752.44364508393,
+  "tokens_max": 194026,
+  "exit": {
+   "end": {
+    "share": 0.6354916067146283,
+    "success": 0.8754716981132076
+   },
+   "token_budget": {
+    "share": 0.3441247002398082,
+    "success": 0.0975609756097561
+   },
+   "visit_cap": {
+    "share": 0.02038369304556355,
+    "success": 0.7647058823529411
+   }
+  },
+  "paths": {
+   "docs > execute > judge": {
+    "share": 0.5323741007194245,
+    "success": 0.8873873873873874
+   },
+   "docs > execute > judge > reflect > reset > execute": {
+    "share": 0.19784172661870503,
+    "success": 0.0
+   },
+   "docs > execute > judge > reflect > reset > execute > judge": {
+    "share": 0.12829736211031176,
+    "success": 0.7850467289719626
+   },
+   "docs > execute > judge > reflect > reset > execute > judge > reflect > reset > execute": {
+    "share": 0.07074340527577938,
+    "success": 0.22033898305084745
+   },
+   "docs > execute": {
+    "share": 0.050359712230215826,
+    "success": 0.0
+   },
+   "docs > execute > judge > reflect": {
+    "share": 0.01079136690647482,
+    "success": 0.8888888888888888
+   }
+  },
+  "distinct_paths": 7,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "resolved_but_not_completed": 14,
+   "completed_share": 0.6810551558752997
+  }
+ },
+ "aw_ext/gpt-6.1-terra/_status": {
+  "ok": 5004
+ },
+ "pc/gpt-6-luna/pc-g0-incremental": {
+  "scored": 351,
+  "success": 0.584045584045584,
+  "calls_mean": 6.663817663817664,
+  "calls_max": 30,
+  "tokens_mean": 14851.182336182335,
+  "tokens_max": 162805,
+  "exit": {
+   "declared": {
+    "share": 0.5726495726495726,
+    "success": 0.29850746268656714
+   },
+   "crafted": {
+    "share": 0.4131054131054131,
+    "success": 1.0
+   },
+   "cap": {
+    "share": 0.014245014245014245,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 1.0,
+    "success": 0.584045584045584
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 9,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.5726495726495726
+  }
+ },
+ "pc/gpt-6-luna/pc-g1-plan-act": {
+  "scored": 351,
+  "success": 0.6210826210826211,
+  "calls_mean": 7.7407407407407405,
+  "calls_max": 30,
+  "tokens_mean": 17192.02849002849,
+  "tokens_max": 152137,
+  "exit": {
+   "declared": {
+    "share": 0.5413105413105413,
+    "success": 0.3157894736842105
+   },
+   "crafted": {
+    "share": 0.45014245014245013,
+    "success": 1.0
+   },
+   "cap": {
+    "share": 0.008547008547008548,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "plan > act": {
+    "share": 1.0,
+    "success": 0.6210826210826211
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.5413105413105413
+  }
+ },
+ "pc/gpt-6-luna/pc-g2-gate-act": {
+  "scored": 351,
+  "success": 0.603988603988604,
+  "calls_mean": 13.142450142450143,
+  "calls_max": 30,
+  "tokens_mean": 34479.89458689459,
+  "tokens_max": 160786,
+  "exit": {
+   "crafted": {
+    "share": 0.4358974358974359,
+    "success": 1.0
+   },
+   "impossible": {
+    "share": 0.301994301994302,
+    "success": 0.5566037735849056
+   },
+   "cap": {
+    "share": 0.2621082621082621,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "assess > act_noexit": {
+    "share": 0.698005698005698,
+    "success": 0.6244897959183674
+   },
+   "assess": {
+    "share": 0.301994301994302,
+    "success": 0.5566037735849056
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 9,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.301994301994302
+  }
+ },
+ "pc/gpt-6-luna/_status": {
+  "ok": 1053
+ },
+ "pc/gpt-6.1-terra/pc-g0-incremental": {
+  "scored": 351,
+  "success": 0.9857549857549858,
+  "calls_mean": 8.284900284900285,
+  "calls_max": 24,
+  "tokens_mean": 17883.706552706553,
+  "tokens_max": 83557,
+  "exit": {
+   "crafted": {
+    "share": 0.8148148148148148,
+    "success": 1.0
+   },
+   "declared": {
+    "share": 0.18518518518518517,
+    "success": 0.9230769230769231
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 1.0,
+    "success": 0.9857549857549858
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 39,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.18518518518518517
+  }
+ },
+ "pc/gpt-6.1-terra/pc-g1-plan-act": {
+  "scored": 351,
+  "success": 0.9886039886039886,
+  "calls_mean": 8.638176638176638,
+  "calls_max": 24,
+  "tokens_mean": 18526.222222222223,
+  "tokens_max": 86895,
+  "exit": {
+   "crafted": {
+    "share": 0.8176638176638177,
+    "success": 1.0
+   },
+   "declared": {
+    "share": 0.18233618233618235,
+    "success": 0.9375
+   }
+  },
+  "paths": {
+   "plan > act": {
+    "share": 1.0,
+    "success": 0.9886039886039886
+   }
+  },
+  "distinct_paths": 1,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 0,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.18233618233618235
+  }
+ },
+ "pc/gpt-6.1-terra/pc-g2-gate-act": {
+  "scored": 351,
+  "success": 0.9686609686609686,
+  "calls_mean": 9.179487179487179,
+  "calls_max": 27,
+  "tokens_mean": 19878.34188034188,
+  "tokens_max": 91707,
+  "exit": {
+   "crafted": {
+    "share": 0.7977207977207977,
+    "success": 1.0
+   },
+   "impossible": {
+    "share": 0.2022792022792023,
+    "success": 0.8450704225352113
+   }
+  },
+  "paths": {
+   "assess > act_noexit": {
+    "share": 0.7977207977207977,
+    "success": 1.0
+   },
+   "assess": {
+    "share": 0.2022792022792023,
+    "success": 0.8450704225352113
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 2,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.2022792022792023
+  }
+ },
+ "pc/gpt-6.1-terra/_status": {
+  "ok": 1053
+ },
+ "pc_ext/gpt-6-luna/pc-g3-compact": {
+  "scored": 351,
+  "success": 0.5868945868945868,
+  "calls_mean": 6.971509971509971,
+  "calls_max": 30,
+  "tokens_mean": 13138.692307692309,
+  "tokens_max": 75287,
+  "exit": {
+   "declared": {
+    "share": 0.5612535612535613,
+    "success": 0.30456852791878175
+   },
+   "crafted": {
+    "share": 0.41595441595441596,
+    "success": 1.0
+   },
+   "cap": {
+    "share": 0.022792022792022793,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.8290598290598291,
+    "success": 0.5360824742268041
+   },
+   "act > compact > act": {
+    "share": 0.10541310541310542,
+    "success": 0.9459459459459459
+   },
+   "act > compact > act > compact > act": {
+    "share": 0.04843304843304843,
+    "success": 0.7647058823529411
+   },
+   "act > compact > act > compact > act > compact > act": {
+    "share": 0.017094017094017096,
+    "success": 0.3333333333333333
+   }
+  },
+  "distinct_paths": 4,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 15,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.5612535612535613
+  }
+ },
+ "pc_ext/gpt-6-luna/pc-g4-review": {
+  "scored": 351,
+  "success": 0.5783475783475783,
+  "calls_mean": 7.54985754985755,
+  "calls_max": 30,
+  "tokens_mean": 16895.039886039885,
+  "tokens_max": 160441,
+  "exit": {
+   "declared": {
+    "share": 0.5698005698005698,
+    "success": 0.3
+   },
+   "crafted": {
+    "share": 0.4074074074074074,
+    "success": 1.0
+   },
+   "cap": {
+    "share": 0.022792022792022793,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "act > review > act2": {
+    "share": 0.5925925925925926,
+    "success": 0.3125
+   },
+   "act": {
+    "share": 0.4074074074074074,
+    "success": 0.965034965034965
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 8,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.5698005698005698
+  }
+ },
+ "pc_ext/gpt-6-luna/pc-g5-review-fresh": {
+  "scored": 351,
+  "success": 0.5811965811965812,
+  "calls_mean": 8.304843304843304,
+  "calls_max": 30,
+  "tokens_mean": 17729.760683760684,
+  "tokens_max": 167158,
+  "exit": {
+   "declared": {
+    "share": 0.5641025641025641,
+    "success": 0.30303030303030304
+   },
+   "crafted": {
+    "share": 0.41025641025641024,
+    "success": 1.0
+   },
+   "cap": {
+    "share": 0.02564102564102564,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "act > compact > review > act2": {
+    "share": 0.5925925925925926,
+    "success": 0.3125
+   },
+   "act": {
+    "share": 0.4074074074074074,
+    "success": 0.972027972027972
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 11,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.5641025641025641
+  }
+ },
+ "pc_ext/gpt-6-luna/pc-g6-judge-retry": {
+  "scored": 351,
+  "success": 0.5897435897435898,
+  "calls_mean": 8.250712250712251,
+  "calls_max": 30,
+  "tokens_mean": 18417.883190883193,
+  "tokens_max": 170221,
+  "exit": {
+   "pass": {
+    "share": 0.43874643874643876,
+    "success": 0.38961038961038963
+   },
+   "crafted": {
+    "share": 0.4188034188034188,
+    "success": 1.0
+   },
+   "visit_cap": {
+    "share": 0.1168091168091168,
+    "success": 0.0
+   },
+   "cap": {
+    "share": 0.02564102564102564,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "act > judge": {
+    "share": 0.42450142450142453,
+    "success": 0.3959731543624161
+   },
+   "act": {
+    "share": 0.4188034188034188,
+    "success": 0.9931972789115646
+   },
+   "act > judge > act > judge > act": {
+    "share": 0.1282051282051282,
+    "success": 0.0
+   },
+   "act > judge > act > judge": {
+    "share": 0.017094017094017096,
+    "success": 0.16666666666666666
+   },
+   "act > judge > act": {
+    "share": 0.011396011396011397,
+    "success": 0.25
+   }
+  },
+  "distinct_paths": 5,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 3,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.5584045584045584
+  }
+ },
+ "pc_ext/gpt-6-luna/pc-g7-judge-reflect": {
+  "scored": 351,
+  "success": 0.5982905982905983,
+  "calls_mean": 8.854700854700855,
+  "calls_max": 30,
+  "tokens_mean": 20437.088319088318,
+  "tokens_max": 168388,
+  "exit": {
+   "crafted": {
+    "share": 0.4301994301994302,
+    "success": 1.0
+   },
+   "pass": {
+    "share": 0.42450142450142453,
+    "success": 0.3959731543624161
+   },
+   "visit_cap": {
+    "share": 0.11396011396011396,
+    "success": 0.0
+   },
+   "cap": {
+    "share": 0.03133903133903134,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.41595441595441596,
+    "success": 0.9657534246575342
+   },
+   "act > judge": {
+    "share": 0.3732193732193732,
+    "success": 0.4351145038167939
+   },
+   "act > judge > reflect > act > judge > reflect > act": {
+    "share": 0.11965811965811966,
+    "success": 0.0
+   },
+   "act > judge > reflect > act > judge": {
+    "share": 0.05128205128205128,
+    "success": 0.1111111111111111
+   },
+   "act > judge > reflect > act": {
+    "share": 0.039886039886039885,
+    "success": 0.7142857142857143
+   }
+  },
+  "distinct_paths": 5,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 5,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.5384615384615384
+  }
+ },
+ "pc_ext/gpt-6-luna/pc-g8-judge-restart": {
+  "scored": 351,
+  "success": 0.6381766381766382,
+  "calls_mean": 9.863247863247864,
+  "calls_max": 30,
+  "tokens_mean": 21622.299145299145,
+  "tokens_max": 161325,
+  "exit": {
+   "crafted": {
+    "share": 0.4700854700854701,
+    "success": 1.0
+   },
+   "pass": {
+    "share": 0.39886039886039887,
+    "success": 0.42142857142857143
+   },
+   "visit_cap": {
+    "share": 0.07407407407407407,
+    "success": 0.0
+   },
+   "cap": {
+    "share": 0.05698005698005698,
+    "success": 0.0
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.43304843304843305,
+    "success": 0.9407894736842105
+   },
+   "act > judge": {
+    "share": 0.38461538461538464,
+    "success": 0.43703703703703706
+   },
+   "act > judge > reflect > reset > act > judge > reflect > reset > act": {
+    "share": 0.10541310541310542,
+    "success": 0.21621621621621623
+   },
+   "act > judge > reflect > reset > act": {
+    "share": 0.05982905982905983,
+    "success": 0.6666666666666666
+   },
+   "act > judge > reflect > reset > act > judge": {
+    "share": 0.017094017094017096,
+    "success": 0.0
+   }
+  },
+  "distinct_paths": 5,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 5,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.4757834757834758
+  }
+ },
+ "pc_ext/gpt-6-luna/_status": {
+  "ok": 2106,
+  "engine_error": 2
+ },
+ "pc_ext/gpt-6.1-terra/pc-g3-compact": {
+  "scored": 351,
+  "success": 0.98005698005698,
+  "calls_mean": 8.484330484330485,
+  "calls_max": 25,
+  "tokens_mean": 16086.811965811965,
+  "tokens_max": 55656,
+  "exit": {
+   "crafted": {
+    "share": 0.8091168091168092,
+    "success": 1.0
+   },
+   "declared": {
+    "share": 0.1908831908831909,
+    "success": 0.8955223880597015
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.7720797720797721,
+    "success": 0.974169741697417
+   },
+   "act > compact > act": {
+    "share": 0.17663817663817663,
+    "success": 1.0
+   },
+   "act > compact > act > compact > act": {
+    "share": 0.05128205128205128,
+    "success": 1.0
+   }
+  },
+  "distinct_paths": 3,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 40,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.1908831908831909
+  }
+ },
+ "pc_ext/gpt-6.1-terra/pc-g4-review": {
+  "scored": 351,
+  "success": 0.9857549857549858,
+  "calls_mean": 8.621082621082621,
+  "calls_max": 23,
+  "tokens_mean": 18338.17378917379,
+  "tokens_max": 86228,
+  "exit": {
+   "crafted": {
+    "share": 0.8148148148148148,
+    "success": 1.0
+   },
+   "declared": {
+    "share": 0.18518518518518517,
+    "success": 0.9230769230769231
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.8091168091168092,
+    "success": 1.0
+   },
+   "act > review > act2": {
+    "share": 0.1908831908831909,
+    "success": 0.9253731343283582
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 17,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.18518518518518517
+  }
+ },
+ "pc_ext/gpt-6.1-terra/pc-g5-review-fresh": {
+  "scored": 351,
+  "success": 0.9829059829059829,
+  "calls_mean": 8.809116809116809,
+  "calls_max": 23,
+  "tokens_mean": 18667.25925925926,
+  "tokens_max": 91073,
+  "exit": {
+   "crafted": {
+    "share": 0.811965811965812,
+    "success": 1.0
+   },
+   "declared": {
+    "share": 0.18803418803418803,
+    "success": 0.9090909090909091
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.8091168091168092,
+    "success": 1.0
+   },
+   "act > compact > review > act2": {
+    "share": 0.1908831908831909,
+    "success": 0.9104477611940298
+   }
+  },
+  "distinct_paths": 2,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 16,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.18803418803418803
+  }
+ },
+ "pc_ext/gpt-6.1-terra/pc-g6-judge-retry": {
+  "scored": 351,
+  "success": 0.9829059829059829,
+  "calls_mean": 8.623931623931623,
+  "calls_max": 24,
+  "tokens_mean": 18148.960113960115,
+  "tokens_max": 88561,
+  "exit": {
+   "crafted": {
+    "share": 0.811965811965812,
+    "success": 1.0
+   },
+   "pass": {
+    "share": 0.18803418803418803,
+    "success": 0.9090909090909091
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.8091168091168092,
+    "success": 1.0
+   },
+   "act > judge": {
+    "share": 0.1452991452991453,
+    "success": 0.8823529411764706
+   },
+   "act > judge > act > judge": {
+    "share": 0.042735042735042736,
+    "success": 1.0
+   },
+   "act > judge > act": {
+    "share": 0.002849002849002849,
+    "success": 1.0
+   }
+  },
+  "distinct_paths": 4,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 20,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.18803418803418803
+  }
+ },
+ "pc_ext/gpt-6.1-terra/pc-g7-judge-reflect": {
+  "scored": 351,
+  "success": 0.9829059829059829,
+  "calls_mean": 8.726495726495726,
+  "calls_max": 24,
+  "tokens_mean": 18308.116809116807,
+  "tokens_max": 86687,
+  "exit": {
+   "crafted": {
+    "share": 0.811965811965812,
+    "success": 1.0
+   },
+   "pass": {
+    "share": 0.18803418803418803,
+    "success": 0.9090909090909091
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.811965811965812,
+    "success": 1.0
+   },
+   "act > judge": {
+    "share": 0.13105413105413105,
+    "success": 0.8695652173913043
+   },
+   "act > judge > reflect > act > judge": {
+    "share": 0.05698005698005698,
+    "success": 1.0
+   }
+  },
+  "distinct_paths": 3,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 19,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.18803418803418803
+  }
+ },
+ "pc_ext/gpt-6.1-terra/pc-g8-judge-restart": {
+  "scored": 351,
+  "success": 0.9886039886039886,
+  "calls_mean": 8.78062678062678,
+  "calls_max": 23,
+  "tokens_mean": 18409.36467236467,
+  "tokens_max": 85249,
+  "exit": {
+   "crafted": {
+    "share": 0.8176638176638177,
+    "success": 1.0
+   },
+   "pass": {
+    "share": 0.1794871794871795,
+    "success": 0.9365079365079365
+   },
+   "visit_cap": {
+    "share": 0.002849002849002849,
+    "success": 1.0
+   }
+  },
+  "paths": {
+   "act": {
+    "share": 0.8176638176638177,
+    "success": 1.0
+   },
+   "act > judge": {
+    "share": 0.12535612535612536,
+    "success": 0.9090909090909091
+   },
+   "act > judge > reflect > reset > act > judge": {
+    "share": 0.05413105413105413,
+    "success": 1.0
+   },
+   "act > judge > reflect > reset > act > judge > reflect > reset > act": {
+    "share": 0.002849002849002849,
+    "success": 1.0
+   }
+  },
+  "distinct_paths": 4,
+  "anomalies": {
+   "zero_calls": 0,
+   "one_call": 17,
+   "empty_path": 0,
+   "error_field_set": 0,
+   "declared_impossible_share": 0.18233618233618235
+  }
+ },
+ "pc_ext/gpt-6.1-terra/_status": {
+  "ok": 2106
+ }
+}

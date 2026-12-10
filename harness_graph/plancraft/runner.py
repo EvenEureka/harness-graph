@@ -93,7 +93,9 @@ def episode_id(model, graph, task, run):
     return f"{model}/{graph}/{task}/r{run}"
 
 
-async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget, affinity: int = 0) -> dict:
+async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget, affinity: int = 0, seed: int | None = None) -> dict:
+    """``seed``: when given, call number k of the episode is sent with seed + k (None: the provider's default sampling,
+    as in the first PlanCraft panels)."""
     W = {"env": PlancraftEnvironment(copy.deepcopy(example.slotted_inventory), resolution="high")}     # the environment edits the dict it is given
     obs = W["env"].step()
     first_obs = target_and_inventory_to_text_obs(example.target, obs["inventory"])
@@ -108,7 +110,7 @@ async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget,
         S["reason"] += c.reasoning_tokens; S["usd"] += c.cost_usd
 
     async def ask():
-        c = await llm.chat(msgs, max_tokens=budget.max_tokens, affinity=affinity)
+        c = await llm.chat(msgs, max_tokens=budget.max_tokens, affinity=affinity, seed=None if seed is None else seed + S["calls"])
         count(c)
         S["last_pt"] = c.prompt_tokens
         msgs.append({"role": "assistant", "content": c.text})
@@ -142,11 +144,24 @@ async def run_episode(llm, graph: dict, example, prompt: dict, budget: PCBudget,
         if capped():
             return "cap"
         body = "\n\n".join(("AGENT" if m["role"] == "assistant" else "ENVIRONMENT") + ":\n" + m["content"] for m in msgs[n0:])
-        c = await llm.chat([{"role": "user", "content": JUDGE.format(obs=first_obs, transcript=body[-24000:])}], max_tokens=budget.max_tokens, affinity=affinity)
+        c = await llm.chat([{"role": "user", "content": JUDGE.format(obs=first_obs, transcript=body[-24000:])}], max_tokens=budget.max_tokens, affinity=affinity,
+                           seed=None if seed is None else seed + S["calls"])
         count(c)
         v = re.findall(r"verdict:\s*`?(ACCEPT|REJECT)", c.text)
-        S["judge"].append({"verdict": v[-1] if v else "UNPARSED", "text": c.text[:1500]})
-        if not v or v[-1] == "ACCEPT":
+        if not v:
+            # no verdict line could be read: the rule fixed in the graph decides (default: the declaration stands)
+            rule = spec.get("on_unparsed", "pass")
+            if rule not in ("pass", "fail"):
+                raise ValueError(f"on_unparsed must be pass or fail, got {rule!r}")
+            S["judge"].append({"verdict": "UNPARSED", "fallback": rule, "text": c.text[:1500]})
+            if rule == "pass":
+                return "pass"
+            S["feedback"] = c.text.strip()[:1200]
+            S["declared"] = False
+            say(JUDGE_FAILED.format(feedback=S["feedback"]))
+            return "fail"
+        S["judge"].append({"verdict": v[-1], "fallback": "", "text": c.text[:1500]})
+        if v[-1] == "ACCEPT":
             return "pass"
         S["feedback"] = re.sub(r"\n?\s*verdict:.*$", "", c.text, flags=re.S).strip()[:1200]
         S["declared"] = False

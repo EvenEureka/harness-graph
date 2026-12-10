@@ -1,0 +1,115 @@
+{
+ "bench": "pc",
+ "mode": "fresh",
+ "complete": true,
+ "collection_overhead_usd_outside_arm_costs": 0.0,
+ "tasks": 58,
+ "base_runs": 232,
+ "base_runs_left_out_missing_second_attempt": {},
+ "flag_rate": 0.2888,
+ "router_decisions": {
+  "KEEP": 165,
+  "pc-g1-plan-act": 51,
+  "pc-g6-judge-retry": 7,
+  "pc-g7-judge-reflect": 8,
+  "pc-g8-judge-restart": 1
+ },
+ "router_unparsed": 0,
+ "base_failed_given_flag": 0.9851,
+ "flag_given_base_failed": 0.8049,
+ "second_attempt_success_on_flagged_runs": {
+  "second attempt: base graph again": 11.94,
+  "second attempt: router's graph": 19.4,
+  "second attempt: graph with the router's frequencies, assigned without the transcript": 22.39,
+  "second attempt: strong model, base graph": 100.0
+ },
+ "arms": {
+  "base run only": {
+   "success": 64.66,
+   "ci95": [
+    54.74,
+    74.57
+   ],
+   "usd_per_task": 0.0004
+  },
+  "second attempt: base graph again": {
+   "success": 67.67,
+   "ci95": [
+    57.75,
+    77.59
+   ],
+   "usd_per_task": 0.00076
+  },
+  "second attempt: router's graph": {
+   "success": 69.83,
+   "ci95": [
+    60.34,
+    78.88
+   ],
+   "usd_per_task": 0.00086
+  },
+  "second attempt: graph with the router's frequencies, assigned without the transcript": {
+   "success": 70.69,
+   "ci95": [
+    61.21,
+    79.74
+   ],
+   "usd_per_task": 0.00089
+  },
+  "second attempt: strong model, base graph": {
+   "success": 93.1,
+   "ci95": [
+    88.79,
+    96.98
+   ],
+   "usd_per_task": 0.00162
+  }
+ },
+ "contrasts": {
+  "second attempt: router's graph MINUS second attempt: base graph again": {
+   "points": 2.16,
+   "ci95": [
+    0.0,
+    5.17
+   ],
+   "what": "PRIMARY: the switching policy beyond a rerun of the base graph",
+   "usd_per_task_difference": 0.00011
+  },
+  "second attempt: router's graph MINUS second attempt: graph with the router's frequencies, assigned without the transcript": {
+   "points": -0.86,
+   "ci95": [
+    -2.16,
+    0.0
+   ],
+   "what": "individual assignment beyond the router's graph frequencies",
+   "usd_per_task_difference": -2e-05
+  },
+  "second attempt: base graph again MINUS base run only": {
+   "points": 3.02,
+   "ci95": [
+    0.86,
+    5.6
+   ],
+   "what": "a second attempt with the base graph on the router's flags",
+   "usd_per_task_difference": 0.00036
+  },
+  "second attempt: router's graph MINUS base run only": {
+   "points": 5.17,
+   "ci95": [
+    2.16,
+    8.62
+   ],
+   "what": "the whole two-attempt policy",
+   "usd_per_task_difference": 0.00046
+  },
+  "second attempt: strong model, base graph MINUS second attempt: base graph again": {
+   "points": 25.43,
+   "ci95": [
+    16.81,
+    34.48
+   ],
+   "what": "strong model as the second attempt",
+   "usd_per_task_difference": 0.00086
+  }
+ }
+}

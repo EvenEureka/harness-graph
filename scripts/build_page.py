@@ -101,6 +101,55 @@ N.update(pc_tasks=str(pc["tasks"]), pc_runs=f"{pc['scored_runs']:,}", pc_terra=P
          pc_sel_d=D(pcs["per_task_minus_fixed"]), pc_sel_ci=CI(*pcs["per_task_minus_fixed_95"]), pc_sel_gap=V(pcs["hindsight_gap"]),
          pc_cas=P(pcc["success"]), pc_cas_cost=P(pcc["cost_ratio_to_terra"]), pc_cas_cost_ci=CI(*pcc["cost_ratio_to_terra_95"]),
          pc_rand=V(pcc["minus_random_same_share"]), pc_rand_ci=CI(*pcc["minus_random_same_share_95"]), pc_esc=f"{100 * pcc['escalated_share']:.0f}%")
+# --- section 5: second attempts, escalation by score, agent teams (numbers stored in points)
+q = lambda x: mn(f"{r1(x)}")
+qd = lambda x: mn(f"{r1(x):+}")
+qci = lambda c: f"[{q(c[0])}, {q(c[1])}]"
+usd = lambda x: f"${1000 * x:.1f}"                                 # dollars per 1,000 tasks
+for b_ in ("aw", "pc"):
+    sa = L(f"sa_{b_}_fresh")
+    cs = sa["contrasts"]
+    k1 = "second attempt: router's graph MINUS second attempt: base graph again"
+    k2 = "second attempt: base graph again MINUS base run only"
+    k3 = "second attempt: strong model, base graph MINUS second attempt: base graph again"
+    N.update({f"sa_{b_}_runs": str(sa["base_runs"]), f"sa_{b_}_flag": f"{100 * sa['flag_rate']:.0f}%",
+              f"sa_{b_}_rt": qd(cs[k1]["points"]), f"sa_{b_}_rt_ci": qci(cs[k1]["ci95"]),
+              f"sa_{b_}_again": q(cs[k2]["points"]), f"sa_{b_}_again_ci": qci(cs[k2]["ci95"]),
+              f"sa_{b_}_strong": q(cs[k3]["points"]), f"sa_{b_}_strong_ci": qci(cs[k3]["ci95"])})
+for tag, f in (("f4", "sa_aw_scorer"), ("f5", "sa_f5"), ("f6", "sa_f6"), ("fp", "sa_f5f6_pooled")):
+    d = L(f)
+    if tag == "f4":
+        c1, c2 = d["contrasts_at_budget"]["score with transcript MINUS score from task text alone"], d["contrasts_at_budget"]["score with transcript MINUS random order"]
+        N.update(f4_runs=str(d["base_runs"]), f4_d=q(c1["points"]), f4_ci=qci(c1["ci95"]), f4_rand=q(c2["points"]), f4_rand_ci=qci(c2["ci95"]))
+        continue
+    pol, con = d["policies"], d["contrasts"]
+    N.update({f"{tag}_units": str(d["units"]), f"{tag}_scen": str(d["scenarios"]),
+              f"{tag}_tr": f"{q(pol['transcript score']['success'])}%", f"{tag}_task": f"{q(pol['task-only score']['success'])}%",
+              f"{tag}_tok": f"{q(pol['tokens of the first attempt']['success'])}%", f"{tag}_rnd": f"{q(pol['random escalation (expected value)']['success'])}%",
+              f"{tag}_small": f"{q(pol['small only']['success'])}%", f"{tag}_all": f"{q(pol['strong on every run']['success'])}%",
+              f"{tag}_usd": usd(pol["transcript score"]["usd_per_run"]), f"{tag}_all_usd": usd(pol["strong on every run"]["usd_per_run"]),
+              f"{tag}_small_usd": usd(pol["small only"]["usd_per_run"])})
+    for key, name in (("d", "task-only score"), ("dtok", "tokens of the first attempt"), ("drnd", "random escalation (expected value)"),
+                      ("dall", "strong on every run")):
+        c = con[f"transcript score MINUS {name}"]
+        N.update({f"{tag}_{key}": qd(c["points"]), f"{tag}_{key}_u": q(c["points"]), f"{tag}_{key}_ci": qci(c["ci95"])})
+f6 = L("sa_f6")
+src = [v["transcript score"] - v["task-only score"] for v in f6["by_stratum_as_separate_panels"].values()]
+N.update(f6_src_lo=qd(min(src)), f6_src_hi=qd(max(src)), f6_dall_abs=q(-f6["contrasts"]["transcript score MINUS strong on every run"]["points"]),
+         f6_dall_ci_abs=qci([-x for x in reversed(f6["contrasts"]["transcript score MINUS strong on every run"]["ci95"])]))
+sb = L("sb")
+N.update(sb_tasks=str(sb["tasks"]), sb_repos=str(sb["repositories"]), sb_units=str(sb["tasks"] * len(sb["seeds"])))
+for arm, v in sb["arms"].items():
+    N.update({f"sb_{arm}": f"{q(v['repaired'])}%", f"sb_{arm}_usd": usd(v["usd_per_task"])})
+for k, v in sb["contrasts"].items():
+    x, y = k.split(" - ")
+    N.update({f"sb_{x}_{y}": qd(v["points"]), f"sb_{x}_{y}_u": q(v["points"]), f"sb_{x}_{y}_ci": qci(v["ci95"])})
+mp, act = sb["multi_part_plans"], sb["activation"]
+N.update(sb_B5_B4_abs=q(sb["contrasts"]["B5 - B4"]["points"]), sb_multi_units=str(mp["units"]), sb_multi_d=qd(mp["B2 - B9"]["points"]), sb_multi_ci=qci(mp["B2 - B9"]["ci95"]),
+         sb_b1_calls=f"{act['B1']['mean_calls']:.1f}", sb_b1_visitcap=str(act["B1"]["exit"]["visit_cap"]),
+         sb_b9_merge=f"{100 * mp['merged_check_passed_without_integrator']['B9']:.0f}%", sb_b2_merge=f"{100 * mp['merged_check_passed_without_integrator']['B2']:.0f}%",
+         sb_b2_mcalls=f"{mp['mean_calls']['B2']:.1f}", sb_b9_mcalls=f"{mp['mean_calls']['B9']:.1f}", sb_entered=str(act["second_stage"]["entered"]),
+         sb_b4_rep=f"{q(act['B4']['repaired_of_entered'])}%", sb_b5_rep=f"{q(act['B5']['repaired_of_entered'])}%")
 page = (ROOT / "site" / "page.template.html").read_text()
 used = set(re.findall(r"\{\{(\w+)\}\}", page))
 if used - set(N):

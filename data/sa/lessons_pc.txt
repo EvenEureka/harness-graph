@@ -1,0 +1,19 @@
+1. Keep a run that ends with the environment reporting `crafted`. An output merely appearing in slot [0] is not the same as the run ending crafted.
+
+2. A call-cap ending without crafting is a strong retry signal. For long recipes or excessive searches and moves, try pc-g1-plan-act; planning can help, though it also costs a call.
+
+3. An `impossible` answer is not automatically a failure. Keep it when the original inventory and investigated recipes convincingly rule out every route; obvious shortages can be valid.
+
+4. Retry when `impossible` overlooks a craftable intermediate, smelting, an alternative recipe, or ingredients still in the grid. For missed alternatives or conversions, try pc-g6-judge-retry or pc-g7-judge-reflect.
+
+5. If the agent consumed scarce ingredients into an unintended output, discard the attempt: a fresh run restores the initial inventory. Try pc-g1-plan-act or pc-g7-judge-reflect; review in the damaged state may not repair the loss.
+
+6. For multi-slot recipes, unintended partial-pattern outputs are a warning: placing ingredients is not the same as taking slot [0]. A fresh pc-g1-plan-act attempt may help plan placement and avoid premature collection.
+
+7. If the agent treats displayed examples of interchangeable ingredients as mandatory exact types, retry with pc-g1-plan-act; results vary, and several similar cases showed no harness succeeding.
+
+8. When failure is apparent but its cause is unclear, pc-g7-judge-reflect and pc-g1-plan-act are reasonable defaults: their fresh-run acceptance rates after failed first attempts were 26% and 25%, respectively. pc-g6-judge-retry was close at 23%.
+
+9. Do not assume review, judging, compaction, or a gate is universally better: many difficult cases had zero successes across all harnesses, and others showed little difference. Per-case samples are tiny, so apparent winners are uncertain.
+
+10. A plausible `impossible` can still be worth keeping even without crafting; a fresh run risks replacing a good result. In particular, do not discard an evident success merely because another harness has a higher overall retry rate.

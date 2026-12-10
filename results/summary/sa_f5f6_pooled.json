@@ -1,0 +1,199 @@
+{
+ "study": "Study A F5 + F6 pooled (declared before F6; after one look at F5)",
+ "bootstrap_strata": {
+  "f5/test_normal": 40,
+  "f6/dev": 19,
+  "f6/test_challenge": 69,
+  "f6/test_normal": 16,
+  "f6/train": 24
+ },
+ "tasks": 504,
+ "scenarios": 168,
+ "units": 1008,
+ "budget_rule": "0.52 x mean strong-only dollars per run",
+ "budget_usd_per_run": 0.00909,
+ "unparsed_scores": {
+  "transcript": 0,
+  "task": 6
+ },
+ "bootstrap_draws_infeasible_or_saturated": {
+  "transcript score": 0,
+  "task-only score": 0,
+  "tokens of the first attempt": 0,
+  "random escalation (expected value)": 0,
+  "small only": 0,
+  "strong on every run": 0
+ },
+ "policies": {
+  "transcript score": {
+   "success": 83.13,
+   "ci95": [
+    78.13,
+    87.4
+   ],
+   "usd_per_run": 0.00909,
+   "share_escalated": 0.3092,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.813,
+   "auc_strong_fixes_it": 0.765
+  },
+  "task-only score": {
+   "success": 78.97,
+   "ci95": [
+    74.11,
+    83.73
+   ],
+   "usd_per_run": 0.00909,
+   "share_escalated": 0.3354,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.615,
+   "auc_strong_fixes_it": 0.633
+  },
+  "tokens of the first attempt": {
+   "success": 78.21,
+   "ci95": [
+    73.02,
+    83.04
+   ],
+   "usd_per_run": 0.00909,
+   "share_escalated": 0.288,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.692,
+   "auc_strong_fixes_it": 0.632
+  },
+  "random escalation (expected value)": {
+   "success": 78.01,
+   "ci95": [
+    73.42,
+    82.36
+   ],
+   "usd_per_run": 0.00909,
+   "share_escalated": 0.3958,
+   "status": "ok"
+  },
+  "small only": {
+   "success": 71.53,
+   "ci95": [
+    65.87,
+    76.88
+   ],
+   "usd_per_run": 0.00217,
+   "share_escalated": 0.0,
+   "status": "ok"
+  },
+  "strong on every run": {
+   "success": 87.9,
+   "ci95": [
+    83.83,
+    91.77
+   ],
+   "usd_per_run": 0.01748,
+   "share_escalated": 1.0,
+   "status": "ok"
+  }
+ },
+ "contrasts": {
+  "transcript score MINUS task-only score": {
+   "points": 4.17,
+   "ci95": [
+    1.39,
+    6.55
+   ],
+   "role": "PRIMARY"
+  },
+  "transcript score MINUS tokens of the first attempt": {
+   "points": 4.93,
+   "ci95": [
+    2.56,
+    7.23
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS random escalation (expected value)": {
+   "points": 5.13,
+   "ci95": [
+    2.74,
+    7.11
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS small only": {
+   "points": 11.61,
+   "ci95": [
+    8.13,
+    14.82
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS strong on every run": {
+   "points": -4.76,
+   "ci95": [
+    -7.54,
+    -2.58
+   ],
+   "role": "reference, no non-inferiority claim"
+  },
+  "task-only score MINUS random escalation (expected value)": {
+   "points": 0.96,
+   "ci95": [
+    -0.56,
+    2.65
+   ],
+   "role": "secondary"
+  }
+ },
+ "pooled_estimate": "secondary pooled estimate; interval above zero",
+ "primary_verdict": "not applicable: secondary pooled estimate",
+ "first_attempt": {
+  "small_success_on_units_strong_solved": 79.12,
+  "strong_success_where_small_failed": 64.46,
+  "strong_success_where_small_succeeded": 97.23
+ },
+ "by_stratum_as_separate_panels": {
+  "f5/test_normal": {
+   "units": 240,
+   "transcript score": 87.5,
+   "task-only score": 85.0,
+   "tokens of the first attempt": 85.42,
+   "random escalation (expected value)": 83.78,
+   "small only": 78.33,
+   "strong on every run": 92.08
+  },
+  "f6/dev": {
+   "units": 114,
+   "transcript score": 89.47,
+   "task-only score": 85.96,
+   "tokens of the first attempt": 85.09,
+   "random escalation (expected value)": 85.11,
+   "small only": 78.95,
+   "strong on every run": 94.74
+  },
+  "f6/test_challenge": {
+   "units": 414,
+   "transcript score": 74.15,
+   "task-only score": 69.57,
+   "tokens of the first attempt": 66.91,
+   "random escalation (expected value)": 68.56,
+   "small only": 60.39,
+   "strong on every run": 80.92
+  },
+  "f6/test_normal": {
+   "units": 96,
+   "transcript score": 84.43,
+   "task-only score": 87.5,
+   "tokens of the first attempt": 80.71,
+   "random escalation (expected value)": 80.18,
+   "small only": 73.96,
+   "strong on every run": 89.58
+  },
+  "f6/train": {
+   "units": 144,
+   "transcript score": 91.67,
+   "task-only score": 89.58,
+   "tokens of the first attempt": 88.89,
+   "random escalation (expected value)": 88.49,
+   "small only": 84.72,
+   "strong on every run": 94.44
+  }
+ }
+}

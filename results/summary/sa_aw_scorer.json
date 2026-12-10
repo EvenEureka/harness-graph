@@ -1,0 +1,417 @@
+{
+ "bench": "aw",
+ "exploratory": true,
+ "base_runs": 420,
+ "small_only": 64.52,
+ "strong_only": 83.1,
+ "usd_small_only": 0.00247,
+ "usd_strong_only": 0.02042,
+ "budget_usd_per_run_of_router_cascade": 0.01059,
+ "unparsed_scores": {
+  "transcript": 0,
+  "task": 0
+ },
+ "signals": {
+  "score with transcript": {
+   "success_at_budget": 81.54,
+   "ci95": [
+    75.41,
+    87.86
+   ],
+   "share_escalated": 0.3178,
+   "status": "ok",
+   "signal_usd_per_run": 0.000384,
+   "auc_first_attempt_failed": 0.895,
+   "auc_strong_fixes_it": 0.857
+  },
+  "score from task text alone": {
+   "success_at_budget": 71.69,
+   "ci95": [
+    64.29,
+    78.81
+   ],
+   "share_escalated": 0.355,
+   "status": "ok",
+   "signal_usd_per_run": 0.000163,
+   "auc_first_attempt_failed": 0.574,
+   "auc_strong_fixes_it": 0.553
+  },
+  "router flag": {
+   "success_at_budget": 81.19,
+   "ci95": [
+    74.76,
+    87.15
+   ],
+   "share_escalated": 0.3262,
+   "status": "ok",
+   "signal_usd_per_run": 0.000444,
+   "auc_first_attempt_failed": 0.762,
+   "auc_strong_fixes_it": 0.766
+  },
+  "tokens of the first attempt": {
+   "success_at_budget": 74.76,
+   "ci95": [
+    67.14,
+    81.66
+   ],
+   "share_escalated": 0.3046,
+   "status": "ok",
+   "signal_usd_per_run": 0.0,
+   "auc_first_attempt_failed": 0.691,
+   "auc_strong_fixes_it": 0.688
+  },
+  "model calls of the first attempt": {
+   "success_at_budget": 74.05,
+   "ci95": [
+    66.43,
+    80.95
+   ],
+   "share_escalated": 0.3183,
+   "status": "ok",
+   "signal_usd_per_run": 0.0,
+   "auc_first_attempt_failed": 0.661,
+   "auc_strong_fixes_it": 0.656
+  },
+  "random order": {
+   "success_at_budget": 71.92,
+   "ci95": [
+    65.0,
+    77.9
+   ],
+   "share_escalated": 0.3904,
+   "status": "ok",
+   "signal_usd_per_run": 0.0,
+   "auc_first_attempt_failed": 0.496,
+   "auc_strong_fixes_it": 0.504
+  }
+ },
+ "contrasts_at_budget": {
+  "score with transcript MINUS score from task text alone": {
+   "points": 9.85,
+   "ci95": [
+    6.38,
+    14.25
+   ]
+  },
+  "score with transcript MINUS tokens of the first attempt": {
+   "points": 6.78,
+   "ci95": [
+    3.33,
+    11.43
+   ]
+  },
+  "score with transcript MINUS router flag": {
+   "points": 0.35,
+   "ci95": [
+    -0.95,
+    2.24
+   ]
+  },
+  "score with transcript MINUS random order": {
+   "points": 9.62,
+   "ci95": [
+    6.67,
+    13.85
+   ]
+  },
+  "router flag MINUS tokens of the first attempt": {
+   "points": 6.43,
+   "ci95": [
+    2.62,
+    10.95
+   ]
+  },
+  "score from task text alone MINUS random order": {
+   "points": -0.23,
+   "ci95": [
+    -3.57,
+    3.61
+   ]
+  },
+  "tokens of the first attempt MINUS random order": {
+   "points": 2.84,
+   "ci95": [
+    -0.24,
+    6.18
+   ]
+  }
+ },
+ "frontier": {
+  "score with transcript": [
+   [
+    0.00285,
+    64.52
+   ],
+   [
+    0.00489,
+    70.48
+   ],
+   [
+    0.00694,
+    76.42
+   ],
+   [
+    0.00898,
+    79.76
+   ],
+   [
+    0.01102,
+    82.33
+   ],
+   [
+    0.01306,
+    83.51
+   ],
+   [
+    0.0151,
+    82.99
+   ],
+   [
+    0.01714,
+    83.81
+   ],
+   [
+    0.01919,
+    83.1
+   ],
+   [
+    0.02123,
+    83.57
+   ],
+   [
+    0.02327,
+    83.1
+   ]
+  ],
+  "score from task text alone": [
+   [
+    0.00263,
+    64.52
+   ],
+   [
+    0.00467,
+    64.76
+   ],
+   [
+    0.00672,
+    66.67
+   ],
+   [
+    0.00876,
+    69.05
+   ],
+   [
+    0.0108,
+    72.14
+   ],
+   [
+    0.01284,
+    74.35
+   ],
+   [
+    0.01488,
+    76.13
+   ],
+   [
+    0.01692,
+    78.71
+   ],
+   [
+    0.01896,
+    80.53
+   ],
+   [
+    0.02101,
+    81.9
+   ],
+   [
+    0.02305,
+    83.1
+   ]
+  ],
+  "router flag": [
+   [
+    0.00291,
+    64.52
+   ],
+   [
+    0.00495,
+    68.81
+   ],
+   [
+    0.007,
+    73.05
+   ],
+   [
+    0.00904,
+    77.5
+   ],
+   [
+    0.01108,
+    80.95
+   ],
+   [
+    0.01312,
+    80.71
+   ],
+   [
+    0.01516,
+    81.43
+   ],
+   [
+    0.0172,
+    82.14
+   ],
+   [
+    0.01925,
+    82.38
+   ],
+   [
+    0.02129,
+    83.33
+   ],
+   [
+    0.02333,
+    83.1
+   ]
+  ],
+  "tokens of the first attempt": [
+   [
+    0.00247,
+    64.52
+   ],
+   [
+    0.00451,
+    67.38
+   ],
+   [
+    0.00655,
+    70.95
+   ],
+   [
+    0.00859,
+    72.45
+   ],
+   [
+    0.01064,
+    74.95
+   ],
+   [
+    0.01268,
+    75.79
+   ],
+   [
+    0.01472,
+    76.9
+   ],
+   [
+    0.01676,
+    79.29
+   ],
+   [
+    0.0188,
+    81.71
+   ],
+   [
+    0.02084,
+    82.86
+   ],
+   [
+    0.02288,
+    83.1
+   ]
+  ],
+  "model calls of the first attempt": [
+   [
+    0.00247,
+    64.52
+   ],
+   [
+    0.00451,
+    67.75
+   ],
+   [
+    0.00655,
+    70.71
+   ],
+   [
+    0.00859,
+    72.28
+   ],
+   [
+    0.01064,
+    73.94
+   ],
+   [
+    0.01268,
+    75.48
+   ],
+   [
+    0.01472,
+    76.67
+   ],
+   [
+    0.01676,
+    78.57
+   ],
+   [
+    0.0188,
+    81.07
+   ],
+   [
+    0.02084,
+    82.38
+   ],
+   [
+    0.02288,
+    83.1
+   ]
+  ],
+  "random order": [
+   [
+    0.00247,
+    64.52
+   ],
+   [
+    0.00451,
+    66.19
+   ],
+   [
+    0.00655,
+    67.8
+   ],
+   [
+    0.00859,
+    69.29
+   ],
+   [
+    0.01064,
+    71.19
+   ],
+   [
+    0.01268,
+    74.05
+   ],
+   [
+    0.01472,
+    76.43
+   ],
+   [
+    0.01676,
+    78.33
+   ],
+   [
+    0.0188,
+    79.52
+   ],
+   [
+    0.02084,
+    81.67
+   ],
+   [
+    0.02288,
+    83.1
+   ]
+  ]
+ }
+}

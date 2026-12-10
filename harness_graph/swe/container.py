@@ -120,6 +120,7 @@ class Workspace:
         self.root = os.path.join(LOCAL, "ep", self.name)
         self.init_sha, self.flags = None, []
         self.tests_visible = False
+        self.new_files = False                 # the diff also holds the Python files the agent created
         self.exec_s = 0.0
 
     def setup(self, task, tests_visible=False, bug=True):
@@ -163,27 +164,94 @@ class Workspace:
         self.exec_s += out["secs"]
         return out
 
-    def diff(self):
-        """The agent's change against the initial commit, tracked files only (scratch files are not part of it)."""
-        r = self.execute(f"git -c core.fileMode=false diff --no-color --no-ext-diff {self.init_sha} > /tmp/_final.diff "
-                         f"2>/dev/null; echo RC=$?; cat /tmp/_final.diff", timeout=120)
-        head, _, body = r["output"].partition("\n")
-        return body if head.strip() == "RC=0" else ""
+    def _diff_cmd(self):
+        """`git diff` of the working tree against the initial commit.  With ``new_files`` the Python files the agent
+        created (not ignored by the repository) are part of it; they are added to a throw-away index, so the
+        repository's own index is not touched and `restore` still removes them."""
+        base = "git -c core.fileMode=false diff --no-color --no-ext-diff"
+        if not getattr(self, "new_files", False):
+            return f"{base} {self.init_sha}"
+        # the index is built from the initial commit, so what the agent staged or did not stage plays no part
+        return (f"idx=/tmp/_hg_index.$$; rm -f $idx; GIT_INDEX_FILE=$idx git read-tree {self.init_sha} && "
+                "GIT_INDEX_FILE=$idx git add -u . >/dev/null 2>&1 && "
+                "GIT_INDEX_FILE=$idx git add -A -- ':(glob)**/*.py' >/dev/null 2>&1 && "
+                f"GIT_INDEX_FILE=$idx {base} --cached {self.init_sha}")
 
-    def peek_diff(self):
-        """The same diff, read without leaving a file in the workspace, for a look at a run that goes on.
-        A failure raises instead of reading as an empty diff."""
+    def _read_diff(self):
         mark = "__HG_DIFF_RC="
-        r = self.execute(f"git -c core.fileMode=false diff --no-color --no-ext-diff {self.init_sha} 2>/dev/null; "
-                         f"rc=$?; echo; echo {mark}$rc", timeout=120)
+        clean = "rm -f /tmp/_hg_index.$$; " if getattr(self, "new_files", False) else ""     # the throw-away index, if one was made
+        r = self.execute(f"{self._diff_cmd()} 2>/dev/null; rc=$?; {clean}echo; echo {mark}$rc", timeout=120)
         body, sep, rc = r["output"].rpartition("\n" + mark)
         if not sep or rc.strip() != "0" or r["timed_out"]:
-            raise RuntimeError(f"snapshot diff failed (rc {rc.strip() or r['returncode']})")
+            raise RuntimeError(f"the diff could not be read (rc {rc.strip() or r['returncode']})")
         return body                                    # the newline of the bare `echo` went with the marker
 
+    def diff(self):
+        """The agent's change against the initial commit: tracked files, and with ``new_files`` the Python files it
+        created.  A failure raises; it is never read as an empty diff."""
+        return self._read_diff()
+
+    def peek_diff(self):
+        """The same diff, for a look at a run that goes on (nothing is left in the workspace)."""
+        return self._read_diff()
+
+    def inventory(self):
+        """What the diff holds and what it leaves out: changed tracked files and untracked files that are not ignored."""
+        mark = "__HG_INV__"
+        r = self.execute(f"git diff --name-only {self.init_sha}; echo {mark}$?; git ls-files --others --exclude-standard; echo {mark}$?",
+                         timeout=120)
+        parts = r["output"].split(mark)
+        if len(parts) != 3 or parts[1][:1] != "0" or parts[2].strip() != "0":
+            raise RuntimeError("the file inventory could not be read")
+        untracked = [l for l in parts[1][1:].split("\n") if l.strip()]
+        return {"changed": [l for l in parts[0].split("\n") if l.strip()], "untracked": untracked,
+                "untracked_in_diff": [f for f in untracked if f.endswith(".py")] if getattr(self, "new_files", False) else []}
+
+    def apply_patch(self, patch):
+        """Apply a diff to the working tree with `git apply`: all of it or nothing."""
+        name = f".hg_patch_{uuid.uuid4().hex[:8]}"
+        path = os.path.join(self.root, "testbed", name)
+        with open(path, "w") as f:
+            f.write(patch if patch.endswith("\n") else patch + "\n")
+        try:
+            r = self.execute(f"git apply --whitespace=nowarn {name} 2>&1; echo __HG_APPLY_RC=$?", timeout=120)
+        finally:
+            os.remove(path)
+        body, sep, rc = r["output"].rpartition("__HG_APPLY_RC=")
+        return {"ok": bool(sep) and rc.strip() == "0", "output": body[-1500:]}
+
     def restore(self):
-        """Put the repository back to the initial commit (scratch files under /tmp are kept)."""
-        return self.execute(f"git checkout -q -f {self.init_sha} -- . && git clean -fdq", timeout=120)
+        """Put the repository back to the initial commit (scratch files under /tmp are kept).  A failure raises."""
+        r = self.execute(f"git checkout -q -f {self.init_sha} -- . && git clean -fdq && git status --porcelain | head -n 5; "
+                         "echo __HG_RESTORE_RC=${PIPESTATUS[0]}", timeout=120)
+        body, sep, rc = r["output"].rpartition("__HG_RESTORE_RC=")
+        if not sep or rc.strip() != "0" or body.strip() or r["timed_out"]:
+            raise RuntimeError(f"the repository could not be restored: {r['output'][-300:]}")
+        return r
+
+    def save(self, path):
+        """Write the whole episode directory (repository and scratch files) to a tar file; returns what `load` needs."""
+        # a test can leave files or directories without read permission (python-dotenv's unauthorized-file test)
+        subprocess.run(["chmod", "-R", "u+rwX", self.root], capture_output=True, text=True, timeout=600)
+        r = subprocess.run(["tar", "-C", self.root, "-cf", path + ".part", "."], capture_output=True, text=True, timeout=1800)
+        if r.returncode != 0:
+            raise RuntimeError(f"workspace checkpoint failed rc={r.returncode}: {r.stderr[-500:]}")
+        os.replace(path + ".part", path)
+        return {"root": self.root, "init_sha": self.init_sha, "tests_visible": self.tests_visible,
+                "new_files": getattr(self, "new_files", False), "flags": list(self.flags), "cmd_timeout": self.cmd_timeout}
+
+    @classmethod
+    def load(cls, sif, path, meta, tag="ck"):
+        """A workspace rebuilt from a `save` file, in a new directory."""
+        new = cls(sif, tag=tag, cmd_timeout=meta["cmd_timeout"])
+        os.makedirs(new.root)
+        r = subprocess.run(["tar", "-C", new.root, "-xf", path], capture_output=True, text=True, timeout=1800)
+        if r.returncode != 0:
+            shutil.rmtree(new.root, ignore_errors=True)
+            raise RuntimeError(f"workspace checkpoint could not be read rc={r.returncode}: {r.stderr[-500:]}")
+        new.init_sha, new.tests_visible, new.new_files = meta["init_sha"], meta["tests_visible"], meta["new_files"]
+        new.flags = [f.replace(meta["root"], new.root) for f in meta["flags"]]
+        return new
 
     def close(self):
         shutil.rmtree(self.root, ignore_errors=True)

@@ -38,7 +38,7 @@ def _nt(name, outcomes, reads=(), writes=(), params=(), doc=""):
 
 
 NODE_TYPES: dict[str, NodeType] = {t.name: t for t in [
-    _nt("agent", ["done"], writes=["work"], params=["role", "max_steps", "compact_at", "edit_by", "checker"],
+    _nt("agent", ["done"], writes=["work"], params=["role", "max_steps", "compact_at", "edit_by", "checker", "opening"],
         doc="Model-in-the-loop segment: one shell command per step until the model says it is done."),
     _nt("plan", ["next"], writes=["plan"], doc="One model call that writes a plan before any action."),
     _nt("check", ["pass", "fail"], reads=["work"], writes=["feedback"], params=["feedback", "mode", "baseline"],

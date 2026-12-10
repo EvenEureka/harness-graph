@@ -180,7 +180,8 @@ class Context:
 async def _agent(ctx: Context, node: Node, visit: int):
     role = node.params.get("role", "solve")
     checker = bool(node.params.get("checker"))
-    ctx.say((P.ROLE[role] + ("\n\n" + P.CHECKER if checker else "")) if visit == 1 else P.CONTINUE)
+    first = visit == 1 and node.params.get("opening") != "continue"     # a continued conversation is not told to start over
+    ctx.say((P.ROLE[role] + ("\n\n" + P.CHECKER if checker else "")) if first else P.CONTINUE)
     cap, compact_at = node.params.get("max_steps"), node.params.get("compact_at")
     edit_by = node.params.get("edit_by")
     steps = bad = 0
@@ -274,7 +275,9 @@ async def _reflect(ctx: Context, node: Node, visit: int):
 
 
 async def _reset(ctx: Context, node: Node, visit: int):
-    await asyncio.to_thread(ctx.ws.restore)
+    await asyncio.to_thread(ctx.ws.restore)            # raises if the repository is not back at the initial commit
+    if (await asyncio.to_thread(ctx.ws.diff)).strip():
+        raise RuntimeError("the repository still differs from the initial commit after a restore")
     ctx.messages = [dict(m) for m in ctx.head]
     ctx.say(P.RESET.format(lesson=ctx.state.get("lesson") or ctx.state["feedback"]))
     return "next", "repository restored, conversation cleared"
@@ -296,6 +299,46 @@ FORCED_RETURNS = 2            # the forced-continuation control sends the agent 
 HANDLERS = {"agent": _agent, "plan": _plan, "check": _check, "reflect": _reflect, "reset": _reset, "compact": _compact}
 
 
+async def walk(graph: Graph, ctx: Context, ep: Episode, name: str, visits: dict) -> None:
+    """Walk the graph from node ``name`` with the given visit counts until it ends, a visit cap is met or the
+    episode is stopped; node visits and the exit reason go to ``ep``."""
+    try:
+        while name != END:
+            node = graph.nodes[name]
+            if visits.get(name, 0) >= node.max_visits:
+                ep.exit_reason = "visit_cap"
+                break
+            visits[name] = visits.get(name, 0) + 1
+            log = NodeLog(name, node.type, visits[name])
+            ctx.log = log
+            t = time.perf_counter()
+            try:
+                log.outcome, log.summary = await HANDLERS[node.type](ctx, node, visits[name])
+            finally:
+                log.latency_s = round(time.perf_counter() - t, 3)
+                ep.node_logs.append(asdict(log))
+                ep.path.append(name)
+            name = graph.next_node(name, log.outcome)
+        else:
+            ep.exit_reason = "end"
+    except EpisodeStop as stop:
+        ep.exit_reason = str(stop)
+        ep.node_logs[-1]["outcome"] = "stopped:" + str(stop)
+
+
+def totals(ep: Episode, ctx: Context) -> None:
+    """Usage of the episode, summed over its node visits."""
+    ep.agent_done, ep.events = ctx.agent_done, ctx.events
+    ep.model_calls = sum(l["model_calls"] for l in ep.node_logs)
+    ep.prompt_tokens = sum(l["prompt_tokens"] for l in ep.node_logs)
+    ep.completion_tokens = sum(l["completion_tokens"] for l in ep.node_logs)
+    ep.cached_tokens = sum(l["cached_tokens"] for l in ep.node_logs)
+    ep.reasoning_tokens = sum(l["reasoning_tokens"] for l in ep.node_logs)
+    ep.cost_usd = round(sum(l["cost_usd"] for l in ep.node_logs), 6)
+    ep.max_prompt_tokens = ctx.max_prompt
+    ep.latency_s = round(time.perf_counter() - ctx.t0, 3)
+
+
 async def run_episode(graph: Graph, task: dict, ws, llm: LLM, seed: int, model: str = "mock",
                       budget: Budget | None = None,
                       baseline: Callable[[], Awaitable[set | None]] | None = None,
@@ -308,32 +351,8 @@ async def run_episode(graph: Graph, task: dict, ws, llm: LLM, seed: int, model: 
     async def no_baseline():
         return None
     ctx = Context(task, ws, llm, budget, eid, baseline or no_baseline)
-    visits: dict[str, int] = {}
-    log = None
     try:
-        name = graph.entry
-        try:
-            while name != END:
-                node = graph.nodes[name]
-                if visits.get(name, 0) >= node.max_visits:
-                    ep.exit_reason = "visit_cap"
-                    break
-                visits[name] = visits.get(name, 0) + 1
-                log = NodeLog(name, node.type, visits[name])
-                ctx.log = log
-                t = time.perf_counter()
-                try:
-                    log.outcome, log.summary = await HANDLERS[node.type](ctx, node, visits[name])
-                finally:
-                    log.latency_s = round(time.perf_counter() - t, 3)
-                    ep.node_logs.append(asdict(log))
-                    ep.path.append(name)
-                name = graph.next_node(name, log.outcome)
-            else:
-                ep.exit_reason = "end"
-        except EpisodeStop as stop:
-            ep.exit_reason = str(stop)
-            ep.node_logs[-1]["outcome"] = "stopped:" + str(stop)
+        await walk(graph, ctx, ep, graph.entry, {})
         ep.exec_s = round(time.perf_counter() - ctx.t0, 3)
         ep.diff = await asyncio.to_thread(ws.diff)
         if grade is not None and ep.diff.strip():
@@ -351,13 +370,5 @@ async def run_episode(graph: Graph, task: dict, ws, llm: LLM, seed: int, model: 
             ep.snapshot = {"at": budget.snapshot_at, **snap}
     except Exception as e:
         ep.status, ep.error = "engine_error", f"{type(e).__name__}: {e}\n{traceback.format_exc()[-1500:]}"
-    ep.agent_done, ep.events = ctx.agent_done, ctx.events
-    ep.model_calls = sum(l["model_calls"] for l in ep.node_logs)
-    ep.prompt_tokens = sum(l["prompt_tokens"] for l in ep.node_logs)
-    ep.completion_tokens = sum(l["completion_tokens"] for l in ep.node_logs)
-    ep.cached_tokens = sum(l["cached_tokens"] for l in ep.node_logs)
-    ep.reasoning_tokens = sum(l["reasoning_tokens"] for l in ep.node_logs)
-    ep.cost_usd = round(sum(l["cost_usd"] for l in ep.node_logs), 6)
-    ep.max_prompt_tokens = ctx.max_prompt
-    ep.latency_s = round(time.perf_counter() - ctx.t0, 3)
+    totals(ep, ctx)
     return ep

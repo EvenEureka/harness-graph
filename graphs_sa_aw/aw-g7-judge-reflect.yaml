@@ -1,0 +1,31 @@
+name: aw-g7-judge-reflect
+description: AppWorld, like aw-g6, but the agent must diagnose the rejection before it continues
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  execute:
+    type: aw_execute
+    max_visits: 3
+  judge:
+    type: aw_judge
+    max_visits: 2
+  reflect:
+    type: aw_reflect
+    max_visits: 2
+edges:
+- - docs
+  - execute
+  - next
+- - execute
+  - judge
+  - done
+- - judge
+  - END
+  - pass
+- - judge
+  - reflect
+  - fail
+- - reflect
+  - execute
+  - next

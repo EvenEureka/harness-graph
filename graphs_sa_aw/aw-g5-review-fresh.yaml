@@ -1,0 +1,30 @@
+name: aw-g5-review-fresh
+description: 'AppWorld, self-review in a fresh conversation: after the agent declares the task complete the conversation is replaced by the task head and the model''s summary, then the review instruction'
+entry: docs
+nodes:
+  docs:
+    type: aw_docs
+  execute:
+    type: aw_execute
+  compact:
+    type: aw_compact
+  review:
+    type: aw_review
+  execute2:
+    type: aw_execute
+edges:
+- - docs
+  - execute
+  - next
+- - execute
+  - compact
+  - done
+- - compact
+  - review
+  - next
+- - review
+  - execute2
+  - next
+- - execute2
+  - END
+  - done

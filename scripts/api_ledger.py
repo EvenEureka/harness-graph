@@ -18,8 +18,8 @@ def booked(item: dict) -> float:
     total = float(item.get("booked", 0.0))
     for f in item.get("files", []):
         p = ROOT / f
-        if p.exists():
-            total += sum(float(json.loads(l).get("cost_usd") or 0.0) for l in open(p) if l.strip())
+        for q in (sorted(p.glob("*.jsonl")) if p.is_dir() else [p] if p.exists() else []):      # a folder: every records file in it
+            total += sum(float(json.loads(l).get("cost_usd") or 0.0) for l in open(q) if l.strip())
     return total
 
 

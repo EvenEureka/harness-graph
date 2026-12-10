@@ -1,0 +1,16 @@
+name: pc-g1-plan-act
+description: PlanCraft, one call writes the crafting steps (nothing is executed), then one action per call
+entry: plan
+nodes:
+  plan:
+    type: pc_plan
+  act:
+    type: pc_act
+    allow_impossible: true
+edges:
+- [plan, act, next]
+- [act, END, crafted]
+- [act, END, declared]
+- [act, END, cap]
+- [act, END, format]
+- [act, END, context]

@@ -1,0 +1,147 @@
+{
+ "study": "Study A F5, prospective",
+ "bootstrap_strata": {
+  "f5/test_normal": 40
+ },
+ "tasks": 120,
+ "scenarios": 40,
+ "units": 240,
+ "budget_rule": "0.52 x mean strong-only dollars per run",
+ "budget_usd_per_run": 0.00852,
+ "unparsed_scores": {
+  "transcript": 0,
+  "task": 0
+ },
+ "bootstrap_draws_infeasible_or_saturated": {
+  "transcript score": 0,
+  "task-only score": 0,
+  "tokens of the first attempt": 0,
+  "random escalation (expected value)": 0,
+  "small only": 0,
+  "strong on every run": 0
+ },
+ "policies": {
+  "transcript score": {
+   "success": 87.68,
+   "ci95": [
+    77.92,
+    95.42
+   ],
+   "usd_per_run": 0.00852,
+   "share_escalated": 0.3351,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.825,
+   "auc_strong_fixes_it": 0.776
+  },
+  "task-only score": {
+   "success": 85.0,
+   "ci95": [
+    73.75,
+    93.21
+   ],
+   "usd_per_run": 0.00852,
+   "share_escalated": 0.3216,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.577,
+   "auc_strong_fixes_it": 0.564
+  },
+  "tokens of the first attempt": {
+   "success": 85.42,
+   "ci95": [
+    75.42,
+    93.75
+   ],
+   "usd_per_run": 0.00852,
+   "share_escalated": 0.293,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.737,
+   "auc_strong_fixes_it": 0.704
+  },
+  "random escalation (expected value)": {
+   "success": 83.78,
+   "ci95": [
+    74.38,
+    91.88
+   ],
+   "usd_per_run": 0.00852,
+   "share_escalated": 0.3961,
+   "status": "ok"
+  },
+  "small only": {
+   "success": 78.33,
+   "ci95": [
+    66.67,
+    88.75
+   ],
+   "usd_per_run": 0.00203,
+   "share_escalated": 0.0,
+   "status": "ok"
+  },
+  "strong on every run": {
+   "success": 92.08,
+   "ci95": [
+    84.58,
+    98.33
+   ],
+   "usd_per_run": 0.01639,
+   "share_escalated": 1.0,
+   "status": "ok"
+  }
+ },
+ "contrasts": {
+  "transcript score MINUS task-only score": {
+   "points": 2.68,
+   "ci95": [
+    -0.45,
+    7.5
+   ],
+   "role": "PRIMARY"
+  },
+  "transcript score MINUS tokens of the first attempt": {
+   "points": 2.26,
+   "ci95": [
+    -0.83,
+    5.83
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS random escalation (expected value)": {
+   "points": 3.9,
+   "ci95": [
+    0.42,
+    7.6
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS small only": {
+   "points": 9.34,
+   "ci95": [
+    3.75,
+    15.55
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS strong on every run": {
+   "points": -4.41,
+   "ci95": [
+    -9.58,
+    -1.25
+   ],
+   "role": "reference, no non-inferiority claim"
+  },
+  "task-only score MINUS random escalation (expected value)": {
+   "points": 1.22,
+   "ci95": [
+    -2.53,
+    3.58
+   ],
+   "role": "secondary"
+  }
+ },
+ "primary_verdict": "not confirmed: the interval includes zero",
+ "first_attempt": {
+  "small_success_on_units_strong_solved": 84.62,
+  "strong_success_where_small_failed": 65.38,
+  "strong_success_where_small_succeeded": 99.47
+ }
+}

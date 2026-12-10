@@ -128,6 +128,7 @@ class AWEpisode:
     compactions: int = 0
     resets: int = 0
     judge: list = field(default_factory=list)
+    reset_declined: str = ""             # a restart was not started because its first call would not be sent (the reason)
     exec_s: float = 0.0
     error: str = ""
 
@@ -176,6 +177,17 @@ class Ctx:
         self.counted, self.last_prompt = (0, 0), 0
         self.say(text)
 
+    def cannot_afford(self, messages: list, max_tokens: int) -> str:
+        """The stop reason a call with these messages would meet now, or '' when the call would be sent."""
+        if self.calls >= self.budget.model_calls:
+            return "model_call_budget"
+        if self.budget.total_tokens is not None and (
+                self.tokens + token_bound(messages) + max_tokens + self.budget.token_headroom > self.budget.total_tokens):
+            return "token_budget"
+        if time.perf_counter() - self.t0 > self.budget.wall_s:
+            return "wall_time"
+        return ""
+
     async def side_call(self, messages: list, max_tokens: int) -> str:
         """A model call outside the agent's conversation (the judge); same caps, usage and cost as any other call."""
         if self.calls >= self.budget.model_calls:
@@ -209,16 +221,21 @@ class Ctx:
         self.events.append({"node": self.log.node, "role": "harness", "content": text[:8000]})
 
     async def ask(self, max_tokens: int | None = None) -> str:
-        if self.calls >= self.budget.model_calls:
-            raise EpisodeStop("model_call_budget")
         allow = max_tokens or self.budget.max_tokens
+        stop = ""
+        if self.calls >= self.budget.model_calls:
+            stop = "model_call_budget"
         # the call is sent only if its prompt and the largest completion it may return still fit under the cap
-        if self.budget.total_tokens is not None and (
+        elif self.budget.total_tokens is not None and (
                 self.tokens + self.next_prompt_bound() + allow + self.budget.token_headroom > self.budget.total_tokens):
-            raise EpisodeStop("token_budget")
-        if time.perf_counter() - self.t0 > self.budget.wall_s:
-            raise EpisodeStop("wall_time")
+            stop = "token_budget"
+        elif time.perf_counter() - self.t0 > self.budget.wall_s:
+            stop = "wall_time"
+        if stop:
+            await self.undo_restart(stop)                  # a restart whose first call is not sent did not happen
+            raise EpisodeStop(stop)
         self.calls += 1
+        await self.confirm_restart()                       # the first call of a new attempt is sent: the earlier world goes
         try:
             r = await self.llm.chat(self.messages, max_tokens=allow,
                                     seed=stable_int(self.eid, self.calls), affinity=stable_int(self.eid))
@@ -239,6 +256,23 @@ class Ctx:
         self.counted = (len(self.messages), r.prompt_tokens + r.completion_tokens)
         self.events.append({"node": l.node, "role": "model", "content": r.text[:8000], "truncated": r.truncated})
         return r.text
+
+    async def confirm_restart(self) -> None:
+        prior = self.state.pop("_prior", None)
+        if prior is not None:
+            await asyncio.to_thread(prior["world"].kill)
+
+    async def undo_restart(self, reason: str) -> None:
+        """Back to the world a pending restart was about to replace; its completion (reopened by the judge) stands."""
+        prior = self.state.pop("_prior", None)
+        if prior is None:
+            return
+        await asyncio.to_thread(self.world.kill)
+        self.world, self.experiment = prior["world"], prior["experiment"]
+        self.completed, self.reopened = prior["completed"], prior["reopened"]
+        self.resets -= 1
+        self.state["attempt_from"] = prior["attempt_from"]
+        self.state["reset_declined"] = reason
 
     def next_prompt_bound(self) -> int:
         """Upper bound on the prompt tokens of the next call: what the provider counted for the conversation up to
@@ -361,9 +395,22 @@ async def _judge(ctx: Ctx, node: Node, visit: int):
     text = await ctx.side_call([{"role": "user", "content": JUDGE.format(instruction=ctx.instruction, transcript=judge_transcript(ctx.events[ctx.state.get("attempt_from", 0):]))}],
                                max_tokens=600)
     v = re.findall(r"verdict:\s*`?(NOT_COMPLETED|COMPLETED)", text)
-    ctx.judge.append({"verdict": v[-1] if v else "UNPARSED", "text": text[:1500]})
-    if not v or v[-1] == "COMPLETED":
-        return "pass", ctx.judge[-1]["verdict"]
+    if not v:
+        # No verdict line could be read.  The rule is fixed in the graph (``on_unparsed``, default ``pass``: the
+        # completion stands) and the record says that the rule, not a verdict, decided.
+        rule = node.params.get("on_unparsed", "pass")
+        if rule not in ("pass", "fail"):
+            raise ValueError(f"on_unparsed must be pass or fail, got {rule!r}")
+        ctx.judge.append({"verdict": "UNPARSED", "fallback": rule, "text": text[:1500]})
+        if rule == "pass":
+            return "pass", "UNPARSED, completion kept by rule"
+        ctx.state["feedback"] = text.strip()[:1500]
+        await ctx.reopen()
+        ctx.say(JUDGE_FAILED.format(feedback=ctx.state["feedback"]))
+        return "fail", "UNPARSED, sent back by rule"
+    ctx.judge.append({"verdict": v[-1], "fallback": "", "text": text[:1500]})
+    if v[-1] == "COMPLETED":
+        return "pass", "COMPLETED"
     ctx.state["feedback"] = re.sub(r"\n?\s*verdict:.*$", "", text, flags=re.S).strip()[:1500]
     await ctx.reopen()
     ctx.say(JUDGE_FAILED.format(feedback=ctx.state["feedback"]))
@@ -377,13 +424,24 @@ async def _reflect(ctx: Ctx, node: Node, visit: int):
 
 
 async def _reset(ctx: Ctx, node: Node, visit: int):
+    # The earlier world is discarded only when the first call of the new attempt is sent.  The question is asked before
+    # the new world is built (if the answer is no, nothing is built).  Then the new world is put in place with the
+    # earlier one kept aside: `Ctx.ask` discards the earlier world when it sends the first call, and puts it back if
+    # that call is not sent.  A run that stops there is graded on the earlier world with its completion restored.
+    text = RESET.format(lesson=ctx.state.get("lesson") or ctx.state["feedback"])
+    stop = ctx.cannot_afford([dict(m) for m in ctx.head] + [{"role": "user", "content": text + "\n\n" + STEP}], ctx.budget.max_tokens)
+    if stop:
+        ctx.state["reset_declined"] = stop
+        raise EpisodeStop(stop)
+    experiment = f"{ctx.experiment.split('__b')[0]}__b{ctx.resets + 1}"
+    world = await asyncio.to_thread(ctx.make_world, ctx.task_id, experiment)
+    ctx.state["_prior"] = {"world": ctx.world, "experiment": ctx.experiment, "completed": ctx.completed, "reopened": ctx.reopened,
+                           "attempt_from": ctx.state.get("attempt_from", 0)}
     ctx.resets += 1
-    await asyncio.to_thread(ctx.world.kill)
-    ctx.experiment = f"{ctx.experiment.split('__b')[0]}__b{ctx.resets}"
-    ctx.world = await asyncio.to_thread(ctx.make_world, ctx.task_id, ctx.experiment)
+    ctx.experiment, ctx.world = experiment, world
     ctx.completed = ctx.reopened = False
     ctx.state["attempt_from"] = len(ctx.events)           # a later judge reads the new attempt only
-    ctx.replace_conversation(RESET.format(lesson=ctx.state.get("lesson") or ctx.state["feedback"]))
+    ctx.replace_conversation(text)
     return "next", "fresh world, conversation cleared"
 
 
@@ -427,6 +485,7 @@ async def run_episode(graph: Graph, task_id: str, run: int, llm: LLM, model: str
         except EpisodeStop as stop:
             ep.exit_reason = str(stop)
             ep.node_logs[-1]["outcome"] = "stopped:" + str(stop)
+        await ctx.undo_restart("no_call_after_restart")       # the walk ended between a restart and its first call
         ep.exec_s = round(time.perf_counter() - ctx.t0, 3)
         world = ctx.world                                     # a restart replaced the world
         if ctx.reopened and not ctx.completed:                # sent back and stopped before a new completion: the earlier one stands
@@ -441,10 +500,13 @@ async def run_episode(graph: Graph, task_id: str, run: int, llm: LLM, model: str
     finally:
         if ctx is not None:
             world = ctx.world
+        if ctx is not None and ctx.state.get("_prior"):       # an error between a restart and its first call: both worlds go
+            ctx.state.pop("_prior")["world"].kill()
         if world is not None and ep.status != "ok":
             world.kill()
         if ctx is not None:
             ep.compactions, ep.resets, ep.judge = ctx.compactions, ctx.resets, ctx.judge
+            ep.reset_declined = ctx.state.get("reset_declined", "")
             ep.events, ep.task_completed = ctx.events, ctx.completed
             ep.executions, ep.guard_bypass_patterns = ctx.executions, ctx.bypass
     ep.model_calls = sum(l["model_calls"] for l in ep.node_logs)

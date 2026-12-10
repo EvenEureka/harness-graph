@@ -1,0 +1,188 @@
+{
+ "study": "Study A F6, prospective",
+ "bootstrap_strata": {
+  "f6/dev": 19,
+  "f6/test_challenge": 69,
+  "f6/test_normal": 16,
+  "f6/train": 24
+ },
+ "tasks": 384,
+ "scenarios": 128,
+ "units": 768,
+ "budget_rule": "0.52 x mean strong-only dollars per run",
+ "budget_usd_per_run": 0.00927,
+ "unparsed_scores": {
+  "transcript": 0,
+  "task": 6
+ },
+ "bootstrap_draws_infeasible_or_saturated": {
+  "transcript score": 0,
+  "task-only score": 0,
+  "tokens of the first attempt": 0,
+  "random escalation (expected value)": 0,
+  "small only": 0,
+  "strong on every run": 0
+ },
+ "policies": {
+  "transcript score": {
+   "success": 81.51,
+   "ci95": [
+    75.65,
+    86.59
+   ],
+   "usd_per_run": 0.00927,
+   "share_escalated": 0.308,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.808,
+   "auc_strong_fixes_it": 0.76
+  },
+  "task-only score": {
+   "success": 77.6,
+   "ci95": [
+    71.99,
+    82.98
+   ],
+   "usd_per_run": 0.00927,
+   "share_escalated": 0.3448,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.617,
+   "auc_strong_fixes_it": 0.643
+  },
+  "tokens of the first attempt": {
+   "success": 76.1,
+   "ci95": [
+    69.66,
+    81.9
+   ],
+   "usd_per_run": 0.00927,
+   "share_escalated": 0.291,
+   "status": "ok",
+   "auc_first_attempt_failed": 0.679,
+   "auc_strong_fixes_it": 0.61
+  },
+  "random escalation (expected value)": {
+   "success": 76.2,
+   "ci95": [
+    70.92,
+    81.21
+   ],
+   "usd_per_run": 0.00927,
+   "share_escalated": 0.3957,
+   "status": "ok"
+  },
+  "small only": {
+   "success": 69.4,
+   "ci95": [
+    63.15,
+    75.52
+   ],
+   "usd_per_run": 0.00222,
+   "share_escalated": 0.0,
+   "status": "ok"
+  },
+  "strong on every run": {
+   "success": 86.59,
+   "ci95": [
+    81.51,
+    91.15
+   ],
+   "usd_per_run": 0.01783,
+   "share_escalated": 1.0,
+   "status": "ok"
+  }
+ },
+ "contrasts": {
+  "transcript score MINUS task-only score": {
+   "points": 3.91,
+   "ci95": [
+    0.68,
+    6.87
+   ],
+   "role": "PRIMARY"
+  },
+  "transcript score MINUS tokens of the first attempt": {
+   "points": 5.41,
+   "ci95": [
+    2.47,
+    8.54
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS random escalation (expected value)": {
+   "points": 5.31,
+   "ci95": [
+    2.64,
+    7.73
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS small only": {
+   "points": 12.11,
+   "ci95": [
+    8.12,
+    15.89
+   ],
+   "role": "secondary"
+  },
+  "transcript score MINUS strong on every run": {
+   "points": -5.08,
+   "ci95": [
+    -8.33,
+    -2.34
+   ],
+   "role": "reference, no non-inferiority claim"
+  },
+  "task-only score MINUS random escalation (expected value)": {
+   "points": 1.4,
+   "ci95": [
+    -0.54,
+    3.39
+   ],
+   "role": "secondary"
+  }
+ },
+ "primary_verdict": "confirmed: the interval's lower bound is above zero",
+ "first_attempt": {
+  "small_success_on_units_strong_solved": 77.29,
+  "strong_success_where_small_failed": 64.26,
+  "strong_success_where_small_succeeded": 96.44
+ },
+ "by_stratum_as_separate_panels": {
+  "f6/dev": {
+   "units": 114,
+   "transcript score": 89.47,
+   "task-only score": 85.96,
+   "tokens of the first attempt": 85.09,
+   "random escalation (expected value)": 85.11,
+   "small only": 78.95,
+   "strong on every run": 94.74
+  },
+  "f6/test_challenge": {
+   "units": 414,
+   "transcript score": 74.15,
+   "task-only score": 69.83,
+   "tokens of the first attempt": 66.91,
+   "random escalation (expected value)": 68.56,
+   "small only": 60.39,
+   "strong on every run": 80.92
+  },
+  "f6/test_normal": {
+   "units": 96,
+   "transcript score": 84.43,
+   "task-only score": 88.03,
+   "tokens of the first attempt": 80.71,
+   "random escalation (expected value)": 80.18,
+   "small only": 73.96,
+   "strong on every run": 89.58
+  },
+  "f6/train": {
+   "units": 144,
+   "transcript score": 91.67,
+   "task-only score": 89.58,
+   "tokens of the first attempt": 88.89,
+   "random escalation (expected value)": 88.49,
+   "small only": 84.72,
+   "strong on every run": 94.44
+  }
+ }
+}

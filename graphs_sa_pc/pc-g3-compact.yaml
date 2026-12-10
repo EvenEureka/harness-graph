@@ -1,0 +1,35 @@
+name: pc-g3-compact
+description: PlanCraft, one action per call; when a prompt passes 3,000 tokens the conversation is replaced by the model's summary and the current inventory
+entry: act
+nodes:
+  act:
+    type: pc_act
+    allow_impossible: true
+    compact_at: 3000
+  compact:
+    type: pc_compact
+edges:
+- - act
+  - END
+  - crafted
+- - act
+  - END
+  - declared
+- - act
+  - END
+  - cap
+- - act
+  - END
+  - format
+- - act
+  - END
+  - context
+- - act
+  - compact
+  - context_high
+- - compact
+  - act
+  - next
+- - compact
+  - END
+  - cap

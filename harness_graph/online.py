@@ -54,11 +54,12 @@ def clone_workspace(ws):
     from .swe.container import Workspace
     new = Workspace(ws.sif, tag="br", cmd_timeout=ws.cmd_timeout)
     os.makedirs(os.path.dirname(new.root), exist_ok=True)
+    subprocess.run(["chmod", "-R", "u+rwX", ws.root], capture_output=True, text=True, timeout=600)   # unreadable scratch files stop cp
     r = subprocess.run(["cp", "-a", "--reflink=auto", ws.root, new.root], capture_output=True, text=True, timeout=900)
     if r.returncode != 0:
         shutil.rmtree(new.root, ignore_errors=True)
         raise RuntimeError(f"workspace copy failed rc={r.returncode}: {r.stderr[-500:]}")
-    new.init_sha, new.tests_visible = ws.init_sha, ws.tests_visible
+    new.init_sha, new.tests_visible, new.new_files = ws.init_sha, ws.tests_visible, getattr(ws, "new_files", False)
     new.flags = [f.replace(ws.root, new.root) for f in ws.flags]
     return new
 
